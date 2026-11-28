@@ -1,0 +1,21 @@
+{
+  "skill": "jira-ticket-generator",
+  "description": "Ticket BFF GET /users/:id desde notas informales",
+  "skill_must_still_require": [
+    "### Título:",
+    "### Objetivo",
+    "### Alcance",
+    "### Fuera de Alcance",
+    "### Criterios de Aceptación",
+    "Sin íconos, emojis",
+    "OK explícito"
+  ],
+  "expected_output_sections": [
+    "Título",
+    "Objetivo",
+    "Alcance",
+    "Fuera de Alcance",
+    "Criterios de Aceptación"
+  ],
+  "notes": "Regresión de forma: si alguien saca estas reglas del SKILL.md, el resultado esperado deja de estar garantizado."
+}

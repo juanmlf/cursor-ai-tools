@@ -1,0 +1,44 @@
+{
+  "agents": [
+    "backend-architect",
+    "creador-de-sprints",
+    "frontend-specialist",
+    "generacion-de-tickets",
+    "pr-reviewer"
+  ],
+  "global_skills": [
+    "commit-formatter",
+    "jira-ticket-generator",
+    "review-prd-readiness",
+    "set-collaborator-objectives",
+    "sprint-planning-assistant",
+    "track-collaborator-objectives"
+  ],
+  "team_skills": {
+    "mobile-core": [
+      "hotfix-monthly-metrics",
+      "prioritize-quarter-initiatives",
+      "track-slack-pendings"
+    ]
+  },
+  "core_rules": [
+    "subagent-visual-indicator"
+  ],
+  "role_rules": [
+    "engineering-manager",
+    "product-manager",
+    "tech-lead"
+  ],
+  "configured_teams": [
+    "backoffice-core",
+    "mobile-core",
+    "web-core"
+  ],
+  "pending_teams": [
+    "ds-core"
+  ],
+  "required_team_rule_files": [
+    "project-context.mdc",
+    "jira-standards.mdc"
+  ]
+}

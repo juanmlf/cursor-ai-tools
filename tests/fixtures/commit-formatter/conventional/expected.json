@@ -1,0 +1,15 @@
+{
+  "skill": "commit-formatter",
+  "description": "Mensaje Conventional Commits para cambio de login",
+  "skill_must_still_require": [
+    "Conventional Commits",
+    "**feat**",
+    "**fix**",
+    "imperative",
+    "BREAKING CHANGE"
+  ],
+  "expected_output_shape": {
+    "pattern_hint": "<type>[optional scope]: <description>",
+    "allowed_types_sample": ["feat", "fix", "docs", "refactor", "test", "chore"]
+  }
+}

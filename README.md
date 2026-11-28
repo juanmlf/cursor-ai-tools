@@ -144,11 +144,25 @@ cursor-ai-tools/
 ├── skills/
 │   ├── <skill>/                    # Skills globales: SKILL.md + README.md (+ reference.md)
 │   └── teams/<equipo>/<skill>/     # Skills propias de un equipo
+├── tests/                          # Suite de regresión (estructura, contratos, fixtures, setup)
+├── .github/workflows/              # CI en cada PR
 ├── setup.sh
 └── README.md
 ```
 
 Cada skill tiene un `SKILL.md` (lo que lee el agente) y un `README.md` (la explicación para personas).
+
+---
+
+## Tests y CI
+
+En cada pull request corre el workflow **AI tools tests** (`.github/workflows/pr-ai-tools-tests.yml`): valida estructura de agents/rules/skills, el inventario versionado, contratos de comportamiento (fragmentos que garantizan los mismos resultados esperados) y un smoke de `setup.sh`.
+
+```bash
+python3 tests/run.py
+```
+
+Detalle de capas, cómo actualizar el inventario y cómo agregar fixtures: [`tests/README.md`](tests/README.md).
 
 ---
 

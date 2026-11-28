@@ -1,0 +1,132 @@
+{
+  "agents": {
+    "pr-reviewer": {
+      "must_contain": [
+        "Security",
+        "Output format",
+        "OWASP"
+      ]
+    },
+    "generacion-de-tickets": {
+      "must_contain": [
+        "Objetivo",
+        "Alcance",
+        "Criterios de Aceptación"
+      ]
+    },
+    "creador-de-sprints": {
+      "must_contain": [
+        "sprint",
+        "Jira"
+      ]
+    },
+    "backend-architect": {
+      "must_contain": [
+        "NestJS",
+        "TypeScript"
+      ]
+    },
+    "frontend-specialist": {
+      "must_contain": [
+        "React",
+        "Next.js"
+      ]
+    }
+  },
+  "skills": {
+    "commit-formatter": {
+      "must_contain": [
+        "Conventional Commits",
+        "**feat**",
+        "**fix**",
+        "BREAKING CHANGE"
+      ]
+    },
+    "jira-ticket-generator": {
+      "must_contain": [
+        "### Objetivo",
+        "### Alcance",
+        "### Fuera de Alcance",
+        "### Criterios de Aceptación",
+        "DADO / CUANDO / ENTONCES",
+        "OK explícito"
+      ]
+    },
+    "sprint-planning-assistant": {
+      "must_contain": [
+        "Paso 1",
+        "Paso 9",
+        "project-context.mdc",
+        "jira-standards.mdc"
+      ]
+    },
+    "review-prd-readiness": {
+      "must_contain": [
+        "Product Manager",
+        "project-context.mdc",
+        "score"
+      ]
+    },
+    "set-collaborator-objectives": {
+      "must_contain": [
+        "Skill Matrix",
+        "Paso 1",
+        "Agregar objetivo"
+      ]
+    },
+    "track-collaborator-objectives": {
+      "must_contain": [
+        "set-collaborator-objectives",
+        "baseline"
+      ]
+    },
+    "hotfix-monthly-metrics": {
+      "must_contain": [
+        "hotfix",
+        "Slack"
+      ]
+    },
+    "prioritize-quarter-initiatives": {
+      "must_contain": [
+        "KRs",
+        "scoring"
+      ]
+    },
+    "track-slack-pendings": {
+      "must_contain": [
+        "Slack",
+        "pendientes"
+      ]
+    }
+  },
+  "rules": {
+    "roles/engineering-manager.mdc": {
+      "alwaysApply": true,
+      "must_contain": [
+        "story points",
+        "Definition of Done"
+      ]
+    },
+    "roles/product-manager.mdc": {
+      "alwaysApply": true,
+      "must_contain": [
+        "user story",
+        "stakeholders"
+      ]
+    },
+    "roles/tech-lead.mdc": {
+      "alwaysApply": true,
+      "must_contain": [
+        "arquitectura",
+        "observabilidad"
+      ]
+    },
+    "core/subagent-visual-indicator.mdc": {
+      "alwaysApply": true,
+      "must_contain": [
+        "Task tool",
+        "AGENTE"
+      ]
+    }
+  }
+}

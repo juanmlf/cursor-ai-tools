@@ -311,7 +311,10 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
-update_repo
+# SETUP_SKIP_PULL=1 permite correr setup en CI / tests sin tocar git.
+if [ "${SETUP_SKIP_PULL:-}" != "1" ]; then
+  update_repo
+fi
 
 # --init-team corre independiente, sin instalar nada
 if [ -n "$INIT_TEAM" ]; then

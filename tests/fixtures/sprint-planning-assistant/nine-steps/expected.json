@@ -1,0 +1,12 @@
+{
+  "skill": "sprint-planning-assistant",
+  "description": "Workflow de 9 pasos de sprint planning",
+  "skill_must_still_require": [
+    "### Paso 1",
+    "### Paso 9",
+    "project-context.mdc",
+    "jira-standards.mdc",
+    "Esperar confirmación antes de avanzar."
+  ],
+  "expected_step_count_marker": "9 pasos"
+}
