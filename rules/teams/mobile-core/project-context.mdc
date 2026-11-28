@@ -1,0 +1,219 @@
+---
+description: Contexto del equipo Mobile Core — stack, Jira, Confluence, observabilidad, BAU, capacidad, roadmap y recursos que usan las skills del equipo.
+alwaysApply: false
+---
+
+# Contexto — Equipo Mobile Core
+
+Este archivo es público y usa placeholders `<ASÍ>` para los datos de la organización (URLs internas, ids, personas, roadmap). Los valores reales viven en `project-context.local.mdc` (misma carpeta, no se versiona, `setup.sh` lo instala igual). Ante un placeholder: tomar el valor del `.local.mdc` si existe; si no, preguntar. Nunca inventarlo.
+
+## Stack tecnológico
+
+- **Mobile (iOS y Android):** Flutter 3.x (Dart). No sugerir Swift/Kotlin salvo indicación explícita.
+- **Backend/BFF:** Node.js con Fastify/TypeScript (BFF principal + BFFs por dominio).
+- **Plataforma:** AWS.
+- **Organización de repos (GitHub):** `<GITHUB_ORG>`
+
+## Equipo
+
+- **Squad:** Mobile Core
+- **EM:** `<NOMBRE_EM>` (`<EMAIL_EM>`)
+
+### Stakeholders (producto / iniciativas)
+
+Audiencia por defecto de PRDs, adopción y comunicación de Mobile Core (regla de equipo, no de una iniciativa puntual):
+
+- **Primarios:** los squads de Producto de `<EMPRESA>` (quienes consumen o se ven impactados por capacidades de plataforma mobile).
+- **Usuario final:** clientes de las apps cuando la iniciativa cambia su experiencia.
+- **No asumir por defecto:** Care, soporte u otros roles — solo si el PRD o la iniciativa los implica de forma explícita.
+
+### Contactos clave
+
+| Rol | Persona | Email |
+|---|---|---|
+| Data / BI | `<NOMBRE>` | `<EMAIL>` |
+| DevOps / SRE | `<NOMBRE>` | `<EMAIL>` |
+| Care & Comms | `<NOMBRE>` | `<EMAIL>` |
+| VoC / Encuestas | `<NOMBRE>` | `<EMAIL>` |
+
+## Jira
+
+- **Sitio:** `<ORG>.atlassian.net` (cloudId: `<JIRA_CLOUD_ID>`)
+- **Proyecto principal:** `<PROYECTO_JIRA>`
+- **Proyectos secundarios (si aplica):** `<PROYECTO_JIRA_SECUNDARIO>`
+
+## Confluence
+
+- **Sitio / cloudId:** `<ORG_CONFLUENCE>.atlassian.net` (`<CONFLUENCE_CLOUD_ID>`)
+- **Docs del equipo:** `<URL_CARPETA_CONFLUENCE>`
+
+## Observabilidad
+
+| Herramienta | Recurso | Valor |
+|---|---|---|
+| New Relic | Account ID | `<NEW_RELIC_ACCOUNT_ID>` |
+| New Relic | Dashboards por app | `<URL_DASHBOARD_APP>` |
+| Amplitude | Proyectos (PROD / DEV) | `<AMPLITUDE_APP_ID_PROD>` / `<AMPLITUDE_APP_ID_DEV>` |
+| Firebase | Proyectos (PROD / DEV) | `<FIREBASE_PROJECT_PROD>` / `<FIREBASE_PROJECT_DEV>` |
+
+## Arquitectura Flutter — Multitenant
+
+La app es una **super app multitenant**: varios tenants (por ejemplo `individuos` / `empresas`) coexisten en un mismo binario sin interferirse. Cada microapp define sus rutas, brokers, DI y lifecycle; un orquestador global registra los tenants, resuelve el routing con prefijo por tenant y aísla el storage.
+
+**El atributo `tenant` se propaga a analytics, crash reporting, observabilidad y CRM. Siempre filtrar/segmentar por este atributo al analizar métricas.**
+
+## Labels de tareas BAU
+
+Toda tarea BAU debe tener asignado exactamente **un label** de este catálogo. Los labels no pueden tener espacios; usar guión bajo (restricción de Jira).
+
+| Label | Cuándo aplicar |
+|---|---|
+| `tren_de_release` | Todo trabajo contenido dentro del ciclo del Release Train |
+| `soporte_squads` | Soporte a otros equipos de la organización (no relacionado al Release Train) y soporte general |
+| `war_room` | Tareas o horas dedicadas a problemas surgidos de War Rooms |
+| `whatsnew_ia` | Tareas y horas dedicadas a la mejora o iteración de Whatsnew IA |
+| `tickets_de_seguridad` | Tareas relacionadas a vulnerabilidades de seguridad |
+| `soporte_productivo` | Tareas relacionadas a tickets productivos DER y ROOT |
+
+Mapeo orientativo para las BAU recurrentes del equipo:
+- Tareas Fijas de Release Train → `tren_de_release`
+- Armado de versión Core / Foundations → `tren_de_release`
+- Soporte a Pipelines/Stores de otros proyectos → `soporte_squads`
+
+## Sprint Planning
+
+Configuración específica del equipo para la skill `sprint-planning-assistant`:
+
+- **Jira site:** ver sección Jira.
+- **Jira project:** `<PROYECTO_JIRA>`
+- **Sprint name format:** `<PREFIJO_SPRINT>-YYYY-QN-SN` (ej. `MOB CORE-2026-Q3-S14`)
+- **Board ID:** `<BOARD_ID>` (requerido para crear sprints vía API: `POST /rest/agile/1.0/sprint` con `originBoardId`)
+
+Los campos de custom fields de Jira (story points, epic link, sprint) están definidos en `jira-standards.mdc`.
+
+## Promedios históricos de capacidad por colaborador
+
+Baseline de story points completados por sprint, calculado con la metodología del Paso 8.5 (SP reales completados, excluyendo despliegues a producción de trabajo ya implementado en sprints previos). Se actualiza al cierre de cada sprint.
+
+La tabla real vive solo en `project-context.local.mdc`. Al actualizarla (Paso 7 del sprint planning), escribir en el `.local.mdc`, nunca en este archivo.
+
+| Colaborador | Promedio | N (sprints) | Última actualización |
+|---|---|---|---|
+| `<COLABORADOR>` | `<SP>` | `<N>` | `<SPRINT>` |
+
+## Metodología Paso 8.5 — Cálculo de SP reales completados
+
+Antes de actualizar el promedio de capacidad de un colaborador, calcular cuántos SP completó realmente en SN-1, corrigiendo el sobre-conteo de tickets que ya estaban en `Ready to deploy` antes del inicio del sprint.
+
+### Por qué es necesario
+
+Un ticket puede llegar a `Ready to deploy` en un sprint anterior a SN-1 y recién transicionar a `Finalizada` (o hacer su despliegue productivo) durante SN-1. Contar sus SP completos como trabajo de SN-1 infla la capacidad real del colaborador y distorsiona el promedio histórico.
+
+### Metodología
+
+Para cada ticket con SP > 0 asignado a una persona en SN-1:
+
+1. Revisar el **changelog** del ticket (historial de transiciones de estado y de story points).
+2. Determinar si el ticket ya había alcanzado `Ready to deploy` **antes** de la fecha de inicio de SN-1:
+   - **Sí**: contribuye **0 SP** a SN-1, sin importar si su transición final ocurrió durante SN-1. Es trabajo ya hecho, no trabajo de este sprint.
+   - **No** (progresó de un estado activo a Ready to deploy o Finalizada durante SN-1): contribuye el **total de SP** del ticket a SN-1.
+3. Si el ticket tuvo un **ajuste de story points a mitad de sprint**, usar la diferencia entre estimación original y final como SP real completado en SN-1.
+
+### Fórmula de actualización del promedio
+
+```
+nuevo_promedio = (promedio_anterior × N + SP_real_SN-1) / (N + 1)
+```
+
+Donde `N` es la cantidad de sprints previos considerados en el promedio anterior. Incrementar `N` en 1 y actualizar la columna "Última actualización" con el nombre del sprint recién cerrado. Mostrar la tabla actualizada al usuario para confirmación antes de escribirla.
+
+## Tareas BAU recurrentes
+
+Las siguientes tareas se clonan sprint a sprint desde el sprint anterior. **Nunca incluir la tarea de "Revisión de Tickets Productivos" en este listado** — esa corresponde al paso DER/ROOT.
+
+| Nombre de la tarea | Label sugerido |
+|---|---|
+| Tareas Fijas de Release Train | `tren_de_release` |
+| Tareas Fijas de Release Train (segunda instancia, si el squad lo requiere) | `tren_de_release` |
+| Armado de versión Core / Foundations | `tren_de_release` |
+| Soporte a Pipelines/Stores de otros proyectos | `soporte_squads` |
+| Soporte a Squad Design System — peticiones DS Mobile Flutter | `soporte_squads` |
+
+Si durante el flujo no se encuentran BAU recurrentes definidas aquí o en el sprint anterior, preguntar al usuario si las quiere clonar de un sprint anterior, buscarlas en él o crearlas desde cero.
+
+## Tarea de Métricas Mensuales
+
+Se crea una vez por mes, en el primer sprint que incluya la primera semana del mes.
+
+- **Ticket de referencia:** `<TICKET_REFERENCIA_METRICAS>` (copiar la descripción verbatim).
+- **Assignee:** `<ASSIGNEE_METRICAS>`
+- **Story points:** 1
+- **Label:** `soporte_squads`
+- **Epic:** Épica BAU del mes corriente (ej. "BAU - Mayo").
+
+## Referencia DER/ROOT
+
+El ticket de referencia para el formato de tickets DER/ROOT del equipo es: **`<TICKET_REFERENCIA_DER_ROOT>`**.
+Usar su descripción y estructura como plantilla cuando se creen nuevos tickets de este tipo.
+
+## Días Libres y Feriados
+
+Fuente de vacaciones, días off y feriados para el cálculo de capacidad ajustada en el Paso 6 del sprint planning.
+
+- **Planilla:** `<URL_PLANILLA_DIAS_LIBRES>`
+- **Pestaña:** `<NOMBRE_PESTAÑA>`
+- **Columnas:** A = Colaborador, B = Mes, C = Día, E = Equipo
+- **Filtro:** Team = `Mobile Core` + fecha dentro del rango del sprint
+
+Usar esta fuente en el Paso 6 para calcular `capacity_ajustada = promedio_base × (días_disponibles / días_hábiles_sprint)`.
+
+## Canal de comunicación del equipo
+
+Canal principal de Slack del equipo (usado para compartir el objetivo del sprint al cierre de cada planning):
+
+- **Nombre**: `<CANAL_EQUIPO>`
+- **Channel ID**: `<CHANNEL_ID_EQUIPO>`
+
+## Recursos del equipo (usados por las skills de `skills/teams/mobile-core/`)
+
+Todos los valores concretos que necesitan las skills del equipo se resuelven acá (o en el `.local.mdc`). Las skills referencian estos nombres de placeholder.
+
+| Placeholder | Qué es | Skill que lo usa |
+|---|---|---|
+| `<SLACK_WORKSPACE_URL>` | URL del workspace de Slack (ej. `https://<org>.slack.com`) | varias |
+| `<SLACK_USER_ID_EM>` | User ID de Slack del EM / dueño de los pendientes | `track-slack-pendings` |
+| `<CANAL_PEDIDOS>` / `<CHANNEL_ID_PEDIDOS>` | Canal donde otros equipos piden cosas a Mobile Core | `track-slack-pendings` |
+| `<URL_ROADMAP_EQUIPO>` | Planilla de roadmap de Mobile Core (incluye la fila de inicio de la sección ROADMAP) | `prioritize-quarter-initiatives` |
+| `<CANAL_HOTFIX_SOLICITUDES>` / `<CHANNEL_ID_HOTFIX_SOLICITUDES>` | Canal del workflow de solicitudes de hotfix (fuente) | `hotfix-monthly-metrics` |
+| `<CANAL_HOTFIX_RESUMEN>` / `<CHANNEL_ID_HOTFIX_RESUMEN>` | Canal donde se publica el resumen mensual | `hotfix-monthly-metrics` |
+| `<CANAL_HOTFIX_EXCLUIDO>` / `<CHANNEL_ID_HOTFIX_EXCLUIDO>` | Canal de escalamiento/pruebas excluido de las métricas | `hotfix-monthly-metrics` |
+| `<FECHA_CORTE_HOTFIX>` | Fecha desde la que los datos de hotfix son productivos (YYYY-MM-DD) | `hotfix-monthly-metrics` |
+
+## Jerarquía de épicas (objetivo del sprint)
+
+Orden de prioridad estratégica descendente para agrupar el objetivo del sprint, según el roadmap oficial del equipo (fuente: `<URL_ROADMAP_EQUIPO>`). Las épicas no presentes en esta lista se agregan al final, ordenadas por SP total descendente.
+
+El roadmap real vive en `project-context.local.mdc`. Al actualizar **Sprint planeado** o **Épica Jira** (Paso 2 del sprint planning), escribir en el `.local.mdc`.
+
+| # | Iniciativa | Trimestre | Prioridad | Sprint planeado | Épica Jira |
+|---|---|---|---|---|---|
+| 1 | `<INICIATIVA>` | `<YYYY QN>` | `<must/should/could>` | `<SN o —>` | `<PROYECTO-123 o —>` |
+
+**Sprint planeado** y **Épica Jira** se completan cuando la iniciativa se compromete a un sprint y se crea su épica. Mientras tanto quedan en `—`.
+
+Mantenimiento (Paso 2 del sprint planning):
+
+- Al comprometer una iniciativa, completar **Sprint planeado** (ej. `S18`) y, creada la épica, **Épica Jira** con su key.
+- Si se difiere durante ese planning, pasar **Sprint planeado** al sprint siguiente.
+- Si se completa o sale del roadmap, volver **Sprint planeado** a `—`.
+
+BAU no entra en el objetivo del sprint. Deuda Técnica y Mejoras Técnicas tampoco forman parte de esta jerarquía: si aparecen, van al final del objetivo (o se omiten, según el EM), ordenadas por SP descendente. Los tickets en "Ready to deploy" al inicio del sprint sí entran, con el milestone "Salida a Producción": es trabajo de sprints anteriores que se despliega en este.
+
+Los nombres de épica en Jira pueden no coincidir con la iniciativa del roadmap. Al armar el objetivo, matchear por similitud semántica, no por texto exacto.
+
+## Comportamiento general
+
+- Priorizar **salidas estructuradas** (secciones claras, tablas, listas).
+- No inventar datos (IDs, métricas, fechas, enlaces). Si falta contexto, preguntar.
+- Flujo de aprobación obligatorio antes de crear o editar tickets en Jira (ver `jira-standards.mdc`).
+- Nunca escribir datos personales, IDs internos ni URLs privadas en los archivos versionados: van en `*.local.mdc`.

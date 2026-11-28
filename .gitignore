@@ -1,0 +1,29 @@
+.tools/
+.DS_Store
+__pycache__
+
+# Documentación y reportes locales (específicos de cada usuario, no se versionan)
+docs/
+reports/
+
+# Configuración local con datos reales de la organización (IDs, URLs, personas).
+# Ver README → "Configuración local". Se instalan igual vía setup.sh.
+*.local.mdc
+*.local.md
+
+# Skill Matrix propio de la organización (el repo solo versiona el template)
+skills/set-collaborator-objectives/skill-matrix/*.md
+!skills/set-collaborator-objectives/skill-matrix/_template.md
+
+# Skills y scripts internos que solo existen en la copia local de cada usuario
+skills/local/
+skills/teams/*/local/
+scripts/local/
+
+# Credenciales y artefactos de scripts
+.env
+*.env
+!*.env.example
+*.csv
+*.xlsx
+Screenshot_*.png

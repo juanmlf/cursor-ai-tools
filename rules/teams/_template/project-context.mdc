@@ -1,0 +1,57 @@
+---
+description: Contexto del equipo <NOMBRE_EQUIPO> — completar antes de usar.
+alwaysApply: false
+---
+
+# Contexto — Equipo <NOMBRE_EQUIPO>
+
+<!--
+  INSTRUCCIONES PARA COMPLETAR ESTE ARCHIVO:
+  1. Reemplazá todos los placeholders entre < > con los datos reales de tu equipo.
+  2. Eliminá las secciones que no apliquen (ej: Mobile si el equipo es solo web).
+  3. Creá la carpeta del equipo con ./setup.sh --init-team mi-equipo (copia este template).
+  4. Ejecutá ./setup.sh --team mi-equipo para activarlo globalmente.
+-->
+
+Este archivo se versiona. Los datos de la organización (URLs internas, ids, personas, roadmap) van en `project-context.local.mdc`, en esta misma carpeta: no se versiona y `setup.sh` lo instala igual. Ante un placeholder `<ASÍ>`, tomar el valor del `.local.mdc` si existe; si no, preguntar.
+
+## Stack tecnológico
+
+<!-- Listá las tecnologías principales. Ser específico ayuda al agente a no sugerir alternativas. -->
+- **Frontend:** <ej: Next.js, React, TypeScript>
+- **Backend:** <ej: NestJS, Fastify, Node.js>
+- **Mobile:** <ej: Flutter — eliminar si no aplica>
+
+## Equipo
+
+- **Squad:** <NOMBRE_SQUAD>
+- **EM:** <Nombre> (`<email>`)
+
+### Stakeholders (producto / iniciativas)
+
+<!-- Usado por skills como review-prd-readiness. Definí la audiencia por defecto del equipo. -->
+- **Primarios:** <ej: squads de Producto del ecosistema / usuarios internos de backoffice / …>
+- **Usuario final:** <quién, si aplica>
+- **No asumir por defecto:** <roles que no son audiencia salvo que el PRD lo diga>
+
+## Jira
+
+- **Sitio:** `<org>.atlassian.net`
+- **Proyecto:** `<CLAVE_PROYECTO>` (ej: `FRONT`, `BG2`)
+- **Tablero:** <URL del tablero>
+
+## Confluence
+
+- **Docs del equipo:** <URL de la carpeta del equipo en Confluence>
+
+## Observabilidad
+
+<!-- Completar si el equipo usa herramientas de observabilidad. Eliminar si no aplica. -->
+- **Herramienta:** <New Relic / Datadog / otro>
+- **Dashboard principal:** <URL>
+
+## Comportamiento general
+
+- Priorizar **salidas estructuradas** (secciones claras, tablas, listas).
+- No inventar datos (IDs, métricas, fechas, enlaces). Si falta contexto, preguntar.
+- Flujo de aprobación obligatorio antes de crear o editar tickets en Jira (ver `jira-standards.mdc`).

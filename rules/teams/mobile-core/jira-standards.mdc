@@ -1,0 +1,68 @@
+---
+description: Formato de tickets Jira; campos obligatorios épica, sprint y Story Points; preguntar si faltan datos.
+alwaysApply: true
+---
+
+# Estándares de tickets Jira
+
+Los ids propios del sitio de Jira (por ejemplo `<CUSTOMFIELD_STORY_POINTS>`) se resuelven en `jira-standards.local.mdc`, que no se versiona. Si no existe, preguntar. No inventar el id.
+
+## Título
+
+- Corto, **accionable** y comprensible sin abrir el ticket (verbo + objeto cuando aplique).
+
+## Descripción (estructura obligatoria)
+
+La descripción del ticket debe mantener **siempre** este orden de secciones (crítico):
+
+1. **Objetivo**
+2. **Alcance**
+3. **Fuera de Alcance**
+4. **Criterios de aceptación**
+
+Se permiten secciones adicionales **después** de esas cuatro (por ejemplo: **Contexto**, **Riesgos y dependencias**, **Supuestos**, **Dudas técnicas a definir**), pero **nunca** deben romper el orden principal.
+
+## Alcance (nivel de detalle esperado)
+
+El **Alcance** no debe ser genérico. Debe ser accionable, verificable y escrito en bloques temáticos (subtítulos) como en los ejemplos del equipo:
+
+- **Componentes y ubicación**: clases/servicios/módulos concretos y en qué paquete/repositorio viven.
+- **Integración**: dependencias, DI, APIs/SDKs, contratos y límites.
+- **Ciclo de vida**: init/teardown, suscripciones, concurrencia/async, performance.
+- **Datos**: mapeo, sanitización, naming mandatorio, compatibilidad de tipos.
+- **Resiliencia**: errores, retries, fallback/offline, no-crash.
+- **Calidad**: unit/integration tests, fixtures, criterios de cobertura relevante.
+
+Si falta información crítica para especificar un alcance de este nivel (por ejemplo plataforma de métricas/dashboard, lista de métricas, contratos, entornos), **preguntar primero** al usuario antes de crear/editar el ticket. No inventar.
+
+## Technical vs product
+
+- **Separar de forma explícita** trabajo **técnico** (implementación, infra, deuda, refactors) de trabajo de **producto** (comportamiento usuario, reglas de negocio, copy, experimentos).
+- Si un ticket mezcla ambos, indicar qué parte es cada una o sugerir división en subtareas/tickets vinculados.
+
+## Preview obligatoria antes de cualquier operación en Jira
+
+**Antes de crear o editar cualquier elemento en Jira** (ticket, sprint, o cualquier otro objeto), mostrar siempre una preview completa de lo que se va a ejecutar:
+
+- **Creación de ticket**: mostrar título, todas las secciones de descripción y los campos (épica, sprint, story points, asignado).
+- **Edición de ticket**: mostrar qué campos cambian y cuáles son los valores nuevos vs. los actuales.
+- **Creación/edición de sprint**: mostrar nombre, fecha de inicio, fecha de fin y board destino.
+- **Cualquier otra operación** (asignación, transición de estado, clonado, etc.): mostrar el detalle completo de lo que se modificará.
+
+**Esperar confirmación explícita** del usuario ("sí", "adelante", "ok", "crealo", etc.) antes de ejecutar la operación. No ejecutar nunca sin ese OK.
+
+## Campos de Jira siempre requeridos (crear o actualizar)
+
+En **cada** alta o edición de ticket vía API/MCP, asignar **siempre** (cuando el proyecto lo use):
+
+1. **Épica** — `parent` apuntando a la issue épica (campo **Principal** en la UI) y, en proyectos clásicos (company-managed), **Epic Link**: `customfield_10014` con la clave de la épica (ej. `PROJ-1785`).
+2. **Sprint** — `customfield_10020` (valor: id numérico del sprint; el nombre exacto del sprint debe coincidir con el del board, según el formato de `project-context.mdc`).
+3. **Story Points** — numérico. El id del campo se configura en `jira-standards.local.mdc` como **`<CUSTOMFIELD_STORY_POINTS>`**. Cada sitio de Jira usa un custom field distinto: si el placeholder no está resuelto, preguntarlo.
+
+Si el usuario **no** indica épica, sprint o story points, **preguntar siempre** antes de crear o editar; no inventar ni deducir sin confirmación.
+
+## Referencias entre tickets
+
+**No hacer referencia a otros tickets** en la descripción (ni en título, alcance, fuera de alcance ni criterios de aceptación), salvo que el usuario lo pida explícitamente. Las únicas referencias permitidas por defecto son las de la **épica padre**.
+
+Razón: los tickets deben ser autocontenidos. Referencias a otros issues generan dependencias implícitas y confusión cuando el contexto del ticket referenciado cambia.

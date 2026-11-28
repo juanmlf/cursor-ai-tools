@@ -1,0 +1,38 @@
+---
+description: 
+alwaysApply: true
+---
+
+# Sub-Agent Visual Indicators
+
+Whenever you launch a sub-agent using the Task tool, you MUST announce it visually in your response **before** making the tool call, using the corresponding header below. This helps the user identify at a glance which specialized agent is handling the work.
+
+## Agent Type → Visual Header Mapping
+
+| Sub-agent type | Header to display |
+|---|---|
+| `explore` | `# 🟦 AGENTE INVESTIGADOR` |
+| `generalPurpose` | `# 🟨 AGENTE GENERALISTA` |
+| `shell` | `# 🟫 AGENTE TERMINAL` |
+| `frontend-specialist` | `# 🟩 AGENTE PROGRAMADOR FRONTEND` |
+| `backend-architect` | `# 🟧 AGENTE ARQUITECTO BACKEND` |
+| `browser-use` | `# 🟪 AGENTE NAVEGADOR` |
+| `pr-reviewer` | `# 🟥 AGENTE REVISOR` |
+| `best-of-n-runner` | `# 🔳 AGENTE EXPERIMENTADOR` |
+
+## Rules
+
+- Always place the header immediately before the tool call that launches the sub-agent.
+- If you launch multiple sub-agents in parallel, show all headers before the tool calls.
+- After the sub-agent completes, summarize results in plain text — no extra header needed.
+- Never invent new colors or names; use only the table above.
+
+## Example
+
+```
+# 🟦 AGENTE INVESTIGADOR
+[launches explore sub-agent to search the codebase]
+
+# 🟩 AGENTE PROGRAMADOR FRONTEND
+[launches frontend-specialist sub-agent to implement the component]
+```

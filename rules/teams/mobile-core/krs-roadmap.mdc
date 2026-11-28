@@ -1,0 +1,126 @@
+---
+description: KRs y framework de scoring del equipo Mobile Core — referencia canónica para priorización trimestral, alineación de iniciativas con OKRs y reportes de impacto.
+alwaysApply: false
+---
+
+# KRs Mobile Core — 2026
+
+Fuente canónica de los Objetivos Estratégicos (OE) y Key Results (KRs) del equipo. Toda iniciativa que entre a un quarter debe poder mapearse contra al menos un KR de esta lista. Si no mapea, **no entra al quarter** (o se replantea).
+
+Si existe `krs-roadmap.local.mdc`, sus KRs y su capacidad reemplazan a los de este archivo: son los vigentes del equipo.
+
+## Objetivo Estratégico
+
+**EXCELENCIA MOBILE** — el equipo opera bajo un único objetivo estratégico, desplegado en tres pilares.
+
+## Pilares y KRs
+
+### Pilar 1 — Experiencia & Confianza
+
+| # | Iniciativa / KR original | KPI ajustado (Outcome) | North Star / Meta de éxito |
+|---|---|---|---|
+| 1.1 | Mantener ≥98% usuarios en últimas 4 versiones | Version Adoption Rate (Adopción de Versión) | **≥98%** (reduce fragmentación) |
+| 1.2 | Mantener Crash Free Rate ≥99% | Crash Free Users % | **≥99.9%** (estabilidad crítica) |
+| 1.3 | Controlar crecimiento y performance (App Size) | Tamaño de la app (MB) | **Dentro de presupuesto** (< X MB) |
+| 1.4 | Monitorear flujos críticos con dashboards | Flujos críticos Uptime | **≥99.9%** disponibilidad in-app |
+
+### Pilar 2 — Velocidad & Arquitectura
+
+| # | Iniciativa / KR original | KPI ajustado (Outcome) | North Star / Meta de éxito |
+|---|---|---|---|
+| 2.1 | Publicar release productiva cada 14 días | Deployment Frequency | **Cada 14 días** (predictibilidad) |
+| 2.2 | Reducir hotfixes vs 2025 | Hotfix Rate (Calidad de Release) | **< 0.5 por release** (calidad a la primera) |
+| 2.3 | Implementar core multitenant (Indiv + Emp) | % Reutilización de código / Time-to-Market | **Habilitar 2 apps con 1 base de código** |
+| 2.4 | Adopción de librerías estándar (UACD / Foundations) | % Reutilización (Estandarización) | **>90%** |
+| 2.5 | Garantizar cobertura de tests (80–85%) | Defect Escape Rate (bugs en prod) | **Reducción de bugs escapados** |
+| 2.6 | Escalar uso de Webviews de forma segura | Webview Performance Impact (LCP) | **Sin degradación vs nativo** |
+
+### Pilar 3 — Enablement (Adopción)
+
+| # | Iniciativa / KR original | KPI ajustado (Outcome) | North Star / Meta de éxito |
+|---|---|---|---|
+| 3.1 | Acompañar 100% squads con dependencias | Squad Satisfaction Score (NPS Interno) | **> 4/5** (valor percibido por los devs) |
+
+---
+
+## Capacidad del equipo
+
+Tabla de capacidad del equipo (actualizar cada vez que cambie la composición). Los valores reales viven en `krs-roadmap.local.mdc` (no versionado).
+
+| Rol | Personas |
+|---|:-:|
+| Expert / TL / Manager / SR / SSR / JR | `<N por rol>` |
+| **Total personas** | `<N>` |
+| **Capacidad neta (dev × semana)** | `<N>` |
+| **Capacidad por quarter (12 semanas)** | `<capacidad neta × 12> dev-semanas` |
+| **SP brutos estimados (× 10 SP/dev-semana)** | `<dev-semanas × 10>` |
+| **SP disponible para iniciativas (–25% BAU)** | `<SP brutos × 0.75>` |
+
+> Usar el SP/sprint histórico de `sprint-planning-assistant` Paso 7–8 para calibrar el número real. Los SP arriba son el techo teórico.
+
+---
+
+## Framework de scoring (Mobile Core)
+
+Estándar del equipo para evaluar cualquier candidato a quarter, business case o discovery. Se usa siempre junto a la skill `prioritize-quarter-initiatives`.
+
+### 1. KR Alignment Score (KAS)
+
+Para cada candidato, puntuar contra **cada KR** de la lista anterior:
+
+| Score | Definición |
+|:-:|---|
+| **3** | Contribución **directa** — la iniciativa mueve el indicador del KR de forma medible (causa-efecto clara). |
+| **2** | Contribución **indirecta** — habilita, acelera o amplifica el KR (efecto de segundo orden, atribuible). |
+| **1** | Contribución **tangencial** — toca el área del KR pero el impacto es marginal o difícil de atribuir. |
+| **0** | **Sin impacto** medible sobre ese KR. |
+
+> **KAS total** = suma de scores sobre los 11 KRs (rango 0 – 33).
+
+### 2. Confidence (C)
+
+Multiplicador que refleja la certeza sobre el impacto declarado:
+
+| Confidence | Valor | Cuándo usar |
+|---|:-:|---|
+| Alta | **1.0** | Hay evidencia (datos, POC, benchmark interno) o un patrón ya validado. |
+| Media | **0.7** | Hay hipótesis razonable pero sin métrica previa. |
+| Baja | **0.5** | Especulativo — usar para discoveries o exploraciones. |
+
+### 3. Effort (E) — sizing T-shirt → SP
+
+Mapping canónico entre el T-shirt sizing del Roadmap y los Story Points Fibonacci del equipo (definidos en `jira-standards.mdc`).
+
+| T-shirt | SP equivalente | HH ref. (1 SP = 4 HH) | Definición |
+|:-:|:-:|:-:|---|
+| **XS** | 1–2 | ≤ 8 HH | Tarea chica, < 1 día efectivo. |
+| **S** | 3–5 | ≤ 24 HH | Días sueltos de trabajo, sin coordinación cross. |
+| **M** | 8 | ≤ 40 HH | ~1 semana de un dev full. |
+| **L** | 20 | ≤ 80 HH | 2 semanas / 1 sprint, posible coordinación con otra persona. |
+| **XL** | 40 | ≤ 160 HH | 1 mes, multi-dev o multi-microapp. |
+| **XXL** | 80+ | > 160 HH | Multi-sprint, multi-squad — **obliga a partir** en sub-iniciativas. |
+
+> Si el sizing está en T-shirt en el roadmap, convertir siempre con esta tabla. Si difiere, dejar registro del motivo.
+
+### 4. Priority Score
+
+```
+PriorityScore = (KAS × C) / SP_normalizado
+```
+
+Donde `SP_normalizado` es el SP equivalente de la tabla anterior (usar el valor central si T-shirt da rango: ej. S → 4, XS → 1.5).
+
+> **No es una fórmula sagrada**: sirve para ordenar y forzar conversación, no para decidir mecánicamente. Iniciativas con dependencia externa crítica o riesgo regulatorio pueden saltearse el orden — debe quedar documentado.
+
+### 5. MoSCoW final
+
+Después del scoring, cada candidato se clasifica en:
+
+| Bucket | Significado | Criterio |
+|---|---|---|
+| **Must** | Entra al quarter sí o sí. | Top de PriorityScore + commitments externos / regulatorios. |
+| **Should** | Entra si la capacidad lo permite. | Alta prioridad pero no compromete OKRs si se posterga. |
+| **Could** | Entra si sobra capacidad o como buffer. | Valor real pero descartable. |
+| **Won't (this Q)** | Fuera del quarter, vuelve al backlog. | Sin alineación con KRs, dependencias bloqueantes, o effort > capacidad. |
+
+> Validar el mix final contra la **capacidad del equipo** del quarter (ver `sprint-planning-assistant` para baseline de capacidad por sprint × N sprints del quarter).

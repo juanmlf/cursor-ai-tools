@@ -1,0 +1,60 @@
+---
+description: Estándares de tickets Jira para el equipo <NOMBRE_EQUIPO> — completar antes de usar.
+alwaysApply: false
+---
+
+# Estándares de tickets Jira — <NOMBRE_EQUIPO>
+
+<!--
+  INSTRUCCIONES PARA COMPLETAR ESTE ARCHIVO:
+  1. Reemplazá los placeholders entre < > con los datos reales de tu organización.
+  2. Verificá el customfield correcto para Story Points en tu sitio de Atlassian.
+  3. Definí el formato de nombre de sprint que usa tu equipo.
+-->
+
+Los ids propios del sitio de Jira (custom fields) pueden ir en `jira-standards.local.mdc`, en esta misma carpeta. No se versiona y `setup.sh` lo instala igual.
+
+## Título
+
+- Corto, **accionable** y comprensible sin abrir el ticket (verbo + objeto cuando aplique).
+
+## Descripción (estructura obligatoria)
+
+Siempre en este orden:
+
+1. **Objetivo**
+2. **Alcance**
+3. **Fuera de Alcance**
+4. **Criterios de aceptación**
+
+Se permiten secciones adicionales después de las cuatro (Contexto, Riesgos, Supuestos) pero nunca antes ni entre ellas.
+
+## Alcance (nivel de detalle esperado)
+
+El Alcance debe ser accionable y escrito en bloques temáticos:
+
+- **Componentes y ubicación:** clases/servicios/módulos concretos y en qué repo/paquete viven.
+- **Integración:** dependencias, APIs, contratos.
+- **Ciclo de vida:** init/teardown, async, performance.
+- **Datos:** mapeo, sanitización, naming.
+- **Resiliencia:** errores, fallback, no-crash.
+- **Calidad:** tests, cobertura relevante.
+
+## Campos siempre requeridos
+
+1. **Épica** — `parent` apuntando a la issue épica.
+2. **Sprint** — `customfield_10020`. Formato de nombre: `<DEFINIR_FORMATO>`
+   Ejemplo: `<ej: 2026 Q2 Sprint 1>`
+3. **Story Points** — `<CUSTOMFIELD_ID>` en `<ORG>.atlassian.net`.
+   <!-- Verificar el customfield correcto para story points en tu organización. -->
+
+Si el usuario no indica épica, sprint o story points, **preguntar siempre** antes de crear o editar.
+
+## Flujo de aprobación (siempre aplica)
+
+Nunca crear ni editar un ticket sin aprobación explícita del usuario:
+
+1. Recopilar contexto necesario. Si falta algo, preguntar.
+2. Mostrar el **borrador completo** del ticket.
+3. Esperar OK explícito del usuario.
+4. Solo entonces ejecutar la creación o edición vía MCP.

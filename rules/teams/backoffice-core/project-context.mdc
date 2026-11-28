@@ -1,0 +1,30 @@
+---
+description: Contexto del equipo Backoffice Core — stack web/backend, Jira BG2, Confluence.
+alwaysApply: false
+---
+
+# Contexto — Equipo Backoffice Core
+
+Los placeholders se resuelven en `project-context.local.mdc`, que no se versiona. Si no existe, preguntar.
+
+## Stack tecnológico
+
+- **Frontend:** Next.js, React, TypeScript, JavaScript.
+- **Backend/API:** NestJS, Fastify, TypeScript.
+- No sugerir otras tecnologías salvo indicación explícita.
+
+## Jira
+
+- **Sitio:** `<ORG>.atlassian.net`
+- **Proyecto:** `BG2`
+- **Tablero:** `<URL_TABLERO>`
+
+## Confluence
+
+- **Docs del equipo:** `<URL_CARPETA_CONFLUENCE>`
+
+## Comportamiento general
+
+- Priorizar **salidas estructuradas** (secciones claras, tablas, listas).
+- No inventar datos (IDs, métricas, fechas, enlaces). Si falta contexto, preguntar.
+- Flujo de aprobación obligatorio antes de crear o editar tickets en Jira (ver `jira-standards.mdc`).

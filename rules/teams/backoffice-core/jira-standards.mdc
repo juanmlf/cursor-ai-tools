@@ -1,0 +1,59 @@
+---
+description: Estándares de tickets Jira para el equipo Backoffice Core (proyecto BG2).
+alwaysApply: false
+---
+
+# Estándares de tickets Jira — Backoffice Core
+
+Los ids propios del sitio de Jira se resuelven en `jira-standards.local.mdc`, que no se versiona. Si no existe, preguntar. No inventar el id.
+
+## Título
+
+- Corto, **accionable** y comprensible sin abrir el ticket (verbo + objeto cuando aplique).
+
+## Descripción (estructura obligatoria)
+
+Siempre en este orden:
+
+1. **Objetivo**
+2. **Alcance**
+3. **Fuera de Alcance**
+4. **Criterios de aceptación**
+
+Se permiten secciones adicionales después de las cuatro (Contexto, Riesgos, Supuestos) pero nunca antes ni entre ellas.
+
+## Alcance (nivel de detalle esperado)
+
+El Alcance debe ser accionable y escrito en bloques temáticos:
+
+- **Componentes y ubicación:** clases/servicios/módulos concretos y en qué repo/paquete viven.
+- **Integración:** dependencias, APIs, contratos.
+- **Ciclo de vida:** init/teardown, async, performance.
+- **Datos:** mapeo, sanitización, naming.
+- **Resiliencia:** errores, fallback, no-crash.
+- **Calidad:** tests, cobertura relevante.
+
+Si falta información crítica, preguntar antes de crear/editar. No inventar.
+
+## Technical vs product
+
+- Separar explícitamente trabajo **técnico** de trabajo de **producto**.
+- Si un ticket mezcla ambos, indicar qué parte es cada una o sugerir división en subtareas.
+
+## Campos siempre requeridos
+
+1. **Épica** — `parent` apuntando a la issue épica. En proyectos clásicos también `customfield_10014` con la clave de la épica (ej. `BG2-123`).
+2. **Sprint** — `customfield_10020`. Nombre exacto siguiendo el formato: `[año] [Q] Sprint [número]`
+   Ejemplo: `2026 Q2 Sprint 1`
+3. **Story Points** — numérico. El id del campo se configura en `jira-standards.local.mdc` como **`<CUSTOMFIELD_STORY_POINTS>`**. Si el placeholder no está resuelto, preguntarlo.
+
+Si el usuario no indica épica, sprint o story points, **preguntar siempre** antes de crear o editar.
+
+## Flujo de aprobación (siempre aplica)
+
+Nunca crear ni editar un ticket sin aprobación explícita del usuario:
+
+1. Recopilar contexto necesario (épica, sprint, story points, alcance). Si falta algo, preguntar.
+2. Mostrar el **borrador completo** del ticket (título, descripción con todas las secciones, campos).
+3. Esperar OK explícito del usuario ("sí", "adelante", "crealo", etc.).
+4. Solo entonces ejecutar la creación o edición vía MCP.
