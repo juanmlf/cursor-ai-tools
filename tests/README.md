@@ -10,6 +10,7 @@ Suite que corre en cada PR para detectar regresiones en el “contrato” de los
 | Inventario | `test_inventory.py` + `inventory.json` | Se agrega/borra un agent/skill/rule sin actualizar el snapshot |
 | Contratos | `test_contracts.py` + `contracts.json` | Se elimina un fragmento clave del comportamiento (secciones, pasos, reglas) |
 | Fixtures | `test_fixtures.py` + `fixtures/**` | Un escenario deja de estar respaldado por el `SKILL.md` |
+| Ruleset | `test_ruleset.py` | `protect-main.json` / `CODEOWNERS` se desalinean de la política Admin-approval |
 | Setup | `test_setup.sh` | `setup.sh` no linkea bien (o linkea `skills/teams` como skill) |
 
 No llama a un LLM: valida que el texto de agents/rules/skills **siga imponiendo** los mismos resultados esperados. Eso es estable en CI y no necesita API keys.
