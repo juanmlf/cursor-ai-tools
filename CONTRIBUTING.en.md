@@ -29,7 +29,10 @@ Please do **not** paste secrets, internal URLs, employee data, or proprietary ro
 
 ### Skills and rules PRs
 
-- Every skill folder needs `SKILL.md` + `README.md` (and `name` matching the folder).
+- Every skill folder needs `SKILL.md` + `README.md`, and both the folder and frontmatter `name` must match in lowercase **`kebab-case`**.
+- Keep YAML frontmatter strict (quote `description` with `"..."` or use `>-` when it contains `: `) and use relative resource paths (`resources/...`, never leading `/`).
 - Prefer lean `SKILL.md` bodies; put long templates and edge cases in `reference.md` / `references/`.
 - Team-specific skills live under `skills/teams/<team>/`.
-- Run the repo tests when you change structure, setup, or CI: see [`tests/README.md`](tests/README.md).
+- If you work with a coding agent (Cursor, Claude Code, Codex, etc.), the repo includes [`AGENTS.md`](AGENTS.md) with all conventions and pre-PR commands.
+- Run `python3 tests/test_inventory.py --update` (when changing the catalog) and `python3 tests/run.py -v` before opening a PR: see [`tests/README.md`](tests/README.md).
+- Every PR runs automated CI (Job Summary + automatic PR feedback comment with fix commands on failure) and automatic semantic review with **Cursor Bugbot** (`.cursor/BUGBOT.md`).

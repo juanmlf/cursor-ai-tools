@@ -5,6 +5,7 @@ from __future__ import annotations
 import unittest
 from pathlib import Path
 
+from feedback import Issue
 from helpers import REPO_ROOT, load_json
 
 RULESET_PATH = REPO_ROOT / ".github" / "rulesets" / "protect-main.json"
@@ -47,6 +48,73 @@ EXPECTED_RULESET = {
         {"type": "non_fast_forward"},
     ],
 }
+
+
+def collect_ruleset_issues(repo_root: Path = REPO_ROOT) -> list[Issue]:
+    issues: list[Issue] = []
+    ruleset_path = repo_root / ".github" / "rulesets" / "protect-main.json"
+    codeowners_path = repo_root / ".github" / "CODEOWNERS"
+    script_path = repo_root / ".github" / "scripts" / "apply-protect-main-ruleset.sh"
+
+    if not ruleset_path.is_file():
+        issues.append(
+            Issue(
+                rule_id="ruleset_mismatch",
+                file=".github/rulesets/protect-main.json",
+                detail="Falta .github/rulesets/protect-main.json.",
+            )
+        )
+    elif load_json(ruleset_path) != EXPECTED_RULESET:
+        issues.append(
+            Issue(
+                rule_id="ruleset_mismatch",
+                file=".github/rulesets/protect-main.json",
+                detail="protect-main.json no coincide con la política acordada del ruleset.",
+            )
+        )
+
+    if not codeowners_path.is_file():
+        issues.append(
+            Issue(
+                rule_id="ruleset_mismatch",
+                file=".github/CODEOWNERS",
+                detail="Falta .github/CODEOWNERS.",
+            )
+        )
+    else:
+        text = codeowners_path.read_text(encoding="utf-8")
+        if "* @juanmlf" not in text or "Admin" not in text:
+            issues.append(
+                Issue(
+                    rule_id="ruleset_mismatch",
+                    file=".github/CODEOWNERS",
+                    detail="CODEOWNERS debe requerir revisión de Admin (`* @juanmlf`).",
+                )
+            )
+
+    if not script_path.is_file():
+        issues.append(
+            Issue(
+                rule_id="ruleset_mismatch",
+                file=".github/scripts/apply-protect-main-ruleset.sh",
+                detail="Falta .github/scripts/apply-protect-main-ruleset.sh.",
+            )
+        )
+    else:
+        content = script_path.read_text(encoding="utf-8")
+        if (
+            "Protect main — Admin approval required" not in content
+            or "protect-main.json" not in content
+        ):
+            issues.append(
+                Issue(
+                    rule_id="ruleset_mismatch",
+                    file=".github/scripts/apply-protect-main-ruleset.sh",
+                    detail="El script apply-protect-main-ruleset.sh se desalineó de protect-main.json.",
+                )
+            )
+
+    return issues
 
 
 class RulesetTests(unittest.TestCase):
