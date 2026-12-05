@@ -118,6 +118,7 @@ Las rules y skills versionadas usan placeholders del estilo `<EMPRESA>`, `<ORG>.
 | `rules/teams/<equipo>/jira-standards.local.mdc` | Ids propios del sitio de Jira, como el custom field de story points. |
 | `rules/teams/<equipo>/krs-roadmap.local.mdc` | KRs y capacidad vigentes del equipo, si no querés publicarlos. |
 | `skills/set-collaborator-objectives/skill-matrix/{jr,ssr,sr,tl,em}.md` | Marco de carrera de tu organización (se crean desde `_template.md`). |
+| `skills/calculo-fte/resources/mapperUsuarios.txt` | Mapeo Jira → correo para FTE (se crea desde `mapperUsuarios.template.txt`). |
 | `docs/` | Documentos personales que leen las skills (objetivos de Vertical, objetivos del EM, registro de pendientes). |
 | `reports/` | Salidas de las skills (planning del quarter, objetivos y seguimiento por colaborador). |
 | `skills/local/`, `skills/teams/<equipo>/local/` | Skills internas que no querés publicar; `setup.sh` las instala igual. |
@@ -219,12 +220,14 @@ Las skills se activan solas cuando la conversación encaja con su descripción; 
 
 | Skill | Para qué |
 |---|---|
+| [`calculo-fte`](skills/calculo-fte/README.md) | FTE y capacidad de un sprint de Jira (reuniones, BAU, sobrecarga por miembro). |
 | [`commit-formatter`](skills/commit-formatter/README.md) | Mensajes de commit con Conventional Commits a partir del diff. |
 | [`jira-ticket-generator`](skills/jira-ticket-generator/README.md) | Tickets de Jira estructurados desde contexto informal, con creación vía MCP tras aprobación. |
-| [`sprint-planning-assistant`](skills/sprint-planning-assistant/README.md) | Flujo guiado de sprint planning en 9 pasos (Jira + Slack). |
-| [`set-collaborator-objectives`](skills/set-collaborator-objectives/README.md) | Definición de objetivos individuales alineados a KRs, Vertical y Skill Matrix. |
-| [`track-collaborator-objectives`](skills/track-collaborator-objectives/README.md) | Seguimiento mensual de objetivos: baseline, valor del mes y accionables. |
 | [`review-prd-readiness`](skills/review-prd-readiness/README.md) | Review de PRDs con lente PM: gaps, inconsistencias, score y status. |
+| [`set-collaborator-objectives`](skills/set-collaborator-objectives/README.md) | Definición de objetivos individuales alineados a KRs, Vertical y Skill Matrix. |
+| [`sprint-planning-assistant`](skills/sprint-planning-assistant/README.md) | Flujo guiado de sprint planning en 9 pasos (Jira + Slack). |
+| [`status-por-iniciativa`](skills/status-por-iniciativa/README.md) | Status, desvíos y riesgo de épicas/stories con carry over proyectado. |
+| [`track-collaborator-objectives`](skills/track-collaborator-objectives/README.md) | Seguimiento mensual de objetivos: baseline, valor del mes y accionables. |
 
 ### Equipo `mobile-core`
 

@@ -1,0 +1,9 @@
+Método basado en Fibonacci
+Mapeo de estimación a tiempo de desarrollo
+0.5 = hasta 2 hs
+1 = de 2 a 4 hs
+2 = de 4 a 8 hs
+3 = de 8 a 16 hs (2 días)
+5 = de 16 hs (2 días) a 40 hs (5 días)
+8 = de 40 hs (5 días) a 80 hs (10 días) - Tarea de todo un sprint
+
