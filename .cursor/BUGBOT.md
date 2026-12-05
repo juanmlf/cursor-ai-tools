@@ -5,8 +5,8 @@ Este repositorio es **público (licencia MIT)** y empaqueta sub-agentes (`agents
 ## Qué revisar con prioridad alta
 
 1. **Consistencia lógica en tablas, fórmulas y ejemplos**
-   - Revisá escalas numéricas, tablas de mapeo (ej. Fibonacci / story points a horas), fórmulas y ejemplos numéricos en `SKILL.md`, `reference.md` y `resources/*`.
-   - Señalá valores duplicados o saltados (por ejemplo `5` repetido donde debería decir `8`), contradicciones entre la fórmula y el ejemplo de output, o argumentos declarados que nunca se usan en el procedimiento.
+   - Revisá escalas numéricas, tablas de mapeo, fórmulas y ejemplos en `SKILL.md`, `reference.md` y `resources/*`.
+   - Señalá valores inconsistentes, contradicciones entre la fórmula y el ejemplo de output, o argumentos declarados que nunca se usan en el procedimiento.
 
 2. **Fuga de datos propios de una organización o de personas reales**
    - Este repo es público y genérico: no debe versionar correos personales, nombres reales de colaboradores fuera de ejemplos claramente ficticios, IDs internos de Jira/Confluence/Slack, URLs corporativas reales ni roadmaps propietarios.
