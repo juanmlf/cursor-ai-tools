@@ -15,6 +15,9 @@ reports/
 skills/set-collaborator-objectives/skill-matrix/*.md
 !skills/set-collaborator-objectives/skill-matrix/_template.md
 
+# Mapeo Jira → correo de calculo-fte (el repo solo versiona el template)
+skills/calculo-fte/resources/mapperUsuarios.txt
+
 # Skills y scripts internos que solo existen en la copia local de cada usuario
 skills/local/
 skills/teams/*/local/

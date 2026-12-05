@@ -7,11 +7,13 @@
     "pr-reviewer"
   ],
   "global_skills": [
+    "calculo-fte",
     "commit-formatter",
     "jira-ticket-generator",
     "review-prd-readiness",
     "set-collaborator-objectives",
     "sprint-planning-assistant",
+    "status-por-iniciativa",
     "track-collaborator-objectives"
   ],
   "team_skills": {

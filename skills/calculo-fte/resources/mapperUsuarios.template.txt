@@ -1,0 +1,5 @@
+Usuarios de Jira -> correo electrónico
+# Copiá este archivo a mapperUsuarios.txt (gitignored) y reemplazá los placeholders.
+# Formato: una línea por usuario con separador "=".
+nombre visible o accountId de Jira = correo@dominio.com
+otro.usuario = otro@dominio.com
