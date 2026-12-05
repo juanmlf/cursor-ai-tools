@@ -27,3 +27,4 @@ scripts/local/
 *.csv
 *.xlsx
 Screenshot_*.png
+pr-feedback.json

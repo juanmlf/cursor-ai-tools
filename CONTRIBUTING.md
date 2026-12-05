@@ -29,7 +29,10 @@ No pegues secretos, URLs internas, datos de personas ni roadmaps propietarios en
 
 ### PRs de skills y rules
 
-- Cada carpeta de skill necesita `SKILL.md` + `README.md` (y el `name` tiene que coincidir con la carpeta).
+- Cada carpeta de skill necesita `SKILL.md` + `README.md`, y tanto la carpeta como `name` deben coincidir en **`kebab-case` minúscula**.
+- Frontmatter YAML estricto (si `description` contiene `: `, usá comillas `"..."` o bloque `>-`) y rutas de recursos siempre relativas (`resources/...`, sin `/` inicial).
 - Preferí bodies lean en `SKILL.md`; plantillas largas y edge cases en `reference.md` / `references/`.
 - Las skills de un equipo viven en `skills/teams/<equipo>/`.
-- Corré los tests del repo si cambiás estructura, setup o CI: ver [`tests/README.md`](tests/README.md).
+- Si trabajás con un agente (Cursor, Claude Code, Codex, etc.), el repo incluye [`AGENTS.md`](AGENTS.md) con todas las convenciones y comandos previos al PR.
+- Corré `python3 tests/test_inventory.py --update` (si cambiaste el catálogo) y `python3 tests/run.py -v` antes de abrir el PR: ver [`tests/README.md`](tests/README.md).
+- En cada PR corre CI automático (resumen del job + comentario automático con los errores y comandos de fix si algo falla) y revisión semántica automática con **Cursor Bugbot** (`.cursor/BUGBOT.md`).
