@@ -1,0 +1,20 @@
+{
+  "skill": "pr-explain",
+  "description": "Documento L1 (basica) de un PR con clusters, impacto y Mermaid opcional",
+  "skill_must_still_require": [
+    "basica",
+    "con-stack",
+    "tutorial",
+    "Cluster",
+    "Mermaid",
+    "gh pr diff",
+    "/pr-explain",
+    "docs/pr-explain"
+  ],
+  "expected_output_shape": {
+    "pattern_hint": "Markdown con metadatos, Resumen, Clusters de cambio, Impacto",
+    "levels": ["basica", "con-stack", "tutorial"],
+    "default_nivel": "basica",
+    "default_formato": "md"
+  }
+}

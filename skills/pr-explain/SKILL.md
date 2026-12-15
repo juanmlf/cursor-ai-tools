@@ -1,0 +1,187 @@
+---
+name: pr-explain
+description: >-
+  Explica y documenta un Pull Request en Markdown (opcional PDF): overview,
+  clusters de archivos, impacto, snippets y diagramas Mermaid. Niveles básica,
+  con-stack y tutorial. Usar cuando pidan explicar, documentar o entender un PR,
+  o mencionen /pr-explain, pr-explain, "explicame el PR" o "documentá este PR".
+---
+
+# PR Explain
+
+Genera un documento que explica **qué cambia un PR**, **cómo se agrupan los
+archivos** y **qué produce eso en el codebase**. No es un review de calidad
+(para eso está `pr-reviewer`): es documentación pedagógica u operativa.
+
+## Argumentos
+
+| Argumento | Obligatorio | Valores / default |
+|---|---|---|
+| `pr` | No* | Número (`2`), URL de GitHub, o `rama actual` |
+| `nivel` | No | `basica` (default) \| `con-stack` \| `tutorial` |
+| `formato` | No | `md` (default) \| `pdf` |
+
+\*Si no hay `pr` ni URL, detectar con `gh`/`git` (ver Paso 1). Si sigue
+ambiguo, **preguntar una sola vez**.
+
+Recomendación de invocación:
+
+```text
+/pr-explain pr = <número|URL|rama actual>, nivel = <basica|con-stack|tutorial>, formato = <md|pdf>
+```
+
+Ejemplos:
+
+- `/pr-explain` → PR de la rama actual vs base, nivel `basica`, Markdown.
+- `/pr-explain pr = 2, nivel = con-stack`
+- `/pr-explain pr = https://github.com/owner/repo/pull/2, nivel = tutorial, formato = pdf`
+- "Explicame el PR 12 en nivel básica"
+
+## Niveles
+
+| Nivel | Alias | Audiencia | Incluye |
+|---|---|---|---|
+| **básica** | L1 | Devs que conocen el stack | Overview + clusters + impacto. Mermaid y snippets **si** cambió arquitectura o comportamiento. |
+| **con-stack** | L2 | Quien aprende el stack | Todo lo de básica + contexto de stack + bibliografía curada + más snippets pedagógicos. |
+| **tutorial** | L3 | Onboarding profundo | Todo lo de con-stack + walkthrough (por qué existen los patrones, pitfalls, orden de lectura sugerido). **Solo si el usuario lo pide**; no es default. |
+
+Si el usuario no especifica nivel → **basica**.
+
+Plantillas de outline: [resources/outline-basica.md](resources/outline-basica.md),
+[resources/outline-con-stack.md](resources/outline-con-stack.md),
+[resources/outline-tutorial.md](resources/outline-tutorial.md).
+Tips Mermaid: [resources/mermaid-tips.md](resources/mermaid-tips.md).
+
+## Workflow
+
+### Paso 1 — Resolver el target
+
+1. Si hay URL `github.com/<owner>/<repo>/pull/<n>` → usar ese PR.
+2. Si hay número → asumir el repo del cwd (`gh repo view --json nameWithOwner`).
+3. Si pide "rama actual" / no da PR:
+   - `gh pr view --json number,url,title,baseRefName,headRefName` en el cwd.
+   - Si no hay PR abierto: `git merge-base` / `git rev-parse` contra la base
+     por defecto (`main`/`master` vía `gh repo view --json defaultBranchRef`
+     o `git symbolic-ref refs/remotes/origin/HEAD`) y explicar
+     `base...HEAD` como diff local.
+4. Si hay varios candidatos o el cwd no es un git repo → preguntar.
+
+### Paso 2 — Confirmar nivel y formato
+
+- Aceptar `nivel` / `formato` del mensaje.
+- Si faltan y el usuario solo dijo "explicame el PR" → default `basica` + `md`.
+- `formato: pdf` o "en PDF" → generar Markdown primero y luego exportar a PDF
+  con la herramienta disponible en el entorno (p. ej. `pandoc`, o el flujo
+  que el usuario ya use). Si no hay exportador, entregar el `.md` y decir cómo
+  convertirlo; no inventar binarios.
+
+### Paso 3 — Reunir contexto del PR
+
+Preferir `gh` (auth del usuario). Fallbacks con `git`.
+
+```bash
+gh pr view <n> --json title,body,baseRefName,headRefName,author,files,commits,additions,deletions,changedFiles,url
+gh pr diff <n>
+gh pr view <n> --json files --jq '.files[].path'
+# fallback local:
+git diff <base>...<head> --stat
+git diff <base>...<head>
+```
+
+Leer también el body del PR y, si aporta, el README / docs del repo tocados
+por el diff. **No** pegar secretos, tokens, `.env`, ni PII en el documento.
+
+### Paso 4 — Clusterizar archivos
+
+Agrupar paths relacionados (mismo app/package, mismo concern). Heurística
+típica:
+
+1. Raíz / tooling (workspace, lockfile, CI, lint/format, tsconfig base).
+2. Apps o packages (`apps/*`, `packages/*`, `src/<module>`).
+3. Contratos / API / schemas.
+4. Docs / tests / fixtures.
+
+Para **cada cluster** documentar:
+
+- **Qué agrega o cambia** (1–3 oraciones).
+- **Qué produce en el codebase** (artefacto, runtime, contrato, DX).
+- Lista corta de archivos representativos (no volcar los 200 paths).
+- Snippet(s) solo cuando iluminan el cambio (ver nivel).
+
+### Paso 5 — Redactar el documento
+
+Seguir el outline del nivel elegido. Idioma: **español**, tono directo.
+Markdown con:
+
+- Títulos claros (`#`, `##`).
+- Listas y tablas cuando ayuden.
+- Bloques de código con lenguaje (`ts`, `yaml`, `bash`, …).
+- Mermaid cuando el PR cambia arquitectura, flujo de datos o dependencias
+  entre módulos (obligatorio valorar en básica; esperado en con-stack+).
+  Ver [resources/mermaid-tips.md](resources/mermaid-tips.md).
+
+#### Contenido mínimo por nivel
+
+**básica**
+
+1. Metadatos (repo, PR, base→head, autor, stats).
+2. Resumen en 2–4 oraciones (el "qué" y el "para qué").
+3. Clusters con impacto.
+4. Impacto global (qué se puede correr / validar después del merge).
+5. Mermaid + snippets **si** aplica cambio arquitectónico o de comportamiento.
+
+**con-stack** = básica +
+
+6. Contexto del stack detectado (lenguajes, frameworks, monorepo tooling).
+7. Bibliografía curada (docs oficiales / guías; 3–8 links reales, no inventados).
+8. Más snippets pedagógicos (bootstrap, config clave, contrato).
+
+**tutorial** = con-stack +
+
+9. Walkthrough ordenado (orden de lectura sugerido de archivos).
+10. Por qué existen estos patrones en este PR.
+11. Pitfalls comunes al extender el cambio.
+12. Ejercicios o checklist de verificación local (comandos del propio repo).
+
+### Paso 6 — Escribir el archivo
+
+Preferir guardar el `.md` en:
+
+1. `docs/pr-explain/pr-<n>-<slug>-<nivel>.md` del repo target (si `docs/`
+   existe o el usuario lo acepta; en muchos repos `docs/` es local/gitignored —
+   respetar `.gitignore`).
+2. Si el usuario pide otra ruta, usarla.
+3. Si escribe fuera del repo (p. ej. store del Project), usar la ruta pedida.
+
+No commitear el documento generado salvo que el usuario lo pida.
+Nunca incluir secretos.
+
+Para `formato: pdf`: tras el `.md`, exportar al lado
+(`….pdf`) si hay herramienta; si no, entregar solo `.md` + instrucción breve.
+
+### Paso 7 — Cierre en el chat
+
+Responder con:
+
+- Ruta del archivo generado.
+- Nivel y formato usados.
+- 2–4 bullets del hallazgo principal.
+- Link al PR.
+
+## Reglas
+
+- No inventar archivos, APIs ni links de bibliografía: solo lo del diff /
+  docs del repo / fuentes oficiales verificables.
+- No hacer review de seguridad ni pedir merge; no sustituir a `pr-reviewer`.
+- No ejecutar `git push` / merge / deploy como parte de esta skill.
+- Clusters > lista plana de archivos.
+- Snippets cortos (≈5–40 líneas) con path de origen.
+- Si el diff es enorme, priorizar clusters de mayor impacto y decir qué se
+  omitió a propósito (p. ej. lockfile).
+
+## Gold sample (validación)
+
+PR de referencia para la primera iteración:
+https://github.com/juanmlf/gastos-web-app/pull/2  
+(scaffold monorepo Nx + Nest API + Vite web + OpenAPI). Un excerpt de fixture
+está en [resources/sample-excerpt-gastos-pr2.md](resources/sample-excerpt-gastos-pr2.md).

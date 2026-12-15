@@ -60,6 +60,16 @@
         "jira-standards.mdc"
       ]
     },
+    "pr-explain": {
+      "must_contain": [
+        "basica",
+        "con-stack",
+        "tutorial",
+        "Cluster",
+        "Mermaid",
+        "/pr-explain"
+      ]
+    },
     "review-prd-readiness": {
       "must_contain": [
         "Product Manager",
