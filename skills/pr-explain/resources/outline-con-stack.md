@@ -2,7 +2,9 @@
 
 Audiencia: alguien que está aprendiendo el stack del repo.
 
-Incluye **todo** el outline de `basica`, más:
+Incluye **todo** el outline de `basica` (misma cabecera: criticidad,
+stats coloreados, **Nivel:** `Con-stack (L2)` o
+`Validación Nivel Con-stack (L2)`), más:
 
 7. **Contexto del stack**
    - Lenguaje(s), runtime, package manager
@@ -19,7 +21,7 @@ Incluye **todo** el outline de `basica`, más:
    - Formato: título — URL — una línea de “para qué mirarlo”
    - No inventar URLs; si no hay fuente confiable, omitir
 
-Orden sugerido de secciones: metadatos → resumen → stack → arquitectura
+Orden sugerido de secciones: cabecera → resumen → stack → arquitectura
 (Mermaid) → clusters → impacto → bibliografía.
 
 Cada cluster: **Agrega** / **Genera/Produce** / **Archivos clave** (lista

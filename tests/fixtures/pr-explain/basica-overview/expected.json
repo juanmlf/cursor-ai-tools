@@ -13,17 +13,22 @@
     "**Genera/Produce:**",
     "**Archivos clave:**",
     "lista vertical",
+    "Criticidad de aprobación",
+    "Básica (L1)",
+    "color:#1a7f37",
+    "Cómo se generó",
     "Mermaid",
     "gh pr diff",
     "/pr-explain",
     "docs/pr-explain"
   ],
   "expected_output_shape": {
-    "pattern_hint": "Markdown con metadatos, Resumen, Clusters (Agrega / Genera/Produce / Archivos clave en lista vertical), Impacto",
+    "pattern_hint": "Cabecera con criticidad + stats coloreados + Nivel completo; clusters Agrega/Genera/Produce/Archivos clave; sin Cómo se generó ni timezone",
     "levels": ["basica", "con-stack", "tutorial"],
     "default_nivel": "basica",
     "default_formato": "md",
     "cluster_mnemonic": "AGF",
-    "cluster_labels_es": ["Agrega", "Genera/Produce", "Archivos clave"]
+    "cluster_labels_es": ["Agrega", "Genera/Produce", "Archivos clave"],
+    "header_fields": ["Criticidad de aprobación / impacto", "Stats", "Nivel"]
   }
 }

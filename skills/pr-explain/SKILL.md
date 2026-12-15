@@ -135,11 +135,38 @@ Markdown con:
   entre módulos (obligatorio valorar en básica; esperado en con-stack+).
   Ver [resources/mermaid-tips.md](resources/mermaid-tips.md).
 
+#### Cabecera del documento (obligatoria)
+
+Justo bajo el título `# PR Explain — …`, en este orden:
+
+1. **Criticidad de aprobación / impacto** — una sola línea con color HTML:
+
+| Valor | Cuándo | Markup |
+|---|---|---|
+| **Bajo** | Docs, typos, tests cosméticos, sin runtime | `<span style="color:#1a7f37"><strong>Bajo</strong></span>` |
+| **Medio** | Scaffold, tooling, refactors amplios sin prod auth/datos | `<span style="color:#9a6700"><strong>Medio</strong></span>` |
+| **Alto** | Auth, datos, migraciones, API pública, seguridad, breaking | `<span style="color:#cf222e"><strong>Alto</strong></span>` |
+
+```markdown
+- **Criticidad de aprobación / impacto:** <span style="color:#9a6700"><strong>Medio</strong></span>
+```
+
+2. **Metadatos** (una línea por ítem; **sin** timezone ni “Generado: …”):
+   - Repo, PR + URL, ramas, autor
+   - **Stats:** `N archivos, <span style="color:#1a7f37">+X</span> / <span style="color:#cf222e">−Y</span>`
+   - **Nivel:** nombre completo + alias entre paréntesis — **nunca** solo `L1`/`L2`/`L3`:
+     - `Básica (L1)` · `Con-stack (L2)` · `Tutorial (L3)`
+     - Si el doc es una muestra de validación de la skill:
+       `Validación Nivel Básica (L1)` (idem Con-stack / Tutorial)
+
+3. **No** agregar sección “Cómo se generó” ni pie que repita el origen
+   (ya está en metadatos / chat).
+
 #### Contenido mínimo por nivel
 
 **básica**
 
-1. Metadatos (repo, PR, base→head, autor, stats).
+1. Cabecera (criticidad + metadatos con Nivel completo).
 2. Resumen en 2–4 oraciones (el "qué" y el "para qué").
 3. Clusters con impacto (bullets **Agrega** / **Genera/Produce** / **Archivos clave**).
 4. Impacto global (qué se puede correr / validar después del merge).
@@ -193,6 +220,8 @@ Responder con:
   **Genera/Produce** / **Archivos clave** (mnemónico interno **AGF**).
 - En **Archivos clave**, lista vertical de paths; nunca una sola línea
   separada por comas.
+- Cabecera: criticidad coloreada; stats `+` verde / `−` rojo; **Nivel** con
+  nombre completo (`Básica (L1)`, etc.); sin timezone ni “Cómo se generó”.
 - Snippets cortos (≈5–40 líneas) con path de origen.
 - Si el diff es enorme, priorizar clusters de mayor impacto y decir qué se
   omitió a propósito (p. ej. lockfile).

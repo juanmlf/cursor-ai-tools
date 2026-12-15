@@ -71,6 +71,9 @@
         "**Agrega:**",
         "**Genera/Produce:**",
         "**Archivos clave:**",
+        "Criticidad de aprobación",
+        "Básica (L1)",
+        "color:#1a7f37",
         "Mermaid",
         "/pr-explain"
       ]

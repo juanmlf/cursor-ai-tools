@@ -2,7 +2,8 @@
 
 Audiencia: onboarding profundo. **Solo si el usuario lo pide** (no es default).
 
-Incluye **todo** el outline de `con-stack`, más:
+Incluye **todo** el outline de `con-stack` (cabecera con
+**Nivel:** `Tutorial (L3)` o `Validación Nivel Tutorial (L3)`), más:
 
 10. **Orden de lectura sugerido**
     - Lista numerada de archivos/clusters (con Agrega / Genera/Produce / Archivos clave): qué abrir primero y por qué

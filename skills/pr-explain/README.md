@@ -72,12 +72,12 @@ Ejemplos:
 2. **Fija nivel y formato** (defaults: `basica` + `md`).
 3. **Junta metadata + diff** (`gh pr view` / `gh pr diff` o `git diff`).
 4. **Clusteriza** archivos por app/package/concern.
-5. **Redacta** según el outline del nivel (ver `resources/outline-*.md`); en cada cluster: **Agrega**, **Genera/Produce**, **Archivos clave** (lista vertical).
+5. **Redacta** según el outline del nivel (ver `resources/outline-*.md`): cabecera con criticidad coloreada, stats `+`/`−` coloreados, **Nivel** completo (`Básica (L1)`…); clusters **Agrega** / **Genera/Produce** / **Archivos clave** (lista vertical). Sin timezone ni “Cómo se generó”.
 6. **Guarda** el `.md` (p. ej. `docs/pr-explain/…`) sin secretos; PDF si se pidió.
 
 ## Qué genera
 
-Un Markdown (y opcionalmente PDF) con metadatos del PR, resumen, clusters en español (Agrega / Genera/Produce / Archivos clave), y según el nivel: Mermaid, snippets, contexto de stack, bibliografía y walkthrough.
+Un Markdown (y opcionalmente PDF) con criticidad Bajo/Medio/Alto, metadatos, resumen, clusters en español (Agrega / Genera/Produce / Archivos clave), y según el nivel: Mermaid, snippets, contexto de stack, bibliografía y walkthrough.
 
 ## Recursos
 

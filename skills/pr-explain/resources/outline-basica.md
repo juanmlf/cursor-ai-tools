@@ -5,7 +5,13 @@ Audiencia: developers que ya conocen el stack.
 Usar esta estructura en el documento generado:
 
 1. **Título** — `PR Explain — <título del PR>`
-2. **Metadatos** — repo, PR + URL, ramas base→head, autor, stats, nivel
+2. **Cabecera**
+   - **Criticidad de aprobación / impacto:** Bajo | Medio | Alto (HTML coloreado)
+   - Repo, PR + URL, ramas, autor
+   - **Stats:** `N archivos, <span style="color:#1a7f37">+X</span> / <span style="color:#cf222e">−Y</span>`
+   - **Nivel:** `Básica (L1)` o, si es muestra de validación,
+     `Validación Nivel Básica (L1)` — nunca solo `L1`
+   - Sin timezone, sin “Generado: …”, sin sección “Cómo se generó”
 3. **Resumen** — 2–4 oraciones (qué entrega y para qué)
 4. **Arquitectura / flujo** — Mermaid solo si cambió arquitectura o comportamiento
 5. **Clusters de cambio** — por cada cluster (mnemónico interno **AGF**;
@@ -15,6 +21,18 @@ Usar esta estructura en el documento generado:
    - **Archivos clave:** lista vertical (un `- \`path\`` por archivo)
    - Snippet opcional (path + lenguaje) debajo
 6. **Impacto** — runnable/buildable, cómo validar, riesgos de adopción (sin security review)
+
+Ejemplo de cabecera:
+
+```markdown
+- **Criticidad de aprobación / impacto:** <span style="color:#9a6700"><strong>Medio</strong></span>
+- **Repo:** owner/repo
+- **PR:** [#N](url)
+- **Ramas:** `main` → `feature`
+- **Autor:** login
+- **Stats:** 36 archivos, <span style="color:#1a7f37">+7838</span> / <span style="color:#cf222e">−7</span>
+- **Nivel:** Básica (L1)
+```
 
 Ejemplo de bloque por cluster:
 

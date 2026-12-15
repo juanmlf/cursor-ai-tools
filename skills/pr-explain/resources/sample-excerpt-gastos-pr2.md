@@ -5,9 +5,12 @@ PR: https://github.com/juanmlf/gastos-web-app/pull/2
 Título: `feat(m0): T001 scaffold monorepo Nx + Nest API + Vite web`  
 Ramas: `main` → `cursor/plan-001-mvp-a75e` · ~36 archivos · +7838 / −7
 
-Mnemónico interno **AGF** (Adds / Generates / Files). En el documento
-generado: solo **Agrega**, **Genera/Produce**, **Archivos clave** (lista
-vertical).
+Cabecera esperada: criticidad **Medio** (scaffold amplio, sin auth/prod aún),
+stats con `+` verde / `−` rojo, **Nivel:** `Validación Nivel Básica (L1)`.
+Sin timezone ni “Cómo se generó”.
+
+Mnemónico interno **AGF**. En el documento generado: solo **Agrega**,
+**Genera/Produce**, **Archivos clave** (lista vertical).
 
 ## Clusters esperados (resumen)
 
@@ -39,7 +42,3 @@ async function bootstrap(): Promise<void> {
   await app.listen(port);
 }
 ```
-
-El documento completo de muestra (L1) vive fuera del repo cuando se genera
-para validación humana; este excerpt queda versionado solo como ancla de
-fixture / contrato estático.
