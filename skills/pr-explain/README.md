@@ -77,7 +77,7 @@ Ejemplos:
 
 ## Qué genera
 
-Un Markdown (y opcionalmente PDF) con criticidad Bajo/Medio/Alto, metadatos, resumen, clusters en español (Agrega / Genera/Produce / Archivos clave), y según el nivel: Mermaid, snippets, contexto de stack, bibliografía y walkthrough.
+Un Markdown (y opcionalmente PDF) con criticidad Bajo/Medio/Alto, metadatos, resumen, clusters en español (Agrega / Genera/Produce / Archivos clave), y según el nivel: Mermaid, snippets, contexto de stack pedagógico (qué es / para qué / en este PR; jerga + español complementarios), bibliografía y walkthrough.
 
 ## Recursos
 

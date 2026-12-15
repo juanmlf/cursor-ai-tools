@@ -174,9 +174,31 @@ Justo bajo el título `# PR Explain — …`, en este orden:
 
 **con-stack** = básica +
 
-6. Contexto del stack detectado (lenguajes, frameworks, monorepo tooling).
+6. **Contexto del stack** (enseñar, no solo nombrar herramientas). Ver abajo.
 7. Bibliografía curada (docs oficiales / guías; 3–8 links reales, no inventados).
 8. Más snippets pedagógicos (bootstrap, config clave, contrato).
+
+##### Contexto del stack (nivel con-stack)
+
+Audiencia típica: alguien que **no** es del stack (p. ej. no-backend). El
+objetivo es que entienda qué hace cada pieza en este PR.
+
+Estructura **complementaria** (jerga y español claro se refuerzan; no forzar
+ambos en la misma celda de una tabla densa):
+
+1. Opcional: **mapa rápido** — tabla corta `Pieza | En una frase` (solo
+   orientación; una línea legible, sin apilar jerga).
+2. **Secciones por pieza** (`### Node`, `### Nx`, `### NestJS`, …). En cada una:
+   - **Qué es** — definición en español claro.
+   - **Para qué sirve** — valor habitual en un equipo/repo.
+   - **En este PR** — qué cambió o habilitó *acá* (puede usar términos
+     técnicos: *target*, *cache*, *TUI*, *daemon*, *workspace*…).
+3. Cuando uses un término técnico en **En este PR**, **definilo en la misma
+   sección** en una frase legible (no hace falta glosario global si ya quedó
+   claro in situ). Ej.: “*target* = nombre de un comando que Nx sabe ejecutar
+   (`lint`, `build`…)”.
+4. Prohibido dejar solo una fila tipo “Nx — Targets lint… TUI y daemon off”
+   sin explicación.
 
 **tutorial** = con-stack +
 
