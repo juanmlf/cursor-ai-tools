@@ -25,8 +25,12 @@ stats coloreados, **Nivel:** `Con-stack (L2)` o
    - Formato: título — URL — una línea de “para qué mirarlo”
    - No inventar URLs; si no hay fuente confiable, omitir
 
-Orden sugerido: cabecera → resumen → **contexto del stack** → arquitectura
-(Mermaid) → clusters → impacto → bibliografía.
+Orden sugerido: cabecera → resumen (viñetas si hay varias piezas) →
+**contexto del stack** → arquitectura (Mermaid) → clusters → impacto →
+bibliografía.
+
+El doc generado no incluye meta sobre la skill ni asides de “cómo
+escribimos”; solo contenido útil para quien lee el PR.
 
 Cada cluster: **Agrega** / **Genera/Produce** / **Archivos clave** (lista
 vertical). El mnemónico **AGF** se explica en la skill, no en el doc

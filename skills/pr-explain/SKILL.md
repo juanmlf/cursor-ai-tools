@@ -167,7 +167,8 @@ Justo bajo el título `# PR Explain — …`, en este orden:
 **básica**
 
 1. Cabecera (criticidad + metadatos con Nivel completo).
-2. Resumen en 2–4 oraciones (el "qué" y el "para qué").
+2. Resumen (el "qué" y el "para qué"). Si enumera apps/packages/piezas,
+   preferir **viñetas verticales** (no una sola línea densa con comas).
 3. Clusters con impacto (bullets **Agrega** / **Genera/Produce** / **Archivos clave**).
 4. Impacto global (qué se puede correr / validar después del merge).
 5. Mermaid + snippets **si** aplica cambio arquitectónico o de comportamiento.
@@ -244,6 +245,12 @@ Responder con:
   separada por comas.
 - Cabecera: criticidad coloreada; stats `+` verde / `−` rojo; **Nivel** con
   nombre completo (`Básica (L1)`, etc.); sin timezone ni “Cómo se generó”.
+- El Markdown generado es para lectores del PR: **sin** meta de proceso,
+  asides sobre “cómo escribimos”, compromisos internos ni notas de diseño
+  de la skill. La pedagogía (Qué es / Para qué / En este PR, jerga + español)
+  vive en esta skill; el doc solo aporta contenido útil del cambio.
+- En resúmenes y listas de piezas/apps/packages, preferir viñetas verticales
+  cuando una enumeración inline quede densa.
 - Snippets cortos (≈5–40 líneas) con path de origen.
 - Si el diff es enorme, priorizar clusters de mayor impacto y decir qué se
   omitió a propósito (p. ej. lockfile).

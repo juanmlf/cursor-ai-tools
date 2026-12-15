@@ -12,7 +12,18 @@ Usar esta estructura en el documento generado:
    - **Nivel:** `Básica (L1)` o, si es muestra de validación,
      `Validación Nivel Básica (L1)` — nunca solo `L1`
    - Sin timezone, sin “Generado: …”, sin sección “Cómo se generó”
-3. **Resumen** — 2–4 oraciones (qué entrega y para qué)
+3. **Resumen** — qué entrega y para qué. Si hay varias piezas (apps/packages),
+   usar viñetas verticales, p. ej.:
+
+   ```markdown
+   …tres piezas:
+   - `apps/api` → NestJS vacío
+   - `apps/web` → React+Vite con placeholder
+   - `packages/contracts` → OpenAPI del MVP
+   y la DX base…
+   ```
+
+   Misma idea ante cualquier enumeración densa inline de paths/módulos.
 4. **Arquitectura / flujo** — Mermaid solo si cambió arquitectura o comportamiento
 5. **Clusters de cambio** — por cada cluster (mnemónico interno **AGF**;
    etiquetas **solo en español**, sin letras A/G/F):
