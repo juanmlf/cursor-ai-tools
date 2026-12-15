@@ -20,4 +20,8 @@ Incluye **todo** el outline de `basica`, más:
    - No inventar URLs; si no hay fuente confiable, omitir
 
 Orden sugerido de secciones: metadatos → resumen → stack → arquitectura
-(Mermaid) → clusters → impacto → bibliografía.
+(Mermaid) → clusters (**AGF**) → impacto → bibliografía.
+
+Cada cluster sigue **AGF**: **A**dds (Agrega) · **G**enerates/Produces
+(Genera/Produce) · **F**iles / Key Files (Archivos clave). Ver
+[outline-basica.md](outline-basica.md).

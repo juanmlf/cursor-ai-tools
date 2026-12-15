@@ -101,12 +101,22 @@ típica:
 3. Contratos / API / schemas.
 4. Docs / tests / fixtures.
 
-Para **cada cluster** documentar:
+Para **cada cluster** documentar con el mnemónico **AGF**
+(**A**dds · **G**enerates/Produces · **F**iles / Key Files):
 
-- **Qué agrega o cambia** (1–3 oraciones).
-- **Qué produce en el codebase** (artefacto, runtime, contrato, DX).
-- Lista corta de archivos representativos (no volcar los 200 paths).
-- Snippet(s) solo cuando iluminan el cambio (ver nivel).
+| Letra | Inglés | Español | Qué escribir |
+|---|---|---|---|
+| **A** | Adds | Agrega | Qué agrega o cambia (1–3 oraciones). |
+| **G** | Generates / Produces | Genera / Produce | Qué produce en el codebase (artefacto, runtime, contrato, DX). |
+| **F** | Files / Key Files | Archivos clave | Lista corta de paths representativos (no volcar cientos). |
+
+En el Markdown generado, usar siempre estos bullets (etiqueta bilingüe):
+
+- **A — Adds (Agrega):** …
+- **G — Generates/Produces (Genera/Produce):** …
+- **F — Files / Key Files (Archivos clave):** `path`, …
+
+Snippet(s) debajo de AGF solo cuando iluminan el cambio (ver nivel).
 
 ### Paso 5 — Redactar el documento
 
@@ -126,7 +136,7 @@ Markdown con:
 
 1. Metadatos (repo, PR, base→head, autor, stats).
 2. Resumen en 2–4 oraciones (el "qué" y el "para qué").
-3. Clusters con impacto.
+3. Clusters con impacto (estructura **AGF** en cada uno).
 4. Impacto global (qué se puede correr / validar después del merge).
 5. Mermaid + snippets **si** aplica cambio arquitectónico o de comportamiento.
 
@@ -174,7 +184,7 @@ Responder con:
   docs del repo / fuentes oficiales verificables.
 - No hacer review de seguridad ni pedir merge; no sustituir a `pr-reviewer`.
 - No ejecutar `git push` / merge / deploy como parte de esta skill.
-- Clusters > lista plana de archivos.
+- Clusters > lista plana de archivos; cada cluster usa **AGF** (Adds / Generates / Files).
 - Snippets cortos (≈5–40 líneas) con path de origen.
 - Si el diff es enorme, priorizar clusters de mayor impacto y decir qué se
   omitió a propósito (p. ej. lockfile).

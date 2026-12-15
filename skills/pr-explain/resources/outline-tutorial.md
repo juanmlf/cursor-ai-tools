@@ -5,8 +5,9 @@ Audiencia: onboarding profundo. **Solo si el usuario lo pide** (no es default).
 Incluye **todo** el outline de `con-stack`, más:
 
 10. **Orden de lectura sugerido**
-    - Lista numerada de archivos/clusters: qué abrir primero y por qué
+    - Lista numerada de archivos/clusters (con AGF ya escrito): qué abrir primero y por qué
     - Distinguir “entender el diseño” vs “poder extender”
+    - Recordar: cada cluster usa **AGF** (Adds / Generates / Files)
 
 11. **Por qué estos patrones**
     - Motivación de las decisiones visibles en el PR (monorepo, contrato

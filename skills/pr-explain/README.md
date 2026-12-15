@@ -4,7 +4,9 @@
 
 ## Para qué sirve
 
-Explica y documenta un Pull Request: overview, clusters de archivos relacionados, impacto en el codebase, snippets y diagramas Mermaid. Tres niveles (`basica`, `con-stack`, `tutorial`). Salida por defecto en Markdown; PDF opcional.
+Explica y documenta un Pull Request: overview, clusters de archivos relacionados (mnemónico **AGF**), impacto en el codebase, snippets y diagramas Mermaid. Tres niveles (`basica`, `con-stack`, `tutorial`). Salida por defecto en Markdown; PDF opcional.
+
+**AGF** = **A**dds (Agrega) · **G**enerates/Produces (Genera/Produce) · **F**iles / Key Files (Archivos clave). Cada cluster del documento usa esos tres bullets.
 
 No reemplaza un code review: documenta **qué hace el PR** para onboarding o handoff.
 
@@ -70,12 +72,12 @@ Ejemplos:
 2. **Fija nivel y formato** (defaults: `basica` + `md`).
 3. **Junta metadata + diff** (`gh pr view` / `gh pr diff` o `git diff`).
 4. **Clusteriza** archivos por app/package/concern.
-5. **Redacta** según el outline del nivel (ver `resources/outline-*.md`).
+5. **Redacta** según el outline del nivel (ver `resources/outline-*.md`); en cada cluster usa **AGF** (Adds / Generates / Files).
 6. **Guarda** el `.md` (p. ej. `docs/pr-explain/…`) sin secretos; PDF si se pidió.
 
 ## Qué genera
 
-Un Markdown (y opcionalmente PDF) con metadatos del PR, resumen, clusters con impacto, y según el nivel: Mermaid, snippets, contexto de stack, bibliografía y walkthrough.
+Un Markdown (y opcionalmente PDF) con metadatos del PR, resumen, clusters AGF (Adds / Generates / Files), y según el nivel: Mermaid, snippets, contexto de stack, bibliografía y walkthrough.
 
 ## Recursos
 
