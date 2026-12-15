@@ -223,6 +223,7 @@ Las skills se activan solas cuando la conversación encaja con su descripción; 
 | [`calculo-fte`](skills/calculo-fte/README.md) | FTE y capacidad de un sprint de Jira (reuniones, BAU, sobrecarga por miembro). |
 | [`commit-formatter`](skills/commit-formatter/README.md) | Mensajes de commit con Conventional Commits a partir del diff. |
 | [`jira-ticket-generator`](skills/jira-ticket-generator/README.md) | Tickets de Jira estructurados desde contexto informal, con creación vía MCP tras aprobación. |
+| [`pr-explain`](skills/pr-explain/README.md) | Explica/documenta un PR (niveles básica, con-stack, tutorial) en Markdown o PDF. |
 | [`review-prd-readiness`](skills/review-prd-readiness/README.md) | Review de PRDs con lente PM: gaps, inconsistencias, score y status. |
 | [`set-collaborator-objectives`](skills/set-collaborator-objectives/README.md) | Definición de objetivos individuales alineados a KRs, Vertical y Skill Matrix. |
 | [`sprint-planning-assistant`](skills/sprint-planning-assistant/README.md) | Flujo guiado de sprint planning en 9 pasos (Jira + Slack). |

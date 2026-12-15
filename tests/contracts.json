@@ -60,6 +60,27 @@
         "jira-standards.mdc"
       ]
     },
+    "pr-explain": {
+      "must_contain": [
+        "basica",
+        "con-stack",
+        "tutorial",
+        "Cluster",
+        "AGF",
+        "Adds",
+        "**Agrega:**",
+        "**Genera/Produce:**",
+        "**Archivos clave:**",
+        "Criticidad de aprobación",
+        "Básica (L1)",
+        "color:#1a7f37",
+        "Qué es",
+        "Para qué sirve",
+        "En este PR",
+        "Mermaid",
+        "/pr-explain"
+      ]
+    },
     "review-prd-readiness": {
       "must_contain": [
         "Product Manager",

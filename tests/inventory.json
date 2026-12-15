@@ -10,6 +10,7 @@
     "calculo-fte",
     "commit-formatter",
     "jira-ticket-generator",
+    "pr-explain",
     "review-prd-readiness",
     "set-collaborator-objectives",
     "sprint-planning-assistant",
