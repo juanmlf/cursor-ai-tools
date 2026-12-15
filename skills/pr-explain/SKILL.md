@@ -101,22 +101,27 @@ típica:
 3. Contratos / API / schemas.
 4. Docs / tests / fixtures.
 
-Para **cada cluster** documentar con el mnemónico **AGF**
-(**A**dds · **G**enerates/Produces · **F**iles / Key Files):
+Para **cada cluster** usar el mnemónico **AGF** (como MoSCoW: se
+explica en la skill, no se imprime la sigla en el documento generado):
 
-| Letra | Inglés | Español | Qué escribir |
+| AGF | Inglés | Etiqueta en el documento | Qué escribir |
 |---|---|---|---|
-| **A** | Adds | Agrega | Qué agrega o cambia (1–3 oraciones). |
-| **G** | Generates / Produces | Genera / Produce | Qué produce en el codebase (artefacto, runtime, contrato, DX). |
-| **F** | Files / Key Files | Archivos clave | Lista corta de paths representativos (no volcar cientos). |
+| **A** | Adds | **Agrega** | Qué agrega o cambia (1–3 oraciones). |
+| **G** | Generates / Produces | **Genera/Produce** | Qué produce en el codebase (artefacto, runtime, contrato, DX). |
+| **F** | Files / Key Files | **Archivos clave** | Paths representativos en **lista vertical** (un bullet por path; no coma-separados). |
 
-En el Markdown generado, usar siempre estos bullets (etiqueta bilingüe):
+En el Markdown generado, **solo español** (sin letras A/G/F ni inglés):
 
-- **A — Adds (Agrega):** …
-- **G — Generates/Produces (Genera/Produce):** …
-- **F — Files / Key Files (Archivos clave):** `path`, …
+```markdown
+- **Agrega:** …
+- **Genera/Produce:** …
+- **Archivos clave:**
+  - `path/uno`
+  - `path/dos`
+```
 
-Snippet(s) debajo de AGF solo cuando iluminan el cambio (ver nivel).
+Snippet(s) debajo del bloque AGF solo cuando iluminan el cambio (ver nivel).
+No titular la sección del cluster como “AGF”; el mnemónico queda en la skill.
 
 ### Paso 5 — Redactar el documento
 
@@ -136,7 +141,7 @@ Markdown con:
 
 1. Metadatos (repo, PR, base→head, autor, stats).
 2. Resumen en 2–4 oraciones (el "qué" y el "para qué").
-3. Clusters con impacto (estructura **AGF** en cada uno).
+3. Clusters con impacto (bullets **Agrega** / **Genera/Produce** / **Archivos clave**).
 4. Impacto global (qué se puede correr / validar después del merge).
 5. Mermaid + snippets **si** aplica cambio arquitectónico o de comportamiento.
 
@@ -184,7 +189,10 @@ Responder con:
   docs del repo / fuentes oficiales verificables.
 - No hacer review de seguridad ni pedir merge; no sustituir a `pr-reviewer`.
 - No ejecutar `git push` / merge / deploy como parte de esta skill.
-- Clusters > lista plana de archivos; cada cluster usa **AGF** (Adds / Generates / Files).
+- Clusters > lista plana de archivos; cada cluster usa **Agrega** /
+  **Genera/Produce** / **Archivos clave** (mnemónico interno **AGF**).
+- En **Archivos clave**, lista vertical de paths; nunca una sola línea
+  separada por comas.
 - Snippets cortos (≈5–40 líneas) con path de origen.
 - Si el diff es enorme, priorizar clusters de mayor impacto y decir qué se
   omitió a propósito (p. ej. lockfile).

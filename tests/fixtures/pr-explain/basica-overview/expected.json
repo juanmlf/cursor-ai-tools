@@ -8,17 +8,22 @@
     "Cluster",
     "AGF",
     "Adds",
-    "Generates/Produces",
+    "Generates / Produces",
+    "**Agrega:**",
+    "**Genera/Produce:**",
+    "**Archivos clave:**",
+    "lista vertical",
     "Mermaid",
     "gh pr diff",
     "/pr-explain",
     "docs/pr-explain"
   ],
   "expected_output_shape": {
-    "pattern_hint": "Markdown con metadatos, Resumen, Clusters AGF (Adds/Generates/Files), Impacto",
+    "pattern_hint": "Markdown con metadatos, Resumen, Clusters (Agrega / Genera/Produce / Archivos clave en lista vertical), Impacto",
     "levels": ["basica", "con-stack", "tutorial"],
     "default_nivel": "basica",
     "default_formato": "md",
-    "cluster_mnemonic": "AGF"
+    "cluster_mnemonic": "AGF",
+    "cluster_labels_es": ["Agrega", "Genera/Produce", "Archivos clave"]
   }
 }

@@ -5,24 +5,29 @@ PR: https://github.com/juanmlf/gastos-web-app/pull/2
 Título: `feat(m0): T001 scaffold monorepo Nx + Nest API + Vite web`  
 Ramas: `main` → `cursor/plan-001-mvp-a75e` · ~36 archivos · +7838 / −7
 
-Cada cluster usa **AGF** = **A**dds (Agrega) · **G**enerates/Produces
-(Genera/Produce) · **F**iles / Key Files (Archivos clave).
+Mnemónico interno **AGF** (Adds / Generates / Files). En el documento
+generado: solo **Agrega**, **Genera/Produce**, **Archivos clave** (lista
+vertical).
 
-## Clusters esperados (resumen AGF)
+## Clusters esperados (resumen)
 
-| Cluster | A — Adds | G — Generates/Produces | F — Key Files (muestra) |
-|---|---|---|---|
-| Tooling monorepo | Workspace pnpm + Nx, ESLint/Prettier, lockfile | Scripts `lint` / `typecheck` / `build` / `dev:api` / `dev:web` | `package.json`, `nx.json`, `pnpm-workspace.yaml` |
-| `apps/api` | NestJS vacío (`main.ts` + `AppModule`) | Proceso en `:3000` | `apps/api/src/main.ts` |
-| `apps/web` | Placeholder React+Vite | UI en `:5173` | `apps/web/src/App.tsx` |
-| `packages/contracts` | OpenAPI 3.1 del MVP + build script | Contrato compartible (aún sin codegen a apps) | `packages/contracts/openapi.yaml` |
-| Docs / meta | README, `.nvmrc` (Node 22), tweak SDD | Instrucciones de arranque del scaffold | `README.md`, `.nvmrc` |
+| Cluster | Agrega | Genera/Produce |
+|---|---|---|
+| Tooling monorepo | Workspace pnpm + Nx, ESLint/Prettier, lockfile | Scripts `lint` / `typecheck` / `build` / `dev:api` / `dev:web` |
+| `apps/api` | NestJS vacío (`main.ts` + `AppModule`) | Proceso en `:3000` |
+| `apps/web` | Placeholder React+Vite | UI en `:5173` |
+| `packages/contracts` | OpenAPI 3.1 del MVP + build script | Contrato compartible (aún sin codegen a apps) |
+| Docs / meta | README, `.nvmrc` (Node 22), tweak SDD | Instrucciones de arranque del scaffold |
 
-## Ejemplo de bullets AGF
+## Ejemplo de bullets en el documento generado
 
-- **A — Adds (Agrega):** app Nest mínima (`AppModule` + `main.ts`) y targets Nx.
-- **G — Generates/Produces (Genera/Produce):** proceso HTTP en puerto `PORT` o 3000 (sin rutas de negocio).
-- **F — Files / Key Files (Archivos clave):** `apps/api/src/main.ts`, `apps/api/src/app.module.ts`
+```markdown
+- **Agrega:** app Nest mínima (`AppModule` + `main.ts`) y targets Nx.
+- **Genera/Produce:** proceso HTTP en puerto `PORT` o 3000 (sin rutas de negocio).
+- **Archivos clave:**
+  - `apps/api/src/main.ts`
+  - `apps/api/src/app.module.ts`
+```
 
 ## Snippet representativo
 
