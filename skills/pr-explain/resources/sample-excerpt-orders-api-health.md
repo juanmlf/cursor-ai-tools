@@ -1,7 +1,7 @@
 # Excerpt de ejemplo — example/orders-api#7 (nivel básica)
 
-Ejemplo de enseñanza autocontenido. El repo y el PR son ficticios: no hace
-falta clonar otro producto para seguirlo.
+Ejemplo de enseñanza autocontenido. No hace falta clonar otro producto
+para seguirlo.
 
 - **Repo:** `example/orders-api`
 - **PR:** #7 — `feat: add documented health endpoint`

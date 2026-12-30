@@ -37,9 +37,9 @@ Ejemplos:
 - `/pr-explain pr = https://github.com/example/orders-api/pull/7, nivel = tutorial, formato = pdf`
 - "Explicame el PR 12 en nivel básica"
 
-Ejemplo de enseñanza (repo ficticio `example/orders-api`; no hace falta
-clonar otro producto): el PR #7 agrega `GET /health` y una nota corta en el
-README. Excerpt en
+Ejemplo de enseñanza (`example/orders-api`; no hace falta clonar otro
+producto): el PR #7 agrega `GET /health` y una nota corta en el README.
+Excerpt en
 [resources/sample-excerpt-orders-api-health.md](resources/sample-excerpt-orders-api-health.md).
 
 ## Niveles
@@ -270,8 +270,8 @@ Responder con:
 
 ## Ejemplo
 
-Ejemplo público de enseñanza (ficticio, autocontenido; el lector no necesita
-otro repositorio):
+Ejemplo público de enseñanza (autocontenido; el lector no necesita otro
+repositorio):
 
 - Repo: `example/orders-api`
 - PR: #7 — `feat: add documented health endpoint`
