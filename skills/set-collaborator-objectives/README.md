@@ -2,6 +2,16 @@
 
 **Tipo:** skill global, pensada para el rol Engineering Manager.
 
+## Instalación
+
+Solo esta skill, en Cursor y para todos tus proyectos:
+
+```bash
+npx skills@latest add juanmlf/cursor-ai-tools --skill set-collaborator-objectives -g -a cursor
+```
+
+Esa instalación copia la carpeta de la skill. Esta skill lee `rules/`; esas rules siguen necesitando `./setup.sh` o esos archivos instalados de otra forma. La instalación completa del repo (agentes, rules y contexto de equipo) es `./setup.sh`; ver el [README principal](../../README.md).
+
 ## Para qué sirve
 
 Acompaña al EM en la definición de objetivos individuales de un colaborador: los alinea con los KRs del squad, los objetivos de la Vertical (área) y los objetivos personales del EM que puedan cascadear, toma en cuenta la historia del colaborador y su Skill Matrix, y propone 2–3 objetivos en un formato de 5 campos listo para cargar en la plataforma de objetivos de la organización.

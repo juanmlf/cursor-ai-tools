@@ -2,6 +2,16 @@
 
 **Tipo:** skill global (se instala para todos los equipos). Toma la configuración concreta del equipo activo.
 
+## Instalación
+
+Solo esta skill, en Cursor y para todos tus proyectos:
+
+```bash
+npx skills@latest add juanmlf/cursor-ai-tools --skill sprint-planning-assistant -g -a cursor
+```
+
+Esa instalación copia la carpeta de la skill. Esta skill lee `rules/`; esas rules siguen necesitando `./setup.sh` o esos archivos instalados de otra forma. La instalación completa del repo (agentes, rules y contexto de equipo) es `./setup.sh`; ver el [README principal](../../README.md).
+
 ## Para qué sirve
 
 Guía al Engineering Manager por un flujo de sprint planning de 9 pasos, ejecutando cada operación en Jira (y Slack al cierre) con confirmación previa: sprint, roadmap, BAU, soporte productivo, métricas mensuales, capacidad, objetivo del sprint y comunicación al equipo.

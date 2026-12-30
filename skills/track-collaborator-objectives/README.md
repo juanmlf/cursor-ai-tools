@@ -2,6 +2,16 @@
 
 **Tipo:** skill global, pensada para el rol Engineering Manager. Complementa a `set-collaborator-objectives`.
 
+## Instalación
+
+Solo esta skill, en Cursor y para todos tus proyectos:
+
+```bash
+npx skills@latest add juanmlf/cursor-ai-tools --skill track-collaborator-objectives -g -a cursor
+```
+
+Esa instalación copia la carpeta de la skill. Esta skill lee `rules/`; esas rules siguen necesitando `./setup.sh` o esos archivos instalados de otra forma. La instalación completa del repo (agentes, rules y contexto de equipo) es `./setup.sh`; ver el [README principal](../../README.md).
+
 ## Para qué sirve
 
 Hace el seguimiento mensual de los objetivos individuales ya definidos de un colaborador: confirma que sigan iguales a los cargados en la plataforma, fija la baseline de cada objetivo, registra el valor del mes con su fuente, revisa el accionable del mes anterior y define el del próximo (con ticket de Jira si hace falta).

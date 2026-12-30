@@ -19,11 +19,17 @@ Cuando pedís explicar, documentar o entender un PR, o usás `/pr-explain` / `pr
 - Repo git local y/o `gh` autenticado (GitHub CLI) para leer el PR y el diff.
 - Opcional: `pandoc` u otra herramienta si pedís `formato: pdf`.
 
-## Instalación / import
+## Instalación
 
-### Desde este monorepo (`cursor-ai-tools`)
+Solo esta skill, en Cursor y para todos tus proyectos:
 
-Con el setup del repo (symlink a `~/.agents/skills/`):
+```bash
+npx skills@latest add juanmlf/cursor-ai-tools --skill pr-explain -g -a cursor
+```
+
+Esa instalación copia la carpeta de la skill. La instalación completa del repo (agentes, rules y contexto de equipo) es `./setup.sh`; ver el [README principal](../../README.md).
+
+Con el setup del repo, la skill queda como symlink:
 
 ```bash
 ./setup.sh
@@ -32,21 +38,6 @@ Con el setup del repo (symlink a `~/.agents/skills/`):
 ```
 
 La skill queda en `~/.agents/skills/pr-explain` → `skills/pr-explain/` del clone.
-
-### Import estilo skillsdirectory (proyecto concreto)
-
-Para copiar la skill a un proyecto Cursor (`.agents/skills`), cuando esté publicada en un registry compatible:
-
-```bash
-npx -y skills add <source> --skill pr-explain --agent cursor
-```
-
-Hasta entonces, podés copiar o symlinkar la carpeta:
-
-```bash
-mkdir -p .agents/skills
-ln -s /ruta/a/cursor-ai-tools/skills/pr-explain .agents/skills/pr-explain
-```
 
 ## Cómo invocar
 

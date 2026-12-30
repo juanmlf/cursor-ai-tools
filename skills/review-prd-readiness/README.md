@@ -2,6 +2,16 @@
 
 **Tipo:** skill global. Usa el contexto del equipo activo para definir la audiencia.
 
+## Instalación
+
+Solo esta skill, en Cursor y para todos tus proyectos:
+
+```bash
+npx skills@latest add juanmlf/cursor-ai-tools --skill review-prd-readiness -g -a cursor
+```
+
+Esa instalación copia la carpeta de la skill. Esta skill lee `rules/`; esas rules siguen necesitando `./setup.sh` o esos archivos instalados de otra forma. La instalación completa del repo (agentes, rules y contexto de equipo) es `./setup.sh`; ver el [README principal](../../README.md).
+
 ## Para qué sirve
 
 Revisa un PRD (o un borrador) con lente de Product Manager y dice si está listo para alinear: completitud contra un template canónico, gaps de producto, inconsistencias y redundancias reales, score 0–100 con status (Listo / Casi listo / No listo), preguntas abiertas y recomendaciones de edición puntuales. No evalúa diseño técnico: eso corresponde al RFC.

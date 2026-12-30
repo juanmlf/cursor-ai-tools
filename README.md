@@ -16,7 +16,7 @@ Este repositorio se creó con la colaboración de Lucas Sequeira, Juan Leruga, E
 | **Rules** (`rules/`) | Instrucciones persistentes: comportamiento base, rol y contexto del equipo. | `~/.cursor/rules/` |
 | **Skills** (`skills/`) | Flujos paso a paso que el agente carga bajo demanda (sprint planning, objetivos, review de PRDs…). | `~/.agents/skills/` |
 
-Todo se instala como **symlinks** al repo: un `git pull` actualiza lo que Cursor usa.
+La instalación completa (`./setup.sh`) deja todo como **symlinks** al repo: un `git pull` actualiza lo que Cursor usa. También podés instalar **una skill sola** con el CLI de skills; ver [Instalar una skill](#instalar-una-skill).
 
 ---
 
@@ -41,6 +41,7 @@ Preferimos **Discussions** para dudas e ideas. Los **Issues** quedan para trabaj
 - **[Cursor Desktop](https://www.cursor.com/download)**.
 - **Git**.
 - **macOS o Linux** (en Windows, usar WSL2): el setup es un script bash que crea symlinks.
+- Para instalar una skill sola: **Node.js** (el CLI de skills pide 22.20 o superior) y `npx`.
 - Opcional, según las skills que uses: MCP de **Atlassian** (Jira/Confluence), **Slack**, **Google Drive** y un **browser MCP** (por ejemplo Playwright). Ver [Integraciones](#integraciones-mcp).
 
 ---
@@ -85,6 +86,24 @@ ls -l ~/.cursor/agents ~/.cursor/rules ~/.agents/skills
 ```
 
 Deberías ver symlinks apuntando a `~/cursor-ai-tools/...`. En Cursor, abrí el chat en modo **Agent** y pedí, por ejemplo, "armame un mensaje de commit": se debería activar `commit-formatter`.
+
+---
+
+## Instalar una skill
+
+Para probar o usar **una** skill sin clonar el repo, instalala con el CLI de skills. El comando queda disponible en todos tus proyectos (`-g`) y apunta a Cursor (`-a cursor`). Ejemplo con `commit-formatter`:
+
+```bash
+npx skills@latest add juanmlf/cursor-ai-tools --skill commit-formatter -g -a cursor
+```
+
+Cambiá `commit-formatter` por el nombre de la skill. Cada README de skill trae el comando con su nombre real. Las skills de un equipo usan el mismo repo y el mismo `--skill <nombre>`.
+
+`skills@latest` es la última versión del CLI en npm. El repo público alcanza: no hace falta publicarlo en un registro ni listarlo antes de instalar.
+
+Esa instalación copia la carpeta de esa skill (`SKILL.md`, `README.md` y sus recursos) a `~/.agents/skills/`. No instala agentes, rules ni el contexto del equipo. Las skills que leen `rules/` siguen necesitando `./setup.sh` o esos archivos instalados de otra forma. La instalación completa (agentes, rules, skills y contexto de equipo) sigue siendo [Instalación paso a paso](#instalación-paso-a-paso).
+
+Los dos caminos usan `~/.agents/skills/<nombre>`. Si ya tenés el symlink de `setup.sh`, una instalación posterior con el CLI puede reemplazarlo, y al revés. Para el flujo de equipo completo, usá `setup.sh`.
 
 ---
 
@@ -214,7 +233,7 @@ Archivos de cada equipo en `rules/teams/<equipo>/`:
 
 ## Skills
 
-Las skills se activan solas cuando la conversación encaja con su descripción; también podés nombrarlas explícitamente. Cada una tiene su propio README con el paso a paso.
+Las skills se activan solas cuando la conversación encaja con su descripción; también podés nombrarlas explícitamente. Cada una tiene su propio README con el paso a paso y el comando para instalarla sola.
 
 ### Globales (todos los equipos)
 
