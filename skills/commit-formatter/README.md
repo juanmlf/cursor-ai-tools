@@ -2,6 +2,16 @@
 
 **Tipo:** skill global (se instala para todos los equipos).
 
+## Instalación
+
+Solo esta skill, en Cursor y para todos tus proyectos:
+
+```bash
+npx skills@latest add juanmlf/cursor-ai-tools --skill commit-formatter -g -a cursor
+```
+
+Esa instalación copia la carpeta de la skill. La instalación completa del repo (agentes, rules y contexto de equipo) es `./setup.sh`; ver el [README principal](../../README.md).
+
 ## Para qué sirve
 
 Genera mensajes de commit que siguen [Conventional Commits](https://www.conventionalcommits.org/) a partir de los cambios reales del repo: elige el `type`, agrega `scope` solo cuando es claro, redacta en imperativo y suma cuerpo o `BREAKING CHANGE:` cuando hace falta.

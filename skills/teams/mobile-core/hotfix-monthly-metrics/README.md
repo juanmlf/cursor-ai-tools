@@ -2,6 +2,16 @@
 
 **Tipo:** skill del equipo `mobile-core` (se instala con `./setup.sh --team mobile-core`).
 
+## Instalación
+
+Solo esta skill, en Cursor y para todos tus proyectos:
+
+```bash
+npx skills@latest add juanmlf/cursor-ai-tools --skill hotfix-monthly-metrics -g -a cursor
+```
+
+Esa instalación copia la carpeta de la skill. Esta skill lee `rules/teams/mobile-core/`; esas rules siguen necesitando `./setup.sh --team mobile-core` o esos archivos instalados de otra forma. La instalación completa del repo (agentes, rules y contexto de equipo) es `./setup.sh`; ver el [README principal](../../../../README.md).
+
 ## Para qué sirve
 
 Produce el resumen mensual de solicitudes de hotfix a partir del canal de Slack donde corre el workflow de solicitudes: clasifica cada solicitud por el último estado de su hilo y publica métricas de volumen, aprobación, squads, plataforma, severidad, tickets creados y acumulado anual.

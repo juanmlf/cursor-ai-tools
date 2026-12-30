@@ -2,6 +2,16 @@
 
 **Tipo:** skill del equipo `mobile-core` (se instala con `./setup.sh --team mobile-core`).
 
+## Instalación
+
+Solo esta skill, en Cursor y para todos tus proyectos:
+
+```bash
+npx skills@latest add juanmlf/cursor-ai-tools --skill prioritize-quarter-initiatives -g -a cursor
+```
+
+Esa instalación copia la carpeta de la skill. Esta skill lee `rules/teams/mobile-core/`; esas rules siguen necesitando `./setup.sh --team mobile-core` o esos archivos instalados de otra forma. La instalación completa del repo (agentes, rules y contexto de equipo) es `./setup.sh`; ver el [README principal](../../../../README.md).
+
 ## Para qué sirve
 
 Orquesta el armado de un quarter: calcula la capacidad disponible, cierra la lista de candidatos, los puntúa contra los KRs del equipo, detecta dependencias, arma la propuesta MoSCoW validada contra capacidad y la formaliza en Jira y en la planilla de roadmap.

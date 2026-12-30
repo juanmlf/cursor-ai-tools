@@ -2,6 +2,16 @@
 
 **Tipo:** skill global (se instala para todos los equipos).
 
+## Instalación
+
+Solo esta skill, en Cursor y para todos tus proyectos:
+
+```bash
+npx skills@latest add juanmlf/cursor-ai-tools --skill jira-ticket-generator -g -a cursor
+```
+
+Esa instalación copia la carpeta de la skill. Esta skill lee `rules/`; esas rules siguen necesitando `./setup.sh` o esos archivos instalados de otra forma. La instalación completa del repo (agentes, rules y contexto de equipo) es `./setup.sh`; ver el [README principal](../../README.md).
+
 ## Para qué sirve
 
 Convierte contexto informal (requisitos de producto, hilos de Slack, notas de reunión, diagramas, debates técnicos) en tickets de Jira accionables con una estructura fija: **Objetivo → Alcance → Fuera de Alcance → Criterios de Aceptación**. Opcionalmente los crea o edita en Jira vía el MCP de Atlassian, siempre con aprobación previa.

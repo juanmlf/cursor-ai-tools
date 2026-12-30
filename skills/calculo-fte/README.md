@@ -2,6 +2,16 @@
 
 **Tipo:** skill global (se instala para todos los equipos).
 
+## Instalación
+
+Solo esta skill, en Cursor y para todos tus proyectos:
+
+```bash
+npx skills@latest add juanmlf/cursor-ai-tools --skill calculo-fte -g -a cursor
+```
+
+Esa instalación copia la carpeta de la skill. La instalación completa del repo (agentes, rules y contexto de equipo) es `./setup.sh`; ver el [README principal](../../README.md).
+
 ## Para qué sirve
 
 Calcula el FTE y la capacidad de un sprint de Jira y valida si cada miembro puede cumplir las tareas asignadas o si hay sobrecarga, contemplando reuniones del calendar, BAU y días no laborables.

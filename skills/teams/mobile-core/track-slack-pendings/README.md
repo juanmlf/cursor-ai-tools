@@ -2,6 +2,16 @@
 
 **Tipo:** skill del equipo `mobile-core` (se instala con `./setup.sh --team mobile-core`).
 
+## Instalación
+
+Solo esta skill, en Cursor y para todos tus proyectos:
+
+```bash
+npx skills@latest add juanmlf/cursor-ai-tools --skill track-slack-pendings -g -a cursor
+```
+
+Esa instalación copia la carpeta de la skill. Esta skill lee `rules/teams/mobile-core/`; esas rules siguen necesitando `./setup.sh --team mobile-core` o esos archivos instalados de otra forma. La instalación completa del repo (agentes, rules y contexto de equipo) es `./setup.sh`; ver el [README principal](../../../../README.md).
+
 ## Para qué sirve
 
 Mantiene un inventario accionable de pedidos abiertos hacia el EM o el equipo en Slack: combina un barrido fresco de menciones, canales y DMs con un registro local "must-track", para que ningún pedido se pierda aunque el barrido no lo vuelva a encontrar.

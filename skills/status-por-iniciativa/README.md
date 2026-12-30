@@ -2,6 +2,16 @@
 
 **Tipo:** skill global (se instala para todos los equipos).
 
+## Instalación
+
+Solo esta skill, en Cursor y para todos tus proyectos:
+
+```bash
+npx skills@latest add juanmlf/cursor-ai-tools --skill status-por-iniciativa -g -a cursor
+```
+
+Esa instalación copia la carpeta de la skill. La instalación completa del repo (agentes, rules y contexto de equipo) es `./setup.sh`; ver el [README principal](../../README.md).
+
 ## Para qué sirve
 
 Analiza una o varias épicas y/o user stories a la fecha de ejecución y arma un informe de avance, desvíos, riesgos por miembro, motivos de atraso y carry over proyectado del sprint.
