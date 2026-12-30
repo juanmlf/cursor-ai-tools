@@ -6,9 +6,9 @@
 
 Explica y documenta un Pull Request: overview, clusters de archivos relacionados (mnemónico **AGF**), impacto en el codebase, snippets y diagramas Mermaid. Tres niveles (`basica`, `con-stack`, `tutorial`). Salida por defecto en Markdown; PDF opcional.
 
-**AGF** (mnemónico interno, como MoSCoW) = **A**dds · **G**enerates/Produces · **F**iles / Key Files. En el documento generado se usan solo las etiquetas en español: **Agrega**, **Genera/Produce**, **Archivos clave** (esta última como lista vertical de paths, no coma-separados).
+**AGF** (mnemónico interno) = **A**dds · **G**enerates/Produces · **F**iles / Key Files. En el documento generado, por defecto, las etiquetas son **Agrega**, **Genera/Produce**, **Archivos clave** (esta última como lista vertical de paths, no coma-separados). Si el usuario pide otro idioma, traducir esas etiquetas.
 
-No reemplaza un code review: documenta **qué hace el PR** para onboarding o handoff.
+No reemplaza un code review: documenta **qué hace el PR**. Sirve para bajar la carga cognitiva de un PR grande, para quien no conoce el stack del repo, y para quien aprueba y necesita entender la tecnología, la arquitectura o el problema que el PR atiende. También cubre onboarding y handoff.
 
 ## Cuándo se activa
 
@@ -63,10 +63,10 @@ ln -s /ruta/a/cursor-ai-tools/skills/pr-explain .agents/skills/pr-explain
 Ejemplos:
 
 - `/pr-explain`
-- `/pr-explain pr = 7, nivel = con-stack` (el 7 es el PR inventado de `example/orders-api`)
+- `/pr-explain pr = 7, nivel = con-stack` (el 7 es el PR de ejemplo de `example/orders-api`)
 - "Documentá https://github.com/example/orders-api/pull/7 en nivel tutorial"
 
-Caso de ejemplo público: ver [`resources/sample-excerpt-orders-api-health.md`](resources/sample-excerpt-orders-api-health.md). Un lector no necesita otro repo para seguirlo.
+Ejemplo público: ver [`resources/sample-excerpt-orders-api-health.md`](resources/sample-excerpt-orders-api-health.md). Un lector no necesita otro repo para seguirlo.
 
 ## Paso a paso
 
@@ -79,7 +79,7 @@ Caso de ejemplo público: ver [`resources/sample-excerpt-orders-api-health.md`](
 
 ## Qué genera
 
-Un Markdown (y opcionalmente PDF) con criticidad Bajo/Medio/Alto, metadatos, resumen, clusters en español (Agrega / Genera/Produce / Archivos clave), y según el nivel: Mermaid, snippets, contexto de stack pedagógico (qué es / para qué / en este PR; jerga + español complementarios), bibliografía y walkthrough.
+Un Markdown (y opcionalmente PDF) con criticidad Bajo/Medio/Alto, metadatos, resumen, clusters (por defecto Agrega / Genera/Produce / Archivos clave), y según el nivel: Mermaid, snippets, contexto de stack pedagógico (qué es / para qué / en este PR; jerga y lenguaje llano complementarios), bibliografía y walkthrough. El idioma por defecto es español; si el usuario pide otro, el documento se redacta en ese idioma.
 
 ## Recursos
 
@@ -89,7 +89,7 @@ Un Markdown (y opcionalmente PDF) con criticidad Bajo/Medio/Alto, metadatos, res
 | [`resources/outline-con-stack.md`](resources/outline-con-stack.md) | Estructura L2 |
 | [`resources/outline-tutorial.md`](resources/outline-tutorial.md) | Estructura L3 |
 | [`resources/mermaid-tips.md`](resources/mermaid-tips.md) | Criterios para diagramas |
-| [`resources/sample-excerpt-orders-api-health.md`](resources/sample-excerpt-orders-api-health.md) | Excerpt inventado: `GET /health` + nota README en `example/orders-api` |
+| [`resources/sample-excerpt-orders-api-health.md`](resources/sample-excerpt-orders-api-health.md) | Excerpt de ejemplo: `GET /health` + nota README en `example/orders-api` |
 
 ## Límites
 

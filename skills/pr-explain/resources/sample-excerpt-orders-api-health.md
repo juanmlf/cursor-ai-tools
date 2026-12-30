@@ -1,7 +1,7 @@
-# Excerpt inventado — example/orders-api#7 (nivel básica)
+# Excerpt de ejemplo — example/orders-api#7 (nivel básica)
 
-Caso de enseñanza autocontenido. El repo y el PR son ficticios: no hace falta
-clonar otro producto para seguir el ejemplo.
+Ejemplo de enseñanza autocontenido. El repo y el PR son ficticios: no hace
+falta clonar otro producto para seguirlo.
 
 - **Repo:** `example/orders-api`
 - **PR:** #7 — `feat: add documented health endpoint`
@@ -13,8 +13,8 @@ clonar otro producto para seguir el ejemplo.
 Cabecera esperada: criticidad **Medio**, stats con `+` verde / `−` rojo,
 **Nivel:** `Básica (L1)`. Sin timezone ni “Cómo se generó”.
 
-Mnemónico interno **AGF**. En el documento generado: solo **Agrega**,
-**Genera/Produce**, **Archivos clave** (lista vertical).
+Mnemónico interno **AGF**. En el documento generado, etiquetas por defecto:
+**Agrega**, **Genera/Produce**, **Archivos clave** (lista vertical).
 
 ## Resumen esperado
 

@@ -23,9 +23,10 @@ contexto si el PR introduce estructura nueva.
 - Sin estilos extravagantes ni emojis en nodos.
 - Cerrar el fence como ` ```mermaid ` … ` ``` `.
 
-## Ejemplo mínimo (caso inventado `example/orders-api`)
+## Ejemplo mínimo
 
-El PR #7 agrega `GET /health`. Tres nodos alcanzan:
+Contexto: el PR de ejemplo `example/orders-api` #7 agrega `GET /health`.
+Tres nodos alcanzan:
 
 ```mermaid
 flowchart LR

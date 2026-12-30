@@ -37,8 +37,8 @@ Ejemplos:
 - `/pr-explain pr = https://github.com/example/orders-api/pull/7, nivel = tutorial, formato = pdf`
 - "Explicame el PR 12 en nivel básica"
 
-Caso inventado de enseñanza (repo ficticio, sin clonar otro producto): el
-PR #7 de `example/orders-api` agrega `GET /health` y una nota corta en el
+Ejemplo de enseñanza (repo ficticio `example/orders-api`; no hace falta
+clonar otro producto): el PR #7 agrega `GET /health` y una nota corta en el
 README. Excerpt en
 [resources/sample-excerpt-orders-api-health.md](resources/sample-excerpt-orders-api-health.md).
 
@@ -46,9 +46,9 @@ README. Excerpt en
 
 | Nivel | Alias | Audiencia | Incluye |
 |---|---|---|---|
-| **básica** | L1 | Devs que conocen el stack | Overview + clusters + impacto. Mermaid y snippets **si** cambió arquitectura o comportamiento. |
-| **con-stack** | L2 | Quien aprende el stack | Todo lo de básica + contexto de stack + bibliografía curada + más snippets pedagógicos. |
-| **tutorial** | L3 | Onboarding profundo | Todo lo de con-stack + walkthrough (por qué existen los patrones, pitfalls, orden de lectura sugerido). **Solo si el usuario lo pide**; no es default. |
+| **básica** | L1 | Quien ya conoce el stack del repo | Overview + clusters + impacto. Mermaid y snippets **si** cambió arquitectura o comportamiento. |
+| **con-stack** | L2 | Quien no conoce todavía el stack del repo | Todo lo de básica + contexto de stack + bibliografía curada + más snippets pedagógicos. |
+| **tutorial** | L3 | Walkthrough profundo del cambio | Todo lo de con-stack + walkthrough (por qué existen los patrones, pitfalls, orden de lectura sugerido). **Solo si el usuario lo pide**; no es default. |
 
 Si el usuario no especifica nivel → **basica**.
 
@@ -106,23 +106,26 @@ típica:
 3. Contratos / API / schemas.
 4. Docs / tests / fixtures.
 
-Para **cada cluster** usar el mnemónico **AGF** (como MoSCoW: se
-explica en la skill, no se imprime la sigla en el documento generado):
+Para **cada cluster** usar el mnemónico **AGF** (se explica en la skill;
+no se imprime la sigla en el documento generado):
 
-| AGF | Inglés | Etiqueta en el documento | Qué escribir |
+| AGF | Inglés | Etiqueta por defecto (español) | Qué escribir |
 |---|---|---|---|
 | **A** | Adds | **Agrega** | Qué agrega o cambia (1–3 oraciones). |
 | **G** | Generates / Produces | **Genera/Produce** | Qué produce en el codebase (artefacto, runtime, contrato, DX). |
 | **F** | Files / Key Files | **Archivos clave** | Paths representativos en **lista vertical** (un bullet por path; no coma-separados). |
 
-En el Markdown generado, **solo español** (sin letras A/G/F ni inglés):
+En el Markdown generado, etiquetas en el idioma del documento (español por
+defecto). No imprimir letras A/G/F. Ejemplo con las etiquetas por defecto:
 
 ```markdown
-- **Agrega:** …
-- **Genera/Produce:** …
+### Endpoint de salud
+
+- **Agrega:** handler `health` y registro de `GET /health` en el servidor.
+- **Genera/Produce:** respuesta JSON `{ "status": "ok" }` (HTTP 200) cuando el proceso está arriba.
 - **Archivos clave:**
-  - `path/uno`
-  - `path/dos`
+  - `src/health.js`
+  - `src/server.js`
 ```
 
 Snippet(s) debajo del bloque AGF solo cuando iluminan el cambio (ver nivel).
@@ -130,7 +133,9 @@ No titular la sección del cluster como “AGF”; el mnemónico queda en la ski
 
 ### Paso 5 — Redactar el documento
 
-Seguir el outline del nivel elegido. Idioma: **español**, tono directo.
+Seguir el outline del nivel elegido. Idioma: **español por defecto**; si el
+usuario pide otro idioma, redactar el documento, outlines y reglas en ese
+idioma. Tono directo.
 Markdown con:
 
 - Títulos claros (`#`, `##`).
@@ -172,8 +177,9 @@ Justo bajo el título `# PR Explain — …`, en este orden:
 **básica**
 
 1. Cabecera (criticidad + metadatos con Nivel completo).
-2. Resumen (el "qué" y el "para qué"). Si enumera apps/packages/piezas,
-   preferir **viñetas verticales** (no una sola línea densa con comas).
+2. Resumen (el "qué" y el "para qué"). Si una lista quedaría densa en una
+   sola línea, usar **viñetas verticales**. Vale para un repo con una pieza
+   o con varias; no asumir apps/packages.
 3. Clusters con impacto (bullets **Agrega** / **Genera/Produce** / **Archivos clave**).
 4. Impacto global (qué se puede correr / validar después del merge).
 5. Mermaid + snippets **si** aplica cambio arquitectónico o de comportamiento.
@@ -186,23 +192,24 @@ Justo bajo el título `# PR Explain — …`, en este orden:
 
 ##### Contexto del stack (nivel con-stack)
 
-Audiencia típica: alguien que **no** es del stack (p. ej. no-backend). El
-objetivo es que entienda qué hace cada pieza en este PR.
+Audiencia típica: alguien que **no** conoce todavía el stack del repo.
+El objetivo es que entienda qué hace cada pieza en este PR.
 
-Estructura **complementaria** (jerga y español claro se refuerzan; no forzar
-ambos en la misma celda de una tabla densa):
+Estructura **complementaria** (jerga y lenguaje llano del documento se
+refuerzan; no forzar ambos en la misma celda de una tabla densa):
 
 1. Opcional: **mapa rápido** — tabla corta `Pieza | En una frase` (solo
    orientación; una línea legible, sin apilar jerga).
-2. **Secciones por pieza** (`### Node`, `### HTTP`, `### Express`, …). En cada una:
-   - **Qué es** — definición en español claro.
+2. **Secciones por pieza** (una sección por herramienta o concepto relevante
+   del PR). En cada una:
+   - **Qué es** — definición en lenguaje llano, en el idioma del documento.
    - **Para qué sirve** — valor habitual en un equipo/repo.
    - **En este PR** — qué cambió o habilitó *acá* (puede usar términos
-     técnicos: *handler*, *ruta*, *JSON*, *probe*…).
+     técnicos del diff).
 3. Cuando uses un término técnico en **En este PR**, **definilo en la misma
    sección** en una frase legible (no hace falta glosario global si ya quedó
-   claro in situ). Ej.: “*handler* = la función que responde a una ruta HTTP”.
-4. Prohibido dejar solo una fila tipo “Express — GET /health JSON 200”
+   claro in situ).
+4. Prohibido dejar solo una fila que nombre la herramienta y el cambio
    sin explicación.
 
 **tutorial** = con-stack +
@@ -244,24 +251,26 @@ Responder con:
 - No hacer review de seguridad ni pedir merge; no sustituir a `pr-reviewer`.
 - No ejecutar `git push` / merge / deploy como parte de esta skill.
 - Clusters > lista plana de archivos; cada cluster usa **Agrega** /
-  **Genera/Produce** / **Archivos clave** (mnemónico interno **AGF**).
+  **Genera/Produce** / **Archivos clave** (mnemónico interno **AGF**), o
+  las mismas tres ideas traducidas si el documento no está en español.
 - En **Archivos clave**, lista vertical de paths; nunca una sola línea
   separada por comas.
 - Cabecera: criticidad coloreada; stats `+` verde / `−` rojo; **Nivel** con
   nombre completo (`Básica (L1)`, etc.); sin timezone ni “Cómo se generó”.
 - El Markdown generado es para lectores del PR: **sin** meta de proceso,
   asides sobre “cómo escribimos”, compromisos internos ni notas de diseño
-  de la skill. La pedagogía (Qué es / Para qué / En este PR, jerga + español)
-  vive en esta skill; el doc solo aporta contenido útil del cambio.
-- En resúmenes y listas de piezas/apps/packages, preferir viñetas verticales
-  cuando una enumeración inline quede densa.
+  de la skill. La pedagogía (Qué es / Para qué / En este PR, jerga +
+  lenguaje llano) vive en esta skill; el doc solo aporta contenido útil del
+  cambio.
+- En resúmenes y listas, preferir viñetas verticales cuando una enumeración
+  inline quede densa. El repo puede tener una pieza o muchas.
 - Snippets cortos (≈5–40 líneas) con path de origen.
 - Si el diff es enorme, priorizar clusters de mayor impacto y decir qué se
   omitió a propósito (p. ej. lockfile).
 
-## Ejemplo inventado
+## Ejemplo
 
-Caso público de enseñanza (ficticio, autocontenido; el lector no necesita
+Ejemplo público de enseñanza (ficticio, autocontenido; el lector no necesita
 otro repositorio):
 
 - Repo: `example/orders-api`
