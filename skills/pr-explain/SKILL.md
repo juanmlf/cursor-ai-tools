@@ -17,7 +17,7 @@ archivos** y **qué produce eso en el codebase**. No es un review de calidad
 
 | Argumento | Obligatorio | Valores / default |
 |---|---|---|
-| `pr` | No* | Número (`2`), URL de GitHub, o `rama actual` |
+| `pr` | No* | Número (`7`), URL de GitHub, o `rama actual` |
 | `nivel` | No | `basica` (default) \| `con-stack` \| `tutorial` |
 | `formato` | No | `md` (default) \| `pdf` |
 
@@ -33,9 +33,14 @@ Recomendación de invocación:
 Ejemplos:
 
 - `/pr-explain` → PR de la rama actual vs base, nivel `basica`, Markdown.
-- `/pr-explain pr = 2, nivel = con-stack`
-- `/pr-explain pr = https://github.com/owner/repo/pull/2, nivel = tutorial, formato = pdf`
+- `/pr-explain pr = 7, nivel = con-stack`
+- `/pr-explain pr = https://github.com/example/orders-api/pull/7, nivel = tutorial, formato = pdf`
 - "Explicame el PR 12 en nivel básica"
+
+Caso inventado de enseñanza (repo ficticio, sin clonar otro producto): el
+PR #7 de `example/orders-api` agrega `GET /health` y una nota corta en el
+README. Excerpt en
+[resources/sample-excerpt-orders-api-health.md](resources/sample-excerpt-orders-api-health.md).
 
 ## Niveles
 
@@ -189,16 +194,15 @@ ambos en la misma celda de una tabla densa):
 
 1. Opcional: **mapa rápido** — tabla corta `Pieza | En una frase` (solo
    orientación; una línea legible, sin apilar jerga).
-2. **Secciones por pieza** (`### Node`, `### Nx`, `### NestJS`, …). En cada una:
+2. **Secciones por pieza** (`### Node`, `### HTTP`, `### Express`, …). En cada una:
    - **Qué es** — definición en español claro.
    - **Para qué sirve** — valor habitual en un equipo/repo.
    - **En este PR** — qué cambió o habilitó *acá* (puede usar términos
-     técnicos: *target*, *cache*, *TUI*, *daemon*, *workspace*…).
+     técnicos: *handler*, *ruta*, *JSON*, *probe*…).
 3. Cuando uses un término técnico en **En este PR**, **definilo en la misma
    sección** en una frase legible (no hace falta glosario global si ya quedó
-   claro in situ). Ej.: “*target* = nombre de un comando que Nx sabe ejecutar
-   (`lint`, `build`…)”.
-4. Prohibido dejar solo una fila tipo “Nx — Targets lint… TUI y daemon off”
+   claro in situ). Ej.: “*handler* = la función que responde a una ruta HTTP”.
+4. Prohibido dejar solo una fila tipo “Express — GET /health JSON 200”
    sin explicación.
 
 **tutorial** = con-stack +
@@ -255,9 +259,15 @@ Responder con:
 - Si el diff es enorme, priorizar clusters de mayor impacto y decir qué se
   omitió a propósito (p. ej. lockfile).
 
-## Gold sample (validación)
+## Ejemplo inventado
 
-PR de referencia para la primera iteración:
-https://github.com/juanmlf/gastos-web-app/pull/2  
-(scaffold monorepo Nx + Nest API + Vite web + OpenAPI). Un excerpt de fixture
-está en [resources/sample-excerpt-gastos-pr2.md](resources/sample-excerpt-gastos-pr2.md).
+Caso público de enseñanza (ficticio, autocontenido; el lector no necesita
+otro repositorio):
+
+- Repo: `example/orders-api`
+- PR: #7 — `feat: add documented health endpoint`
+- Cambio: `GET /health` responde `{ "status": "ok" }` y el README documenta
+  cómo invocarlo.
+- Clusters: endpoint de salud · nota en README
+- Criticidad: **Medio** (ruta HTTP nueva, sin auth ni datos de negocio)
+- Excerpt L1: [resources/sample-excerpt-orders-api-health.md](resources/sample-excerpt-orders-api-health.md)

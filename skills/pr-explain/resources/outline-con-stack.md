@@ -12,12 +12,12 @@ stats coloreados, **Nivel:** `Con-stack (L2)` o
    - Por cada pieza relevante del PR, un `###` con:
      - **Qué es**
      - **Para qué sirve**
-     - **En este PR** (aquí sí pueden aparecer *targets*, *cache*, *TUI*,
-       *daemon*, etc., **definidos en una frase** al usarlos)
+     - **En este PR** (aquí sí pueden aparecer *handler*, *ruta*, *JSON*,
+       *probe*, etc., **definidos en una frase** al usarlos)
    - No dejar solo una tabla jerga-only.
 
 8. **Snippets pedagógicos**
-   - Más ejemplos que en básica (bootstrap, config clave, contrato)
+   - Más ejemplos que en básica (handler, registro de ruta, nota de README)
    - Cada snippet: por qué importa + qué leer después
 
 9. **Bibliografía curada** (3–8 links)
@@ -36,18 +36,15 @@ Cada cluster: **Agrega** / **Genera/Produce** / **Archivos clave** (lista
 vertical). El mnemónico **AGF** se explica en la skill, no en el doc
 generado. Ver [outline-basica.md](outline-basica.md).
 
-Ejemplo de sección de pieza:
+Ejemplo de sección de pieza (mismo caso inventado):
 
 ```markdown
-### Nx 24
+### Express (HTTP)
 
-- **Qué es:** herramienta que orquesta varios proyectos en un mismo repo
-  (monorepo): sabe qué construir, en qué orden y qué puede reutilizar.
-- **Para qué sirve:** un solo comando (`pnpm lint`, `pnpm build`) dispara el
-  trabajo en API, web y packages sin scripts sueltos por carpeta.
-- **En este PR:** declara *targets* (`lint`, `typecheck`, `build`, `serve`) —
-  un target es un comando nombrado que Nx ejecuta por project. Usa *cache*
-  (si no cambió el input, reusa el resultado). Apaga el *TUI* (UI animada en
-  la terminal) y el *daemon* (proceso Nx en segundo plano) para evitar fallos
-  locales falsos.
+- **Qué es:** una librería de Node que arma un servidor web: recibe pedidos
+  HTTP y los deriva a funciones.
+- **Para qué sirve:** exponer URLs (rutas) sin escribir el servidor desde cero.
+- **En este PR:** registra la *ruta* `GET /health` — una ruta es la
+  combinación de método + path que el cliente pide. El *handler* (la función
+  que responde) devuelve JSON `{ "status": "ok" }` con código 200.
 ```

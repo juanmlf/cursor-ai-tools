@@ -63,8 +63,10 @@ ln -s /ruta/a/cursor-ai-tools/skills/pr-explain .agents/skills/pr-explain
 Ejemplos:
 
 - `/pr-explain`
-- `/pr-explain pr = 2, nivel = con-stack`
-- "Documentá https://github.com/owner/repo/pull/12 en nivel tutorial"
+- `/pr-explain pr = 7, nivel = con-stack` (el 7 es el PR inventado de `example/orders-api`)
+- "Documentá https://github.com/example/orders-api/pull/7 en nivel tutorial"
+
+Caso de ejemplo público: ver [`resources/sample-excerpt-orders-api-health.md`](resources/sample-excerpt-orders-api-health.md). Un lector no necesita otro repo para seguirlo.
 
 ## Paso a paso
 
@@ -87,7 +89,7 @@ Un Markdown (y opcionalmente PDF) con criticidad Bajo/Medio/Alto, metadatos, res
 | [`resources/outline-con-stack.md`](resources/outline-con-stack.md) | Estructura L2 |
 | [`resources/outline-tutorial.md`](resources/outline-tutorial.md) | Estructura L3 |
 | [`resources/mermaid-tips.md`](resources/mermaid-tips.md) | Criterios para diagramas |
-| [`resources/sample-excerpt-gastos-pr2.md`](resources/sample-excerpt-gastos-pr2.md) | Excerpt de validación (gastos-web-app PR #2) |
+| [`resources/sample-excerpt-orders-api-health.md`](resources/sample-excerpt-orders-api-health.md) | Excerpt inventado: `GET /health` + nota README en `example/orders-api` |
 
 ## Límites
 

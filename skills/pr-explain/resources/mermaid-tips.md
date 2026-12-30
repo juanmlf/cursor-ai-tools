@@ -18,22 +18,19 @@ contexto si el PR introduce estructura nueva.
 
 - `flowchart TB` o `LR` para estructura y flujos.
 - `sequenceDiagram` para llamadas entre cliente/API/auth.
-- Nodos con nombres de paths reales (`apps/api`, `packages/contracts`).
+- Nodos con nombres de paths reales del PR (`src/health.js`, `README.md`).
 - Máximo ~12 nodos; si hay más, un diagrama por cluster.
 - Sin estilos extravagantes ni emojis en nodos.
 - Cerrar el fence como ` ```mermaid ` … ` ``` `.
 
-## Ejemplo mínimo (monorepo)
+## Ejemplo mínimo (caso inventado `example/orders-api`)
+
+El PR #7 agrega `GET /health`. Tres nodos alcanzan:
 
 ```mermaid
-flowchart TB
-  root[repo root / Nx + pnpm]
-  api[apps/api NestJS]
-  web[apps/web React+Vite]
-  contracts[packages/contracts OpenAPI]
-  root --> api
-  root --> web
-  root --> contracts
-  api -. consume .- contracts
-  web -. consume .- contracts
+flowchart LR
+  cliente[Cliente o probe]
+  api[orders-api]
+  health["GET /health"]
+  cliente --> api --> health
 ```

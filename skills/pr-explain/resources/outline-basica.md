@@ -13,14 +13,12 @@ Usar esta estructura en el documento generado:
      `Validación Nivel Básica (L1)` — nunca solo `L1`
    - Sin timezone, sin “Generado: …”, sin sección “Cómo se generó”
 3. **Resumen** — qué entrega y para qué. Si hay varias piezas (apps/packages),
-   usar viñetas verticales, p. ej.:
+   usar viñetas verticales, p. ej. el caso inventado:
 
    ```markdown
-   …tres piezas:
-   - `apps/api` → NestJS vacío
-   - `apps/web` → React+Vite con placeholder
-   - `packages/contracts` → OpenAPI del MVP
-   y la DX base…
+   Este PR agrega dos piezas:
+   - `src/health.js` → handler de `GET /health`
+   - `README.md` → nota de cómo consultar el endpoint
    ```
 
    Misma idea ante cualquier enumeración densa inline de paths/módulos.
@@ -33,26 +31,26 @@ Usar esta estructura en el documento generado:
    - Snippet opcional (path + lenguaje) debajo
 6. **Impacto** — runnable/buildable, cómo validar, riesgos de adopción (sin security review)
 
-Ejemplo de cabecera:
+Ejemplo de cabecera (caso inventado `example/orders-api` PR #7):
 
 ```markdown
 - **Criticidad de aprobación / impacto:** <span style="color:#9a6700"><strong>Medio</strong></span>
-- **Repo:** owner/repo
-- **PR:** [#N](url)
-- **Ramas:** `main` → `feature`
-- **Autor:** login
-- **Stats:** 36 archivos, <span style="color:#1a7f37">+7838</span> / <span style="color:#cf222e">−7</span>
+- **Repo:** example/orders-api
+- **PR:** [#7](https://github.com/example/orders-api/pull/7)
+- **Ramas:** `main` → `feat/health-endpoint`
+- **Autor:** dev-ejemplo
+- **Stats:** 3 archivos, <span style="color:#1a7f37">+24</span> / <span style="color:#cf222e">−1</span>
 - **Nivel:** Básica (L1)
 ```
 
 Ejemplo de bloque por cluster:
 
 ```markdown
-### Tooling monorepo (Nx + pnpm)
+### Endpoint de salud
 
 - **Agrega:** …
 - **Genera/Produce:** …
 - **Archivos clave:**
-  - `package.json`
-  - `nx.json`
+  - `src/health.js`
+  - `src/server.js`
 ```
