@@ -55,9 +55,9 @@ acceso. No inventar el PRD.
 
 No cargar el PRD a revisar ni puntuar hasta cerrar este paso.
 
-1. Buscar `docs/prd-calibracion.md` (la carpeta `docs/` no se versiona).
+1. Buscar `docs/prd-calibracion.md`. Este repo ignora `docs/`; en otro proyecto depende de su `.gitignore`.
 2. Si existe, leerlo entero. Es el criterio del equipo: PRDs de referencia y qué se exige, o queda N/A, según el tipo de iniciativa. Ese criterio pisa los patrones genéricos de [reference.md](reference.md) sección 4.
-3. Si no existe, **detenerse** y pedirle al usuario los documentos de calibración antes de seguir: dos o tres PRDs que el equipo ya considere buenos (texto o links) y, si los tiene, qué secciones son exigibles según el tipo. Ofrecer guardarlos en `docs/prd-calibracion.md`.
+3. Si no existe, **detenerse** y pedirle al usuario los documentos de calibración antes de seguir: dos o tres PRDs que el equipo ya considere buenos (texto o links) y, si los tiene, qué secciones son exigibles según el tipo. Ofrecer guardarlos en `docs/prd-calibracion.md`. Antes de escribir, aplicar [Antes de escribir en `docs/` o `reports/`](#antes-de-escribir-en-docs-o-reports).
 4. Seguir solo con ese material, o si el usuario dice explícitamente que revise sin calibrar. En ese caso usar solo los patrones genéricos de reference.md sección 4 y decirlo en el reporte.
 
 ## Workflow
@@ -233,3 +233,13 @@ Si una sección no tiene hallazgos, escribir `Ninguno.` (no omitir el heading).
 - No crear/editar tickets Jira ni páginas Confluence como parte de esta skill.
 - No invocar `jira-ticket-generator` ni flujos de sprint desde aquí.
 - Tono: directo, analítico, accionable.
+
+## Antes de escribir en `docs/` o `reports/`
+
+Antes de crear o actualizar un archivo bajo `docs/` o `reports/`:
+
+1. Correr `git rev-parse --is-inside-work-tree`. Si no es un repo git, o no hay git, seguir sin avisar nada.
+2. Dentro de un repo, correr `git check-ignore -q <ruta>`. Salida 0: está ignorado, seguir. Salida 1: no está ignorado; avisar que el archivo puede terminar en un commit y ofrecer agregar una línea al `.gitignore` de la raíz del repo. Mostrar la línea exacta y esperar confirmación; no editar `.gitignore` sin ella. Después, volver a chequear.
+3. La línea debe ser la más acotada que alcance, no `docs/` ni `reports/` enteros. Ejemplos: `reports/objetivos-colaboradores/`, `docs/objetivos-vertical-*.md`, `docs/objetivos-personales-em-*.md`, `docs/prd-calibracion.md`, `docs/mobile-core/pendientes-slack.md`, `reports/q*-planning/`, `docs/pr-explain/`.
+4. Si el archivo ya está versionado (`git ls-files --error-unmatch <ruta>`), decir que la línea en `.gitignore` no alcanza porque git lo sigue registrando, y que para sacarlo del índice hace falta `git rm --cached <ruta>`. No correrlo sin confirmación.
+5. Si el usuario no quiere tocar `.gitignore`, preguntar si igual guarda el archivo y respetar la respuesta.

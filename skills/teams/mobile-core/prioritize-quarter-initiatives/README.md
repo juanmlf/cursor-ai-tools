@@ -36,11 +36,11 @@ Cuando pedís "armar el Q", planificar el quarter, priorizar iniciativas, hacer 
 5. **Workshop MoSCoW:** Must ≤ ~70% de la capacidad, Should hasta ~95%, Could como buffer. Nada con KAS = 0 entra a Must/Should.
 6. **Validar capacidad:** si se pasa del 100% o queda por debajo del 80%, propone ajustes.
 7. **Formalizar (con aprobación):** `proposal.md`, épicas en Jira, filas del roadmap actualizadas y borradores de mensajes a squads externos.
-8. **Documentar y cerrar:** resumen para Confluence y checkpoint de mid-quarter.
+8. **Documentar y cerrar:** deja los 4 archivos en `reports/q{N}-{YYYY}-planning/` (se commitean solo si lo pedís; tienen contactos y datos internos), resumen para Confluence y checkpoint de mid-quarter.
 
 ## Qué genera
 
-`reports/q{N}-{YYYY}-planning/` (carpeta que git ignora, no va al repo público) con `candidates.md`, `scoring.md`, `dependencies.md` y `proposal.md`; épicas en Jira y celdas del roadmap actualizadas tras tu OK.
+`reports/q{N}-{YYYY}-planning/` con `candidates.md`, `scoring.md`, `dependencies.md` y `proposal.md` (este repo ignora `reports/`; en otro proyecto depende de su `.gitignore` y la skill lo chequea). Se commitean solo si lo pedís, porque tienen contactos y datos internos. Épicas en Jira y celdas del roadmap actualizadas tras tu OK.
 
 ## Límites
 

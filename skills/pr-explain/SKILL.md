@@ -224,8 +224,9 @@ refuerzan; no forzar ambos en la misma celda de una tabla densa):
 Preferir guardar el `.md` en:
 
 1. `docs/pr-explain/pr-<n>-<slug>-<nivel>.md` del repo target (si `docs/`
-   existe o el usuario lo acepta; en muchos repos `docs/` es local/gitignored —
-   respetar `.gitignore`).
+   existe o el usuario lo acepta). Antes de escribir, aplicar
+   [Antes de escribir en `docs/` o `reports/`](#antes-de-escribir-en-docs-o-reports).
+   El documento incluye el autor del PR.
 2. Si el usuario pide otra ruta, usarla.
 3. Si escribe fuera del repo (p. ej. store del Project), usar la ruta pedida.
 
@@ -267,6 +268,16 @@ Responder con:
 - Snippets cortos (≈5–40 líneas) con path de origen.
 - Si el diff es enorme, priorizar clusters de mayor impacto y decir qué se
   omitió a propósito (p. ej. lockfile).
+
+## Antes de escribir en `docs/` o `reports/`
+
+Antes de crear o actualizar un archivo bajo `docs/` o `reports/`:
+
+1. Correr `git rev-parse --is-inside-work-tree`. Si no es un repo git, o no hay git, seguir sin avisar nada.
+2. Dentro de un repo, correr `git check-ignore -q <ruta>`. Salida 0: está ignorado, seguir. Salida 1: no está ignorado; avisar que el archivo puede terminar en un commit y ofrecer agregar una línea al `.gitignore` de la raíz del repo. Mostrar la línea exacta y esperar confirmación; no editar `.gitignore` sin ella. Después, volver a chequear.
+3. La línea debe ser la más acotada que alcance, no `docs/` ni `reports/` enteros. Ejemplos: `reports/objetivos-colaboradores/`, `docs/objetivos-vertical-*.md`, `docs/objetivos-personales-em-*.md`, `docs/prd-calibracion.md`, `docs/mobile-core/pendientes-slack.md`, `reports/q*-planning/`, `docs/pr-explain/`.
+4. Si el archivo ya está versionado (`git ls-files --error-unmatch <ruta>`), decir que la línea en `.gitignore` no alcanza porque git lo sigue registrando, y que para sacarlo del índice hace falta `git rm --cached <ruta>`. No correrlo sin confirmación.
+5. Si el usuario no quiere tocar `.gitignore`, preguntar si igual guarda el archivo y respetar la respuesta.
 
 ## Ejemplo
 

@@ -35,7 +35,7 @@ Cuando pedís el seguimiento, control o check-in mensual de objetivos, cargar el
 
 ## Qué genera
 
-`reports/objetivos-colaboradores/<slug>-<año>-seguimiento.md` (local, no versionado) con baselines y entradas mensuales; opcionalmente tickets en Jira.
+`reports/objetivos-colaboradores/<slug>-<año>-seguimiento.md` (este repo lo ignora; en otro proyecto depende de su `.gitignore` y la skill lo chequea antes de escribir) con baselines y entradas mensuales; opcionalmente tickets en Jira.
 
 ## Límites
 

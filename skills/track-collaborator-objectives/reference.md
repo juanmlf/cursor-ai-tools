@@ -6,7 +6,7 @@ Material de soporte de `SKILL.md`. Contiene el formato completo del archivo de s
 
 ## 1. Formato del archivo de seguimiento mensual
 
-Ruta: `reports/objetivos-colaboradores/{colaborador-slug}-{año}-seguimiento.md` (mismo slug y carpeta que el archivo de objetivos generado por `set-collaborator-objectives`, no versionado).
+Ruta: `reports/objetivos-colaboradores/{colaborador-slug}-{año}-seguimiento.md` (mismo slug y carpeta que el archivo de objetivos generado por `set-collaborator-objectives`). Este repo ignora `reports/`; en otro proyecto depende de su `.gitignore`, y la skill lo chequea antes de escribir (ver `SKILL.md`).
 
 ```markdown
 # Seguimiento mensual de objetivos — <Nombre completo> (<año>)

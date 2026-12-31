@@ -2,7 +2,8 @@
 .DS_Store
 __pycache__
 
-# Documentación y reportes locales (específicos de cada usuario, no se versionan)
+# Documentación y reportes locales de este repo (específicos de cada usuario).
+# En otro proyecto, depende de su .gitignore; las skills lo chequean antes de escribir.
 docs/
 reports/
 
@@ -11,11 +12,15 @@ reports/
 *.local.mdc
 *.local.md
 
-# Skill Matrix propio de la organización (el repo solo versiona el template)
+# Rutas anteriores del Skill Matrix (siguen ignoradas si quedó una copia en el clone).
+# La ubicación actual es ~/.agent-skills-data/set-collaborator-objectives/skill-matrix/.
+# El repo solo versiona el template.
 skills/set-collaborator-objectives/skill-matrix/*.md
 !skills/set-collaborator-objectives/skill-matrix/_template.md
 
-# Mapeo Jira → correo de calculo-fte (el repo solo versiona el template)
+# Ruta anterior del mapeo Jira → correo de calculo-fte (sigue ignorada si quedó una copia en el clone).
+# La ubicación actual es ~/.agent-skills-data/calculo-fte/mapperUsuarios.txt.
+# El repo solo versiona el template.
 skills/calculo-fte/resources/mapperUsuarios.txt
 
 # Skills y scripts internos que solo existen en la copia local de cada usuario

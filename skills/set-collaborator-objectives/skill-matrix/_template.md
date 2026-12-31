@@ -1,6 +1,6 @@
 # Skill Matrix — <Seniority>
 
-Copiá este archivo como `jr.md`, `ssr.md`, `sr.md`, `tl.md` o `em.md` (en esta misma carpeta) y completalo con el marco de carrera de tu organización. Esos archivos no se versionan (ver `.gitignore`): quedan solo en tu máquina.
+Copiá este archivo como `jr.md`, `ssr.md`, `sr.md`, `tl.md` o `em.md` en `~/.agent-skills-data/set-collaborator-objectives/skill-matrix/` y completalo con el marco de carrera de tu organización. `~` es el home del usuario: expandilo a ruta absoluta. Creá la carpeta si falta. No guardes estos archivos dentro de la carpeta de la skill.
 
 Fuente: <documento oficial de carrera de tu organización>.
 

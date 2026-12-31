@@ -10,6 +10,22 @@ Solo esta skill, en Cursor y para todos tus proyectos:
 npx skills@latest add juanmlf/cursor-ai-tools --skill calculo-fte -g -a cursor
 ```
 
+Antes de correr `skills add` o `skills update` sobre una instalación existente, copiá el mapper a `~/.agent-skills-data/calculo-fte/`. El CLI borra lo que haya dentro de la carpeta de la skill, y esta versión no puede proteger las copias que ya están ahí. No pisa un archivo que ya exista en el destino.
+
+Con `-g` (carpeta de la skill: `~/.agents/skills/calculo-fte/`):
+
+```bash
+mkdir -p ~/.agent-skills-data/calculo-fte
+[ -e ~/.agent-skills-data/calculo-fte/mapperUsuarios.txt ] || cp ~/.agents/skills/calculo-fte/resources/mapperUsuarios.txt ~/.agent-skills-data/calculo-fte/mapperUsuarios.txt
+```
+
+En una instalación de proyecto la carpeta es `.agents/skills/calculo-fte/` o la carpeta equivalente de la herramienta:
+
+```bash
+mkdir -p ~/.agent-skills-data/calculo-fte
+[ -e ~/.agent-skills-data/calculo-fte/mapperUsuarios.txt ] || cp .agents/skills/calculo-fte/resources/mapperUsuarios.txt ~/.agent-skills-data/calculo-fte/mapperUsuarios.txt
+```
+
 Esa instalación copia la carpeta de la skill. La instalación completa del repo (agentes, rules y contexto de equipo) es `./setup.sh`; ver el [README principal](../../README.md).
 
 ## Para qué sirve
@@ -25,7 +41,7 @@ Cuando pedís calcular FTE, capacidad del sprint, carga del equipo o detectar so
 - MCP de Jira con lectura del tablero.
 - Opcional: MCP de Google Calendar u Outlook Calendar para contar reuniones.
 - `resources/tablaEstimacion.txt` para convertir story points a horas.
-- `resources/mapperUsuarios.txt` (local, gitignored): mapeo Jira → correo. Copiar desde `resources/mapperUsuarios.template.txt` y completar con datos del equipo.
+- `~/.agent-skills-data/calculo-fte/mapperUsuarios.txt`: mapeo Jira → correo. `~` es el home del usuario. Copiar desde `resources/mapperUsuarios.template.txt` y completar con datos del equipo.
 
 ## Paso a paso
 
@@ -44,4 +60,4 @@ Resumen en español por miembro (FTE correcto o excedido, tareas, reuniones, BAU
 
 - No modifica tickets ni calendarios; es solo lectura.
 - Sin calendar o sin mapper completo, continúa con 0 hs de reuniones y lo declara.
-- El mapper con correos reales no se versiona: solo el template va al repo.
+- El mapper con correos reales vive en `~/.agent-skills-data/calculo-fte/`; solo el template va al repo.
