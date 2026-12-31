@@ -6,7 +6,7 @@ Material de soporte de `SKILL.md`. Contiene dónde viven los objetivos de Vertic
 
 ## 1. Objetivos de Vertical
 
-Los objetivos de Vertical (área/organización) cambian por ciclo y son internos de cada organización. Viven en `docs/objetivos-vertical-<año>.md`. Este repo ignora `docs/`; en otro proyecto depende de su `.gitignore`, y la skill lo chequea antes de escribir (ver `SKILL.md`). Formato sugerido:
+Los objetivos de Vertical (área/organización) cambian por ciclo y son internos de cada organización. Viven en `docs/objetivos-vertical-<año>.md`. Git puede no ignorarlo: chequear antes de escribir (ver `SKILL.md`, sección Antes de escribir en `docs/` o `reports/`). Formato sugerido:
 
 ```markdown
 # Objetivos de Vertical — <año>
@@ -80,13 +80,15 @@ Contexto: colaborador Ssr, squad de plataforma mobile, KR de squad "2.5 Garantiz
 
 ## 5. Fuentes de Skill Matrix disponibles
 
+Buscar cada archivo según la sección Contexto de `SKILL.md`.
+
 | Seniority | Archivo |
 |---|---|
-| Jr Engineer | `~/.agent-skills-data/set-collaborator-objectives/skill-matrix/jr.md` |
-| Ssr Engineer | `~/.agent-skills-data/set-collaborator-objectives/skill-matrix/ssr.md` |
-| Sr Engineer | `~/.agent-skills-data/set-collaborator-objectives/skill-matrix/sr.md` |
-| Technical Lead | `~/.agent-skills-data/set-collaborator-objectives/skill-matrix/tl.md` |
-| Engineering Manager | `~/.agent-skills-data/set-collaborator-objectives/skill-matrix/em.md` |
+| Jr Engineer | `jr.md` |
+| Ssr Engineer | `ssr.md` |
+| Sr Engineer | `sr.md` |
+| Technical Lead | `tl.md` |
+| Engineering Manager | `em.md` |
 
 Estos archivos son el marco de carrera de **tu** organización: se crean a partir de `skill-matrix/_template.md` en `~/.agent-skills-data/set-collaborator-objectives/skill-matrix/`. `~` es el home del usuario: expandilo a ruta absoluta. Si hay una copia en la ubicación anterior (`skill-matrix/` dentro de la carpeta de la skill), seguir la búsqueda de `SKILL.md`. Si faltan, pedir al usuario el documento de carrera y ofrecer convertirlo al template, guardándolo en la carpeta nueva.
 

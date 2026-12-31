@@ -85,15 +85,15 @@ Extraer de esta historia (si existe): fortalezas ya reconocidas, áreas de mejor
 
 Preguntar el seniority del colaborador (`Jr`, `Ssr`, `Sr`, `Technical Lead`, `Engineering Manager`) si no surge de la documentación del Paso 4.
 
-Leer únicamente el archivo correspondiente (búsqueda en sección Contexto; si falta, pedir el documento de carrera):
+Leer únicamente el archivo correspondiente. Buscarlo según la sección Contexto (si falta, pedir el documento de carrera):
 
 | Seniority | Archivo |
 |---|---|
-| Jr Engineer | `~/.agent-skills-data/set-collaborator-objectives/skill-matrix/jr.md` |
-| Ssr Engineer | `~/.agent-skills-data/set-collaborator-objectives/skill-matrix/ssr.md` |
-| Sr Engineer | `~/.agent-skills-data/set-collaborator-objectives/skill-matrix/sr.md` |
-| Technical Lead | `~/.agent-skills-data/set-collaborator-objectives/skill-matrix/tl.md` |
-| Engineering Manager | `~/.agent-skills-data/set-collaborator-objectives/skill-matrix/em.md` |
+| Jr Engineer | `jr.md` |
+| Ssr Engineer | `ssr.md` |
+| Sr Engineer | `sr.md` |
+| Technical Lead | `tl.md` |
+| Engineering Manager | `em.md` |
 
 Si el seniority no está cubierto por esta lista, preguntar al usuario qué matriz usar como referencia más cercana (ver [reference.md](reference.md) sección 5).
 
@@ -155,9 +155,9 @@ Una vez que el usuario aprueba los objetivos finales (los que va a cargar en el 
 Antes de crear o actualizar un archivo bajo `docs/` o `reports/`:
 
 1. Correr `git rev-parse --is-inside-work-tree`. Si no es un repo git, o no hay git, seguir sin avisar nada.
-2. Dentro de un repo, correr `git check-ignore -q <ruta>`. Salida 0: está ignorado, seguir. Salida 1: no está ignorado; avisar que el archivo puede terminar en un commit y ofrecer agregar una línea al `.gitignore` de la raíz del repo. Mostrar la línea exacta y esperar confirmación; no editar `.gitignore` sin ella. Después, volver a chequear.
-3. La línea debe ser la más acotada que alcance, no `docs/` ni `reports/` enteros. Ejemplos: `reports/objetivos-colaboradores/`, `docs/objetivos-vertical-*.md`, `docs/objetivos-personales-em-*.md`, `docs/prd-calibracion.md`, `docs/mobile-core/pendientes-slack.md`, `reports/q*-planning/`, `docs/pr-explain/`.
-4. Si el archivo ya está versionado (`git ls-files --error-unmatch <ruta>`), decir que la línea en `.gitignore` no alcanza porque git lo sigue registrando, y que para sacarlo del índice hace falta `git rm --cached <ruta>`. No correrlo sin confirmación.
+2. Correr `git ls-files --error-unmatch <ruta>`. Si ya está versionado, avisar que git lo sigue registrando y que una línea en `.gitignore` no alcanza sin `git rm --cached <ruta>`; no correrlo sin confirmación.
+3. Correr `git check-ignore -q <ruta>`. Salida 0: está ignorado, seguir. Salida 1: no está ignorado; avisar que el archivo puede terminar en un commit y ofrecer agregar una línea al `.gitignore` de la raíz del repo (relativa a esa raíz). Mostrar la línea exacta y esperar confirmación; no editar `.gitignore` sin ella. Después de agregarla, volver a chequear. Otra salida: no se pudo comprobar; avisarlo como si no estuviera ignorado.
+4. La línea debe ser la más acotada que alcance, no `docs/` ni `reports/` enteros. Ejemplos: `reports/objetivos-colaboradores/`, `docs/objetivos-vertical-*.md`, `docs/objetivos-personales-em-*.md`, `docs/prd-calibracion.md`, `docs/mobile-core/pendientes-slack.md`, `reports/q*-planning/`, `docs/pr-explain/`.
 5. Si el usuario no quiere tocar `.gitignore`, preguntar si igual guarda el archivo y respetar la respuesta.
 
 ## Ver también
@@ -166,6 +166,6 @@ Antes de crear o actualizar un archivo bajo `docs/` o `reports/`:
 - Skill Matrix por seniority: un archivo por nivel en `~/.agent-skills-data/set-collaborator-objectives/skill-matrix/` (`jr.md`, `ssr.md`, `sr.md`, `tl.md`, `em.md`). Se arman copiando `skill-matrix/_template.md`.
 - Rol EM: `rules/roles/engineering-manager.mdc`
 - KRs de squad (ejemplo): `rules/teams/mobile-core/krs-roadmap.mdc`
-- Objetivos de Vertical: `docs/objetivos-vertical-<año>.md` (este repo los ignora; en otro proyecto depende de su `.gitignore` y la skill lo chequea)
-- Objetivos personales del EM: `docs/objetivos-personales-em-<año>.md` (este repo los ignora; en otro proyecto depende de su `.gitignore` y la skill lo chequea)
+- Objetivos de Vertical: `docs/objetivos-vertical-<año>.md` (git puede no ignorarlo: chequear antes de escribir; ver [Antes de escribir en `docs/` o `reports/`](#antes-de-escribir-en-docs-o-reports))
+- Objetivos personales del EM: `docs/objetivos-personales-em-<año>.md` (git puede no ignorarlo: chequear antes de escribir; ver [Antes de escribir en `docs/` o `reports/`](#antes-de-escribir-en-docs-o-reports))
 - Estructura del Skill Matrix: `skill-matrix/_template.md`

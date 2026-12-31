@@ -24,7 +24,7 @@ Cuando pedís "pendientes", "pedidos pendientes", "chequeo de Slack", "qué me d
 
 - MCP de Slack autenticado (incluye búsqueda en canales privados y DMs).
 - `rules/teams/mobile-core/project-context.mdc` → "Recursos del equipo": `<SLACK_USER_ID_EM>`, `<CANAL_EQUIPO>`, `<CANAL_PEDIDOS>` y sus IDs. Si faltan, los pregunta.
-- Registro local `docs/mobile-core/pendientes-slack.md` (se crea solo). Este repo ignora `docs/`; en otro proyecto depende de su `.gitignore`, y la skill lo chequea antes de escribir.
+- Registro local `docs/mobile-core/pendientes-slack.md` (se crea solo). Que git lo ignore depende del `.gitignore` de tu proyecto; la skill lo chequea antes de escribir.
 
 ## Paso a paso
 

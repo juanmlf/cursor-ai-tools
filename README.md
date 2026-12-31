@@ -2,7 +2,7 @@
 
 Configuración de IA para [Cursor](https://www.cursor.com) orientada a equipos de ingeniería: **sub-agentes**, **rules** y **skills** que se instalan una sola vez y quedan disponibles en todos tus proyectos. Se adapta por **rol** (Engineering Manager, Product Manager, Tech Lead) y por **equipo** (stack, Jira, rituales).
 
-El repo es público y genérico: los datos propios de tu organización (URLs internas, ids, personas, roadmap) no se versionan. Viven en archivos que git ignora (ver [Configuración local](#configuración-local-datos-privados)). La licencia es [MIT](LICENSE).
+El repo es público y genérico: los datos propios de tu organización (URLs internas, ids, personas, roadmap) no se versionan. Viven en archivos locales (ver [Configuración local](#configuración-local-datos-privados)). La licencia es [MIT](LICENSE).
 
 Este repositorio se creó con la colaboración de Lucas Sequeira, Juan Leruga, Eric Fumarola, Eric Faijoo, Nicolas Romagnoli y Alan Mayo Landolfi.
 
@@ -131,7 +131,7 @@ El script es idempotente: los symlinks correctos no se tocan y los symlinks roto
 
 ## Configuración local (datos privados)
 
-Las rules y skills versionadas usan placeholders del estilo `<EMPRESA>`, `<ORG>.atlassian.net`, `<BOARD_ID>` o `<CHANNEL_ID_EQUIPO>`. Los valores reales se cargan en archivos locales. En este repo, git ignora `docs/`, `reports/` y las copias viejas dentro de las skills; en otro proyecto, `docs/` y `reports/` dependen de su `.gitignore` y las skills lo chequean antes de escribir. `setup.sh` instala igual los `*.local.mdc`:
+Las rules y skills versionadas usan placeholders del estilo `<EMPRESA>`, `<ORG>.atlassian.net`, `<BOARD_ID>` o `<CHANNEL_ID_EQUIPO>`. Los valores reales se cargan en archivos locales que este repo no versiona; `setup.sh` instala igual los `*.local.mdc`:
 
 | Archivo / carpeta local | Para qué |
 |---|---|

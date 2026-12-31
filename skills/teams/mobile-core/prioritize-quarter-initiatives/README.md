@@ -40,7 +40,7 @@ Cuando pedís "armar el Q", planificar el quarter, priorizar iniciativas, hacer 
 
 ## Qué genera
 
-`reports/q{N}-{YYYY}-planning/` con `candidates.md`, `scoring.md`, `dependencies.md` y `proposal.md` (este repo ignora `reports/`; en otro proyecto depende de su `.gitignore` y la skill lo chequea). Se commitean solo si lo pedís, porque tienen contactos y datos internos. Épicas en Jira y celdas del roadmap actualizadas tras tu OK.
+`reports/q{N}-{YYYY}-planning/` con `candidates.md`, `scoring.md`, `dependencies.md` y `proposal.md` (que git los ignore depende del `.gitignore` de tu proyecto; la skill lo chequea antes de escribir). Se commitean solo si lo pedís, porque tienen contactos y datos internos. Épicas en Jira y celdas del roadmap actualizadas tras tu OK.
 
 ## Límites
 

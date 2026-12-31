@@ -10,21 +10,14 @@ Solo esta skill, en Cursor y para todos tus proyectos:
 npx skills@latest add juanmlf/cursor-ai-tools --skill calculo-fte -g -a cursor
 ```
 
-Antes de correr `skills add` o `skills update` sobre una instalación existente, copiá el mapper a `~/.agent-skills-data/calculo-fte/`. El CLI borra lo que haya dentro de la carpeta de la skill, y esta versión no puede proteger las copias que ya están ahí. No pisa un archivo que ya exista en el destino.
-
-Con `-g` (carpeta de la skill: `~/.agents/skills/calculo-fte/`):
+Antes de correr `skills add` o `skills update` sobre una instalación existente, copiá el mapper a `~/.agent-skills-data/calculo-fte/`. El CLI borra lo que haya dentro de la carpeta de la skill, y esta versión no puede proteger las copias que ya están ahí. Los comandos no pisan un archivo que ya exista en el destino.
 
 ```bash
 mkdir -p ~/.agent-skills-data/calculo-fte
 [ -e ~/.agent-skills-data/calculo-fte/mapperUsuarios.txt ] || cp ~/.agents/skills/calculo-fte/resources/mapperUsuarios.txt ~/.agent-skills-data/calculo-fte/mapperUsuarios.txt
 ```
 
-En una instalación de proyecto la carpeta es `.agents/skills/calculo-fte/` o la carpeta equivalente de la herramienta:
-
-```bash
-mkdir -p ~/.agent-skills-data/calculo-fte
-[ -e ~/.agent-skills-data/calculo-fte/mapperUsuarios.txt ] || cp .agents/skills/calculo-fte/resources/mapperUsuarios.txt ~/.agent-skills-data/calculo-fte/mapperUsuarios.txt
-```
+En una instalación de proyecto, cambiá `~/.agents/skills` por `.agents/skills` o la carpeta de tu herramienta (por ejemplo `.claude/skills`).
 
 Esa instalación copia la carpeta de la skill. La instalación completa del repo (agentes, rules y contexto de equipo) es `./setup.sh`; ver el [README principal](../../README.md).
 

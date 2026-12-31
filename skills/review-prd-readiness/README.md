@@ -24,7 +24,7 @@ Cuando pedís revisar, validar, auditar o chequear un PRD, un product requiremen
 
 - El PRD como texto pegado, Markdown local, Google Doc (MCP de Google Drive), página de Confluence o ticket de Jira (MCP de Atlassian).
 - Equipo activo con `project-context.mdc`, idealmente con la sección "Stakeholders". Si existe, también usa `krs-roadmap.mdc`.
-- Documentos de calibración en `docs/prd-calibracion.md`. Este repo ignora `docs/`; en otro proyecto depende de su `.gitignore`, y la skill lo chequea antes de escribir. Si el archivo no está, la skill lo pide y no sigue hasta tenerlo, salvo que indiques que revise sin calibrar.
+- Documentos de calibración en `docs/prd-calibracion.md`. Que git lo ignore depende del `.gitignore` de tu proyecto; la skill lo chequea antes de escribir. Si el archivo no está, la skill lo pide y no sigue hasta tenerlo, salvo que indiques que revise sin calibrar.
 
 ## Paso a paso
 

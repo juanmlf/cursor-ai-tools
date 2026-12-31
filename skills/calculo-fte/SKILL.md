@@ -39,10 +39,10 @@ Ejemplos:
     2. Si no está, mirar `resources/mapperUsuarios.txt` (archivo local) dentro de la carpeta desde donde se cargó la skill. Si está: leerlo y usarlo, avisar que `skills add` o `skills update` lo borran, y ofrecer moverlo a la carpeta nueva.
     3. Si está en las dos: usar el de la carpeta nueva, avisar que quedó uno viejo, y nunca pisar el nuevo.
     4. Nunca mover ni borrar sin confirmación explícita. Si el usuario dice que no, seguir con el archivo donde está.
-    5. Si no está en ninguna, pedir el dato y guardarlo en la carpeta nueva, copiando la estructura de `resources/mapperUsuarios.template.txt`.
+    5. Si no está en ninguna, ofrecer crearlo en la carpeta nueva desde `resources/mapperUsuarios.template.txt`. Si el usuario no quiere, seguir con 0 hs de reuniones y decirlo.
   - Una línea por usuario, con el formato `nombre visible o accountId de Jira = correo@dominio.com` (usar placeholders o correos reales solo en la copia local).
   - Si un usuario con tareas en el sprint no aparece en el archivo, avisarlo en el resultado y contar 0 hs de reuniones para esa persona.
-  - Este archivo contiene correos personales: no incluirlo en el resultado ni compartirlo fuera del equipo.
+  - Este archivo contiene correos personales: no incluirlo en el resultado ni compartirlo fuera del equipo; no versionarlo.
 - `resources/tablaEstimacion.txt` (ruta relativa a la carpeta del skill): conversión de story points a horas.
 
 ## Miembros del equipo
