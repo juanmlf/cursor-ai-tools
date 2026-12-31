@@ -288,3 +288,4 @@ Necesario para las skills que crean o leen tickets.
 - Nunca commitees tokens, archivos `.env`, exportaciones (`.csv`, `.xlsx`) ni datos de personas: están ignorados por `.gitignore`, pero revisá `git diff --cached` antes de cada commit.
 - Mantené los IDs internos, URLs privadas y nombres en los `*.local.mdc`.
 - Las skills nunca crean, editan ni publican en Jira o Slack sin mostrar una preview y recibir tu aprobación.
+<!-- pr-author-test -->
