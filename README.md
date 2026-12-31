@@ -1,4 +1,4 @@
-# cursor-ai-tools
+# cursor-ai-tools.
 
 Configuración de IA para [Cursor](https://www.cursor.com) orientada a equipos de ingeniería: **sub-agentes**, **rules** y **skills** que se instalan una sola vez y quedan disponibles en todos tus proyectos. Se adapta por **rol** (Engineering Manager, Product Manager, Tech Lead) y por **equipo** (stack, Jira, rituales).
 
