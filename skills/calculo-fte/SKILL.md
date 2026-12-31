@@ -33,7 +33,14 @@ Ejemplos:
 - Quisiera calcular el FTE del tablero "3" de Jira del sprint "Q1 sprint 2", sin leer reuniones, teniendo en cuenta que existen 2 días no laborables/feriados y que se destine un 20% de BAU.
 
 ## Recursos
-- `resources/mapperUsuarios.txt` (ruta relativa a la carpeta del skill, **local / no versionado**): asocia cada usuario de Jira con su correo electrónico. Copiar desde `resources/mapperUsuarios.template.txt`. Una línea por usuario, con el formato `nombre visible o accountId de Jira = correo@dominio.com` (usar placeholders o correos reales solo en la copia local).
+- Mapper Jira → correo: `~/.agent-skills-data/calculo-fte/mapperUsuarios.txt`. `~` es el home del usuario: expandirlo a ruta absoluta antes de usar herramientas de archivos. Crear la carpeta si falta. Si la herramienta no tiene permiso para escribir ahí, pedirlo; nunca guardar en la carpeta de la skill como alternativa.
+  - Buscar el archivo así:
+    1. Buscar primero en `~/.agent-skills-data/calculo-fte/mapperUsuarios.txt`.
+    2. Si no está, mirar `resources/mapperUsuarios.txt` (archivo local) dentro de la carpeta desde donde se cargó la skill. Si está: leerlo y usarlo, avisar que `skills add` o `skills update` lo borran, y ofrecer moverlo a la carpeta nueva.
+    3. Si está en las dos: usar el de la carpeta nueva, avisar que quedó uno viejo, y nunca pisar el nuevo.
+    4. Nunca mover ni borrar sin confirmación explícita. Si el usuario dice que no, seguir con el archivo donde está.
+    5. Si no está en ninguna, ofrecer crearlo en la carpeta nueva desde `resources/mapperUsuarios.template.txt`. Si el usuario no quiere, seguir con 0 hs de reuniones y decirlo.
+  - Una línea por usuario, con el formato `nombre visible o accountId de Jira = correo@dominio.com` (usar placeholders o correos reales solo en la copia local).
   - Si un usuario con tareas en el sprint no aparece en el archivo, avisarlo en el resultado y contar 0 hs de reuniones para esa persona.
   - Este archivo contiene correos personales: no incluirlo en el resultado ni compartirlo fuera del equipo; no versionarlo.
 - Tabla de story points a horas: buscarla en las rules del proyecto o del equipo **antes** de convertir estimaciones. Orden: `.cursor/rules/`, `.claude/rules/` y `rules/` del workspace; después `~/.cursor/rules/` y las rutas del repo clonado a las que apunten, incluidas `project-context.mdc`, `project-context.local.mdc`, `jira-standards.mdc` y `jira-standards.local.mdc`; también un archivo dedicado como `tabla-estimacion.mdc`. El procedimiento, el pedido si falta y el guardado están en [reference.md](reference.md). Si hay una tabla usable, usarla y decir de qué archivo salió.
@@ -68,7 +75,7 @@ Aplica a todo rango de fechas de esta skill (sprint, reuniones y cualquier otro 
 - **Sin estimar:** un ticket con story points vacío o en 0 se considera sin estimar. Aparece en la lista de tickets sin estimar y, si tiene responsable, también en la lista de ese miembro marcado como "sin estimar".
 
 ### Reuniones (solo si hay calendar)
-- Se obtienen según el correo de cada miembro (ver `mapperUsuarios.txt`) entre la fecha de inicio y la de fin del sprint (ambas incluidas).
+- Se obtienen según el correo de cada miembro (ver el mapper de la sección Recursos) entre la fecha de inicio y la de fin del sprint.
 - Solo se cuentan las reuniones **aceptadas**. Se excluyen las rechazadas, tentativas y canceladas.
 - Solo se cuentan reuniones que caigan en días laborables del sprint.
 - Las reuniones que se solapan se cuentan una sola vez (se toma la unión de los intervalos).
@@ -98,13 +105,12 @@ Aplica a todo rango de fechas de esta skill (sprint, reuniones y cualquier otro 
 
 ## Flujo de ejecución
 1. Validar los permisos para poder ejecutar las tareas. Preguntar solo por los datos obligatorios que falten (`id tablero` y `nombre de sprint`) o por las ambigüedades descritas en Validaciones.
-2. Resolver la tabla de story points a horas ([reference.md](reference.md)). Si no hay una tabla usable, pedirla, mostrar preview y guardar solo con confirmación. No convertir estimaciones hasta tener un número de horas por cada story point usado.
-3. Obtener el sprint y sus fechas de inicio y fin, y calcular los días laborables y el tiempo bruto del sprint.
-4. Leer los tickets del sprint y convertir la estimación de cada uno a horas.
-5. Si se indicó un calendar, obtener según el correo de cada miembro las horas de reuniones entre el inicio y el fin del sprint.
-6. Calcular para cada miembro el BAU, el tiempo restante y la utilización, y determinar si puede cumplir las tareas asignadas.
-7. Recolectar los tickets sin asignar y los tickets sin estimar.
-8. Armar el resumen. Si todos los miembros tienen FTE correcto y no quedan tickets sin asignar ni sin estimar, indicarlo al final del resultado.
+2. Obtener el sprint y sus fechas de inicio y fin, y calcular los días laborables y el tiempo bruto del sprint.
+3. Leer los tickets del sprint y convertir la estimación de cada uno a horas.
+4. Si se indicó un calendar, resolver el mapper (sección Recursos) y obtener según el correo de cada miembro las horas de reuniones entre el inicio y el fin del sprint.
+5. Calcular para cada miembro el BAU, el tiempo restante y la utilización, y determinar si puede cumplir las tareas asignadas.
+6. Recolectar los tickets sin asignar y los tickets sin estimar.
+7. Armar el resumen. Si todos los miembros tienen FTE correcto y no quedan tickets sin asignar ni sin estimar, indicarlo al final del resultado.
 
 ## Output
 Se entrega un resumen en español con los siguientes puntos, en este orden:
