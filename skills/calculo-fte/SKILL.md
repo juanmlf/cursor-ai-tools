@@ -36,20 +36,31 @@ Ejemplos:
 - `resources/mapperUsuarios.txt` (ruta relativa a la carpeta del skill, **local / no versionado**): asocia cada usuario de Jira con su correo electrónico. Copiar desde `resources/mapperUsuarios.template.txt`. Una línea por usuario, con el formato `nombre visible o accountId de Jira = correo@dominio.com` (usar placeholders o correos reales solo en la copia local).
   - Si un usuario con tareas en el sprint no aparece en el archivo, avisarlo en el resultado y contar 0 hs de reuniones para esa persona.
   - Este archivo contiene correos personales: no incluirlo en el resultado ni compartirlo fuera del equipo; no versionarlo.
-- `resources/tablaEstimacion.txt` (ruta relativa a la carpeta del skill): conversión de story points a horas.
+- Tabla de story points a horas: buscarla en las rules del proyecto o del equipo **antes** de convertir estimaciones. Orden: `.cursor/rules/`, `.claude/rules/` y `rules/` del workspace; después `~/.cursor/rules/` y las rutas del repo clonado a las que apunten, incluidas `project-context.mdc`, `project-context.local.mdc`, `jira-standards.mdc` y `jira-standards.local.mdc`; también un archivo dedicado como `tabla-estimacion.mdc`. El procedimiento, el pedido si falta y el guardado están en [reference.md](reference.md). Si hay una tabla usable, usarla y decir de qué archivo salió.
+- Guardado de la tabla (solo con preview y confirmación): si hay `rules/teams/<equipo>/`, en `rules/teams/<equipo>/project-context.local.mdc` bajo `## Tabla de story points a horas` (crear el `.local.mdc` si falta). Si no, en `.cursor/rules/tabla-estimacion.mdc` del proyecto. Nunca dentro de la carpeta de la skill ni bajo `~/.agent-skills-data/`. Las corridas siguientes buscan esas mismas ubicaciones.
+- `resources/tablaEstimacion.txt` (ruta relativa a la carpeta del skill): **ejemplo** de rangos. No usarlo para calcular. Si se ofrece, el usuario igual tiene que confirmar un número de horas por cada story point; no convertir los rangos.
 
 ## Miembros del equipo
 - Se calcula el FTE de los miembros que tengan tareas asignadas al sprint a validar.
 
 ## Reglas de cálculo
 
+### Conteo de días
+Aplica a todo rango de fechas de esta skill (sprint, reuniones y cualquier otro intervalo). Detalle en [reference.md](reference.md).
+- Contar solo lunes a viernes.
+- Incluir la fecha de inicio y la fecha de fin.
+- Restar los feriados / días no laborables listados que caigan en esos días de semana. Si `días no laborables` es una cantidad, restar esa cantidad.
+- Horas = días hábiles × 8, salvo que las rules del equipo definan otra duración de jornada.
+- Ejemplo: una tarea iniciada el 2026-12-21 y cerrada el 2026-12-24 son 4 días hábiles = 32 h. El día de inicio cuenta.
+
 ### Tiempo del sprint
 - Tomar las fechas de inicio y fin del sprint desde el tablero, buscándolo por nombre.
 - Días laborables = días de lunes a viernes entre el inicio y el fin del sprint (ambos incluidos), menos los días no laborables indicados.
-- Tiempo bruto del sprint por miembro = días laborables × 8 hs.
+- Tiempo bruto del sprint por miembro = días laborables × 8 hs, salvo que las rules del equipo definan otra duración de jornada.
 
 ### Estimación de tickets
-- La estimación sale del campo **story points** de cada ticket y se convierte a horas con `resources/tablaEstimacion.txt`.
+- Antes de convertir, resolver la tabla de story points a horas según [reference.md](reference.md). Si no hay una tabla usable, pedirla y no calcular horas de tickets hasta que el usuario confirme un número de horas por cada story point usado.
+- La estimación sale del campo **story points** de cada ticket y se convierte a horas con esa tabla (un valor de horas por story point). No usar rangos ni `resources/tablaEstimacion.txt` para calcular.
 - El campo de story points es un `customfield_*` distinto en cada sitio de Jira: descubrirlo por nombre ("Story Points" o "Story point estimate"), sin asumir un ID fijo.
 - Se cuentan los tickets del sprint en cualquier estado (carga planificada, no trabajo restante).
 - **Epics:** no se cuentan.
@@ -57,11 +68,11 @@ Ejemplos:
 - **Sin estimar:** un ticket con story points vacío o en 0 se considera sin estimar. Aparece en la lista de tickets sin estimar y, si tiene responsable, también en la lista de ese miembro marcado como "sin estimar".
 
 ### Reuniones (solo si hay calendar)
-- Se obtienen según el correo de cada miembro (ver `mapperUsuarios.txt`) entre la fecha de inicio y la de fin del sprint.
+- Se obtienen según el correo de cada miembro (ver `mapperUsuarios.txt`) entre la fecha de inicio y la de fin del sprint (ambas incluidas).
 - Solo se cuentan las reuniones **aceptadas**. Se excluyen las rechazadas, tentativas y canceladas.
 - Solo se cuentan reuniones que caigan en días laborables del sprint.
 - Las reuniones que se solapan se cuentan una sola vez (se toma la unión de los intervalos).
-- Un día no puede sumar más de 8 hs de reuniones.
+- Un día no puede sumar más horas de reuniones que la jornada (8 hs, salvo que las rules del equipo definan otra duración).
 - Los eventos de todo el día (vacaciones, fuera de oficina) no se cuentan como reunión, pero se mencionan en el resultado para que el usuario revise si hay que ajustar los días no laborables.
 - Se respeta la zona horaria del calendar de cada miembro.
 
@@ -83,21 +94,24 @@ Ejemplos:
 - Si el nombre de sprint no coincide con ninguno o coincide con varios, preguntar cuál usar.
 - Si el usuario tiene acceso a más de un sitio de Atlassian, preguntar cuál usar.
 - Si se pidió un calendar y su MCP no está configurado, avisarlo y continuar sin reuniones, indicando al inicio del resultado que fue "calculado sin reuniones".
+- Si no hay una tabla usable de story points a horas, preguntar: "No encontré una tabla usable de story points a horas en las rules del proyecto o del equipo. Definí un valor de horas (un solo número, no un rango) para cada story point que uses. No calculo horas hasta que confirmes esa tabla." No calcular horas de tickets hasta esa confirmación.
 
 ## Flujo de ejecución
 1. Validar los permisos para poder ejecutar las tareas. Preguntar solo por los datos obligatorios que falten (`id tablero` y `nombre de sprint`) o por las ambigüedades descritas en Validaciones.
-2. Obtener el sprint y sus fechas de inicio y fin, y calcular los días laborables y el tiempo bruto del sprint.
-3. Leer los tickets del sprint y convertir la estimación de cada uno a horas.
-4. Si se indicó un calendar, obtener según el correo de cada miembro las horas de reuniones entre el inicio y el fin del sprint.
-5. Calcular para cada miembro el BAU, el tiempo restante y la utilización, y determinar si puede cumplir las tareas asignadas.
-6. Recolectar los tickets sin asignar y los tickets sin estimar.
-7. Armar el resumen. Si todos los miembros tienen FTE correcto y no quedan tickets sin asignar ni sin estimar, indicarlo al final del resultado.
+2. Resolver la tabla de story points a horas ([reference.md](reference.md)). Si no hay una tabla usable, pedirla, mostrar preview y guardar solo con confirmación. No convertir estimaciones hasta tener un número de horas por cada story point usado.
+3. Obtener el sprint y sus fechas de inicio y fin, y calcular los días laborables y el tiempo bruto del sprint.
+4. Leer los tickets del sprint y convertir la estimación de cada uno a horas.
+5. Si se indicó un calendar, obtener según el correo de cada miembro las horas de reuniones entre el inicio y el fin del sprint.
+6. Calcular para cada miembro el BAU, el tiempo restante y la utilización, y determinar si puede cumplir las tareas asignadas.
+7. Recolectar los tickets sin asignar y los tickets sin estimar.
+8. Armar el resumen. Si todos los miembros tienen FTE correcto y no quedan tickets sin asignar ni sin estimar, indicarlo al final del resultado.
 
 ## Output
 Se entrega un resumen en español con los siguientes puntos, en este orden:
 - Encabezado con el tablero, el sprint y el porcentaje de BAU. Si se calculó sin reuniones, indicarlo aquí.
+- Archivo de rules del que salió la tabla de story points a horas.
 - Nombre del sprint y fecha de inicio y fin.
-- Tiempo bruto del sprint por miembro (días laborables × 8 hs).
+- Tiempo bruto del sprint por miembro (días laborables × jornada; 8 hs salvo que las rules del equipo definan otra).
 - Tickets sin asignar, con su estimación si la tienen.
 - Tickets sin estimar.
 - Por cada miembro del equipo:

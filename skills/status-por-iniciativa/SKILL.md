@@ -13,7 +13,9 @@ Analiza una o varias épicas y/o user stories a la fecha en que se ejecuta la sk
 
 ## Requisitos
 - MCP de Jira (o Trello / la herramienta donde estén las épicas y tareas) conectado, con permisos de lectura sobre el tablero, historial de cambios (changelog) y comentarios.
-- Archivo `resources/tablaEstimacion.txt` para convertir estimaciones (story points, talles, etc.) a horas/días. Si no existe o no cubre un valor, pedirlo al usuario; no inventar equivalencias.
+- Tabla de story points a horas en las rules del proyecto o del equipo, **antes** de convertir estimaciones. Orden: `.cursor/rules/`, `.claude/rules/` y `rules/` del workspace; después `~/.cursor/rules/` y las rutas del repo clonado a las que apunten, incluidas `project-context.mdc`, `project-context.local.mdc`, `jira-standards.mdc` y `jira-standards.local.mdc`; también un archivo dedicado como `tabla-estimacion.mdc`. El procedimiento, el pedido si falta y el guardado están en [reference.md](reference.md). Si hay una tabla usable, usarla y decir de qué archivo salió. Si no cubre un valor, pedirlo; no inventar equivalencias.
+- Guardado de la tabla (solo con preview y confirmación): si hay `rules/teams/<equipo>/`, en `rules/teams/<equipo>/project-context.local.mdc` bajo `## Tabla de story points a horas` (crear el `.local.mdc` si falta). Si no, en `.cursor/rules/tabla-estimacion.mdc` del proyecto. Nunca dentro de la carpeta de la skill ni bajo `~/.agent-skills-data/`. Las corridas siguientes buscan esas mismas ubicaciones.
+- `resources/tablaEstimacion.txt` es solo un **ejemplo** de rangos. No usarlo para calcular. Si se ofrece, el usuario igual tiene que confirmar un número de horas por cada story point; no convertir los rangos.
 - Opcional: si está disponible la skill `calculo-fte`, usarla para obtener la capacidad real por miembro (reuniones, BAU, feriados). Si no, usar el supuesto simple indicado en el paso 3 y declararlo en el informe.
 
 ## Argumentos de entrada
@@ -24,19 +26,29 @@ Analiza una o varias épicas y/o user stories a la fecha en que se ejecuta la sk
 
 ## Procedimiento
 
+Antes de cualquier cálculo de horas, resolver la tabla de story points a horas ([reference.md](reference.md)). Si no hay una tabla usable, pedirla y no calcular hasta que el usuario confirme un número de horas por cada story point usado.
+
+### Conteo de días
+Aplica a todo rango de fechas de esta skill. Detalle en [reference.md](reference.md).
+- Contar solo lunes a viernes.
+- Incluir la fecha de inicio y la fecha de fin.
+- Restar los feriados / días no laborables listados que caigan en esos días de semana.
+- Horas = días hábiles × 8, salvo que las rules del equipo definan otra duración de jornada.
+- Ejemplo: una tarea iniciada el 2026-12-21 y cerrada el 2026-12-24 son 4 días hábiles = 32 h. El día de inicio cuenta.
+
 ### 1. Recolección de datos
 Para cada ticket de las iniciativas obtener: id, título, tipo, prioridad, estado, asignado, estimación, fecha de inicio (primera transición a "En progreso" según el changelog), fecha de cierre (transición a estado final), sprint(s) en los que estuvo (más de uno = carry over previo), fecha de fin del sprint, comentarios completos y links/bloqueos.
-Convertir toda estimación a horas con `tablaEstimacion.txt`. Si hay tareas sin estimar, listarlas aparte como "sin estimación" y excluirlas del cálculo de riesgo (avisarlo).
+Convertir toda estimación a horas con la tabla usable de las rules (un valor de horas por story point). No usar rangos ni `resources/tablaEstimacion.txt` para calcular. Si hay tareas sin estimar, listarlas aparte como "sin estimación" y excluirlas del cálculo de riesgo (avisarlo).
 
 ### 2. Tareas ejecutadas: ¿cumplieron la estimación?
 Para cada tarea terminada:
-- Tiempo real = fecha de cierre − fecha de inicio, en días hábiles (convertir a horas con la jornada del equipo; por defecto 8 h).
+- Tiempo real = días hábiles desde la fecha de inicio hasta la fecha de cierre, ambas incluidas (lunes a viernes, menos feriados listados). Convertir a horas con la jornada del equipo (8 h salvo que las rules definan otra). El día de inicio cuenta: 2026-12-21 a 2026-12-24 = 4 días hábiles = 32 h.
 - Clasificar: **dentro de estimación** (real ≤ estimado) o **desfasada** (real > estimado).
 - Para las desfasadas calcular el desvío: horas y % sobre lo estimado.
 - Marcar también las que terminaron con **carry over** (estuvieron en más de un sprint).
 
 ### 3. Tareas pendientes: tiempo restante vs. trabajo restante
-- Tiempo restante del sprint = días hábiles entre la fecha de ejecución y el fin del sprint (descontar feriados y ausencias conocidas si están disponibles).
+- Tiempo restante del sprint = días hábiles desde la fecha de ejecución hasta el fin del sprint, ambas incluidas (lunes a viernes; descontar feriados y ausencias conocidas si están disponibles).
 - Capacidad por miembro = días hábiles restantes × horas de jornada × factor de foco (usar el resultado de `calculo-fte` si está disponible; si no, 0.7 y decirlo explícitamente).
 - Trabajo restante por tarea:
   - Sin iniciar: estimación completa.
@@ -72,7 +84,7 @@ Si alguna iniciativa aún no empezó:
 ## Formato del informe
 Responder en español, primero el resumen y luego el detalle. Usar tablas para comparar.
 
-1. **Encabezado**: fecha de ejecución, sprint, días hábiles restantes, supuestos usados (jornada, factor de foco, tareas sin estimar).
+1. **Encabezado**: fecha de ejecución, sprint, días hábiles restantes, archivo de rules del que salió la tabla de story points a horas, supuestos usados (jornada, factor de foco, tareas sin estimar).
 2. **Semáforo general** por iniciativa (verde / amarillo / rojo) con una línea de motivo.
 3. **Por iniciativa**:
    - Épicas finalizadas: tareas desfasadas o con carry over, con desvío y motivo registrado.
@@ -89,3 +101,4 @@ Responder en español, primero el resumen y luego el detalle. Usar tablas para c
 - Diferenciar hechos (datos del tablero) de inferencias (propagación, remanentes asumidos).
 - No juzgar personas: presentar la carga y el riesgo como situación del plan, no como desempeño.
 - Si faltan datos clave (tabla de estimación, fecha de fin del sprint, asignados), pedirlos o declararlo antes de concluir.
+- Si no hay una tabla usable de story points a horas, preguntar: "No encontré una tabla usable de story points a horas en las rules del proyecto o del equipo. Definí un valor de horas (un solo número, no un rango) para cada story point que uses. No calculo horas hasta que confirmes esa tabla." No calcular horas hasta esa confirmación. Tras definirla, mostrar preview y guardar solo con confirmación explícita.
