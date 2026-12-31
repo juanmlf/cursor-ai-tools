@@ -103,7 +103,7 @@ Cambiá `commit-formatter` por el nombre de la skill. Cada README de skill trae 
 
 Esa instalación copia la carpeta de esa skill (`SKILL.md`, `README.md` y sus recursos) a `~/.agents/skills/`. No instala agentes, rules ni el contexto del equipo. Las skills que leen `rules/` siguen necesitando `./setup.sh` o esos archivos instalados de otra forma. La instalación completa (agentes, rules, skills y contexto de equipo) sigue siendo [Instalación paso a paso](#instalación-paso-a-paso).
 
-Los dos caminos usan `~/.agents/skills/<nombre>`. Si ya tenés el symlink de `setup.sh`, una instalación posterior con el CLI puede reemplazarlo, y al revés. Para el flujo de equipo completo, usá `setup.sh`.
+Los dos caminos usan `~/.agents/skills/<nombre>`. Si ya tenés el symlink de `setup.sh`, una instalación posterior con el CLI puede reemplazarlo. `setup.sh` no restaura el symlink mientras la copia del CLI siga en `~/.agents/skills/<nombre>`; para recuperarlo, mové esa carpeta fuera de `~/.agents/skills` y volvé a correr `./setup.sh`. Para el flujo de equipo completo, usá `setup.sh`.
 
 ---
 
