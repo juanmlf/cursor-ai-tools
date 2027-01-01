@@ -60,6 +60,11 @@
         "jira-standards.mdc"
       ]
     },
+    "calculo-fte": {
+      "must_contain": [
+        "~/.agent-skills-data/calculo-fte/"
+      ]
+    },
     "pr-explain": {
       "must_contain": [
         "basica",
@@ -78,27 +83,32 @@
         "Para qué sirve",
         "En este PR",
         "Mermaid",
-        "/pr-explain"
+        "/pr-explain",
+        "git check-ignore"
       ]
     },
     "review-prd-readiness": {
       "must_contain": [
         "Product Manager",
         "project-context.mdc",
-        "score"
+        "score",
+        "git check-ignore"
       ]
     },
     "set-collaborator-objectives": {
       "must_contain": [
         "Skill Matrix",
         "Paso 1",
-        "Agregar objetivo"
+        "Agregar objetivo",
+        "~/.agent-skills-data/set-collaborator-objectives/",
+        "git check-ignore"
       ]
     },
     "track-collaborator-objectives": {
       "must_contain": [
         "set-collaborator-objectives",
-        "baseline"
+        "baseline",
+        "git check-ignore"
       ]
     },
     "hotfix-monthly-metrics": {
@@ -110,13 +120,15 @@
     "prioritize-quarter-initiatives": {
       "must_contain": [
         "KRs",
-        "scoring"
+        "scoring",
+        "git check-ignore"
       ]
     },
     "track-slack-pendings": {
       "must_contain": [
         "Slack",
-        "pendientes"
+        "pendientes",
+        "git check-ignore"
       ]
     }
   },
