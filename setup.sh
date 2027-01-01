@@ -10,6 +10,11 @@
 
 set -euo pipefail
 
+# Conservar argv: el parseo de opciones hace shift.
+SETUP_ARGS=("$@")
+# Destinos bloqueados por un directorio real (no un symlink).
+BLOCKED_DESTS=()
+
 # ── Resolver ruta real del repo ───────────────────────────────────────────────
 SOURCE="${BASH_SOURCE[0]}"
 while [ -h "$SOURCE" ]; do
@@ -37,8 +42,53 @@ yellow() { printf "\033[0;33m⚠ %s\033[0m\n" "$*"; }
 red()    { printf "\033[0;31m✖ %s\033[0m\n" "$*"; }
 blue()   { printf "\033[0;34m▶ %s\033[0m\n" "$*"; }
 
+# Backup fuera del directorio de instalación; no reutiliza un path existente.
+unique_blocked_backup() {
+  local dest="$1"
+  local install_dir parent base candidate n
+  install_dir="$(dirname "$dest")"
+  parent="$(dirname "$install_dir")"
+  base="$(basename "$dest")"
+  candidate="$parent/${base}.setup-backup"
+  n=1
+  while [ -e "$candidate" ] || [ -L "$candidate" ]; do
+    candidate="$parent/${base}.setup-backup.$n"
+    n=$((n + 1))
+  done
+  printf '%s\n' "$candidate"
+}
+
+# Reconstruye la invocación original; ${arr[@]} vacío falla con set -u en bash 3.2.
+setup_rerun_cmd() {
+  local arg
+  printf './setup.sh'
+  if [ "${#SETUP_ARGS[@]}" -gt 0 ]; then
+    for arg in "${SETUP_ARGS[@]}"; do
+      printf ' %q' "$arg"
+    done
+  fi
+}
+
+# No enlazar, no crear nada adentro y no modificar el directorio.
+report_blocked_dir() {
+  local dest="$1"
+  local backup rerun
+  backup="$(unique_blocked_backup "$dest")"
+  rerun="$(setup_rerun_cmd)"
+  BLOCKED_DESTS+=("$dest")
+  red "blocked: $dest is a real directory, not a symlink"
+  echo "Move it out of the way, then rerun ${rerun}:"
+  # El chequeo evita anidar o pisar un backup previo si se corre dos veces.
+  printf '  [ ! -e "%s" ] && mv "%s" "%s"\n' "$backup" "$dest" "$backup"
+}
+
 link() {
   local src="${1%/}" dest="$2"
+  # ln -sfn sobre un directorio real crea el symlink adentro y deja la copia vieja.
+  if [ -d "$dest" ] && [ ! -L "$dest" ]; then
+    report_blocked_dir "$dest"
+    return 0
+  fi
   if [ -L "$dest" ] && [ "$(readlink "$dest")" = "$src" ]; then
     yellow "already linked: $(basename "$dest")"
   else
@@ -346,4 +396,12 @@ else
 fi
 
 echo ""
+if [ "${#BLOCKED_DESTS[@]}" -gt 0 ]; then
+  red "Some destinations were blocked by existing directories:"
+  for dest in "${BLOCKED_DESTS[@]}"; do
+    echo "  $dest"
+  done
+  echo "Move each directory out of the way, then rerun $(setup_rerun_cmd)."
+  exit 1
+fi
 green "Done. cursor-ai-tools rules and skills are now active globally."
