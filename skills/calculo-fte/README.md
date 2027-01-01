@@ -33,7 +33,7 @@ Cuando pedís calcular FTE, capacidad del sprint, carga del equipo o detectar so
 
 - MCP de Jira con lectura del tablero.
 - Opcional: MCP de Google Calendar u Outlook Calendar para contar reuniones.
-- `resources/tablaEstimacion.txt` para convertir story points a horas.
+- Tabla de story points a horas en las rules del proyecto o del equipo (un número de horas por story point, no un rango). Si falta, la skill la pide y no calcula hasta que la confirmes. Detalle en [reference.md](reference.md).
 - `~/.agent-skills-data/calculo-fte/mapperUsuarios.txt`: mapeo Jira → correo. `~` es el home del usuario. Copiar desde `resources/mapperUsuarios.template.txt` y completar con datos del equipo.
 
 ## Paso a paso
@@ -52,12 +52,16 @@ Resumen en español por miembro (FTE correcto o excedido, tareas, reuniones, BAU
 
 ## Tabla de story points a horas
 
-La línea de Requisitos que dice convertir con `resources/tablaEstimacion.txt` queda reemplazada por esto: ese archivo es solo un ejemplo de rangos y no se usa para calcular.
+La skill convierte story points a horas con una tabla del proyecto o del equipo: un número de horas por cada story point, no un rango. `resources/tablaEstimacion.txt` es solo un ejemplo de rangos y no se usa para calcular.
 
-- Tabla de story points a horas en las rules del proyecto o del equipo (un número de horas por story point, no un rango). Si falta, la skill la pide y no calcula hasta que la confirmes. Detalle en [reference.md](reference.md).
-- No convierte story points con la tabla de rangos empaquetada. Si falta la tabla del equipo, no calcula horas de tickets.
-- Dónde se guarda la tabla, después de preview y confirmación: si hay `rules/teams/<equipo>/`, en `rules/teams/<equipo>/project-context.local.mdc` bajo `## Tabla de story points a horas` (se crea el `.local.mdc` si falta; git lo ignora). Si no hay carpeta de equipo, en `.cursor/rules/tabla-estimacion.mdc` del proyecto. Nunca dentro de la carpeta de la skill ni bajo `~/.agent-skills-data/`. `npx skills update` no borra esas ubicaciones.
-- Conteo de días: lunes a viernes, inicio y fin incluidos, menos feriados listados. Ejemplo: 2026-12-21 a 2026-12-24 = 4 días hábiles = 32 h.
+Ejemplo:
+
+| Story points | Horas |
+|---|---|
+| 5 | 16 |
+| 8 | 24 |
+
+Si falta la tabla, la skill la pide y no calcula horas hasta que la confirmes. Después de tu OK, la guarda para las corridas siguientes. Dónde buscarla y dónde se guarda: [reference.md](reference.md).
 
 ## Límites
 
