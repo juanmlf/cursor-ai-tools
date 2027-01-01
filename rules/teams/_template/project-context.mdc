@@ -50,6 +50,10 @@ Este archivo se versiona. Los datos de la organización (URLs internas, ids, per
 - **Herramienta:** <New Relic / Datadog / otro>
 - **Dashboard principal:** <URL>
 
+## Tabla de story points a horas
+
+<!-- Completar con un número de horas por cada story point que use el equipo. No usar rangos. Si la tabla es privada, ponerla en project-context.local.mdc. -->
+
 ## Comportamiento general
 
 - Priorizar **salidas estructuradas** (secciones claras, tablas, listas).

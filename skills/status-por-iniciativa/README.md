@@ -23,17 +23,19 @@ Cuando pedís el status de una iniciativa, el riesgo de un sprint, desvíos de e
 ## Requisitos
 
 - MCP de Jira (o Trello / la herramienta donde estén las épicas y tareas) con lectura del tablero, changelog y comentarios.
-- `resources/tablaEstimacion.txt` para convertir estimaciones a horas. Si falta un valor, la skill lo pide; no inventa equivalencias.
+- Tabla de story points a horas en las rules del proyecto o del equipo (un número de horas por story point, no un rango). Si falta, la skill la pide y no calcula hasta que la confirmes. Si falta un valor, lo pide; no inventa equivalencias. Detalle en [reference.md](reference.md).
+- `resources/tablaEstimacion.txt` es solo un ejemplo de rangos; no se usa para calcular.
 - Opcional: skill `calculo-fte` para capacidad real por miembro (reuniones, BAU, feriados). Si no está, usa factor de foco 0.7 y lo declara en el informe.
 
 ## Paso a paso
 
-1. **Recolecta datos** de cada ticket de las iniciativas (estado, asignado, estimación, fechas de inicio/cierre, sprints, comentarios, bloqueos) y convierte estimaciones con `tablaEstimacion.txt`.
-2. **Evalúa tareas terminadas:** compara tiempo real vs estimado, marca desfasadas y carry over previo.
-3. **Proyecta pendientes:** trabajo restante vs capacidad por miembro, riesgo alto/medio/bajo y tareas que no entrarían.
-4. **Lee motivos de atraso** en comentarios y evalúa propagación a pendientes (como inferencia).
-5. **Estima carry over** en dos escenarios (sin rebalancear / rebalanceando) e impacto sobre la épica.
-6. **Cubre iniciativas sin iniciar:** riesgos por demoras previas y opciones de paralelización.
+1. **Busca la tabla de story points a horas** en las rules del proyecto o del equipo. Si no hay una tabla usable, te pide un número de horas por cada story point, muestra preview y guarda solo con tu OK.
+2. **Recolecta datos** de cada ticket de las iniciativas (estado, asignado, estimación, fechas de inicio/cierre, sprints, comentarios, bloqueos) y convierte estimaciones con esa tabla.
+3. **Evalúa tareas terminadas:** tiempo real en días hábiles (lunes a viernes, inicio y fin incluidos, menos feriados) vs estimado; marca desfasadas y carry over previo.
+4. **Proyecta pendientes:** días hábiles restantes desde la fecha de ejecución hasta el fin del sprint (ambas incluidas); trabajo restante vs capacidad por miembro, riesgo alto/medio/bajo y tareas que no entrarían.
+5. **Lee motivos de atraso** en comentarios y evalúa propagación a pendientes (como inferencia).
+6. **Estima carry over** en dos escenarios (sin rebalancear / rebalanceando) e impacto sobre la épica.
+7. **Cubre iniciativas sin iniciar:** riesgos por demoras previas y opciones de paralelización.
 
 ## Qué genera
 
@@ -44,3 +46,6 @@ Informe en español con semáforo por iniciativa, tablas de desvíos y riesgo po
 - Solo lectura: no modifica ni comenta tickets sin que lo pidas.
 - Diferencia hechos del tablero de inferencias (propagación, remanentes asumidos).
 - No juzga personas: presenta carga y riesgo como situación del plan.
+- No convierte story points con la tabla de rangos empaquetada. Si falta la tabla del equipo, no calcula horas.
+- Dónde se guarda la tabla, después de preview y confirmación: si hay `rules/teams/<equipo>/`, en `rules/teams/<equipo>/project-context.local.mdc` bajo `## Tabla de story points a horas` (se crea el `.local.mdc` si falta; git lo ignora). Si no hay carpeta de equipo, en `.cursor/rules/tabla-estimacion.mdc` del proyecto. Nunca dentro de la carpeta de la skill ni bajo `~/.agent-skills-data/`. `npx skills update` no borra esas ubicaciones.
+- Conteo de días: lunes a viernes, inicio y fin incluidos, menos feriados listados. Ejemplo: 2026-12-21 a 2026-12-24 = 4 días hábiles = 32 h. Los días restantes del sprint van de la fecha de ejecución al fin del sprint, ambos incluidos.
