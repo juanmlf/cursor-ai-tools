@@ -23,7 +23,7 @@ Si alguno de esos archivos no existe o falta info, **preguntar antes** de avanza
 
 ## Outputs esperados
 
-Al final del proceso debe quedar:
+Al final del proceso debe quedar. Antes de crear o actualizar cada archivo bajo `reports/`, aplicar [Antes de escribir en `docs/` o `reports/`](#antes-de-escribir-en-docs-o-reports):
 
 1. **`reports/q{N}-{YYYY}-planning/candidates.md`** — catálogo deduplicado de candidatos.
 2. **`reports/q{N}-{YYYY}-planning/scoring.md`** — matriz KR-Iniciativa con KAS, C, E, PriorityScore.
@@ -75,7 +75,7 @@ Fuentes en orden de prioridad:
 
 Si hay screenshots o pegado manual del usuario, deduplicar contra las fuentes anteriores.
 
-**Output**: `reports/q{N}-{YYYY}-planning/candidates.md` con la siguiente estructura:
+**Output**: aplicar [Antes de escribir en `docs/` o `reports/`](#antes-de-escribir-en-docs-o-reports) y escribir `reports/q{N}-{YYYY}-planning/candidates.md` con la siguiente estructura:
 
 ```markdown
 # Candidatos Q{N} {YYYY} — Mobile Core
@@ -105,7 +105,7 @@ Usar la rúbrica de la rule:
 
 - **3** = directo, **2** = indirecto, **1** = tangencial, **0** = nulo.
 
-**Output**: `reports/q{N}-{YYYY}-planning/scoring.md`:
+**Output**: aplicar [Antes de escribir en `docs/` o `reports/`](#antes-de-escribir-en-docs-o-reports) y escribir `reports/q{N}-{YYYY}-planning/scoring.md`:
 
 ```markdown
 # Scoring Q{N} {YYYY} — KR Alignment
@@ -139,7 +139,7 @@ Para cada candidato (especialmente Top 15 por PriorityScore):
 3. **Dependencias técnicas/infra** — librerías core, foundations, plataforma de despliegue, AWS, etc.
 4. **Dependencias regulatorias / compliance / seguridad** — flagear cuando aplique.
 
-**Output**: `reports/q{N}-{YYYY}-planning/dependencies.md`:
+**Output**: aplicar [Antes de escribir en `docs/` o `reports/`](#antes-de-escribir-en-docs-o-reports) y escribir `reports/q{N}-{YYYY}-planning/dependencies.md`:
 
 ```markdown
 # Dependencias Q{N} {YYYY}
@@ -209,6 +209,8 @@ Ejecutar **solo después de aprobación explícita** del usuario sobre la propue
 
 #### 7.1 Generar `proposal.md`
 
+Aplicar [Antes de escribir en `docs/` o `reports/`](#antes-de-escribir-en-docs-o-reports) y escribir `reports/q{N}-{YYYY}-planning/proposal.md`:
+
 ```markdown
 # Propuesta Q{N} {YYYY} — Mobile Core
 
@@ -265,8 +267,8 @@ Para la iniciativa **<X>** necesitamos <dep concreta> antes de <fecha>.
 
 ### Paso 8 — Documentar y cerrar
 
-- Subir los 4 archivos `.md` (`candidates`, `scoring`, `dependencies`, `proposal`) al repo bajo `reports/q{N}-{YYYY}-planning/`.
-- Crear (o actualizar) entrada en Confluence del equipo con link a los archivos del repo y resumen ejecutivo (≤ 1 página).
+- Dejar guardados los 4 archivos `.md` (`candidates`, `scoring`, `dependencies`, `proposal`) en `reports/q{N}-{YYYY}-planning/`. Antes de crearlos o actualizarlos, aplicar [Antes de escribir en `docs/` o `reports/`](#antes-de-escribir-en-docs-o-reports). Commitearlos solo si el usuario lo pide, avisando que tienen contactos y datos internos.
+- Crear (o actualizar) entrada en Confluence del equipo con resumen ejecutivo (≤ 1 página). Si los archivos no están en el repo, no enlazarlos como si estuvieran versionados: referenciar la ruta local o pegar el resumen.
 - Agendar checkpoint de mid-quarter review en el calendario del EM.
 
 ---
@@ -278,6 +280,16 @@ Para la iniciativa **<X>** necesitamos <dep concreta> antes de <fecha>.
 - Toda iniciativa que entra al quarter debe tener KAS > 0 sobre al menos un KR.
 - El sizing debe estar siempre en **dos unidades**: T-shirt (Roadmap) y SP equivalente (Jira), usando el mapping de `krs-roadmap.mdc`.
 - Si el equipo cambia los KRs (renombre, agrega o elimina), **actualizar primero `krs-roadmap.mdc`** y luego volver a correr Paso 3 sobre los candidatos.
+
+## Antes de escribir en `docs/` o `reports/`
+
+Antes de crear o actualizar un archivo bajo `docs/` o `reports/`:
+
+1. Correr `git rev-parse --is-inside-work-tree`. Si no es un repo git, o no hay git, seguir sin avisar nada.
+2. Correr `git ls-files --error-unmatch <ruta>`. Si ya está versionado, avisar que git lo sigue registrando y que una línea en `.gitignore` no alcanza sin `git rm --cached <ruta>`; no correrlo sin confirmación.
+3. Correr `git check-ignore -q <ruta>`. Salida 0: está ignorado, seguir. Salida 1: no está ignorado; avisar que el archivo puede terminar en un commit y ofrecer agregar una línea al `.gitignore` de la raíz del repo (relativa a esa raíz). Mostrar la línea exacta y esperar confirmación; no editar `.gitignore` sin ella. Después de agregarla, volver a chequear. Otra salida: no se pudo comprobar; avisarlo como si no estuviera ignorado.
+4. La línea debe ser la más acotada que alcance, no `docs/` ni `reports/` enteros. Ejemplos: `reports/objetivos-colaboradores/`, `docs/objetivos-vertical-*.md`, `docs/objetivos-personales-em-*.md`, `docs/prd-calibracion.md`, `docs/mobile-core/pendientes-slack.md`, `reports/q*-planning/`, `docs/pr-explain/`.
+5. Si el usuario no quiere tocar `.gitignore`, preguntar si igual guarda el archivo y respetar la respuesta.
 
 ## Ver también
 

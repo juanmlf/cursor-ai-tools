@@ -2,7 +2,7 @@
 
 Configuración de IA para [Cursor](https://www.cursor.com) orientada a equipos de ingeniería: **sub-agentes**, **rules** y **skills** que se instalan una sola vez y quedan disponibles en todos tus proyectos. Se adapta por **rol** (Engineering Manager, Product Manager, Tech Lead) y por **equipo** (stack, Jira, rituales).
 
-El repo es público y genérico: los datos propios de tu organización (URLs internas, ids, personas, roadmap) no se versionan. Viven en archivos que git ignora (ver [Configuración local](#configuración-local-datos-privados)). La licencia es [MIT](LICENSE).
+El repo es público y genérico: los datos propios de tu organización (URLs internas, ids, personas, roadmap) no se versionan. Viven en archivos locales (ver [Configuración local](#configuración-local-datos-privados)). La licencia es [MIT](LICENSE).
 
 Este repositorio se creó con la colaboración de Lucas Sequeira, Juan Leruga, Eric Fumarola, Eric Faijoo, Nicolas Romagnoli y Alan Mayo Landolfi.
 
@@ -97,6 +97,8 @@ Para probar o usar **una** skill sin clonar el repo, instalala con el CLI de ski
 npx skills@latest add juanmlf/cursor-ai-tools --skill commit-formatter -g -a cursor
 ```
 
+Antes de correr `skills add` o `skills update` sobre una instalación existente de `calculo-fte` o `set-collaborator-objectives`, copiá `mapperUsuarios.txt` y los archivos de Skill Matrix a `~/.agent-skills-data/calculo-fte/` y `~/.agent-skills-data/set-collaborator-objectives/skill-matrix/`. El CLI borra lo que haya dentro de la carpeta de la skill, y esta versión no puede proteger las copias que ya están ahí.
+
 Cambiá `commit-formatter` por el nombre de la skill. Cada README de skill trae el comando con su nombre real. Las skills de un equipo usan el mismo repo y el mismo `--skill <nombre>`.
 
 `skills@latest` es la última versión del CLI en npm. El repo público alcanza: no hace falta publicarlo en un registro ni listarlo antes de instalar.
@@ -129,17 +131,17 @@ El script es idempotente: los symlinks correctos no se tocan y los symlinks roto
 
 ## Configuración local (datos privados)
 
-Las rules y skills versionadas usan placeholders del estilo `<EMPRESA>`, `<ORG>.atlassian.net`, `<BOARD_ID>` o `<CHANNEL_ID_EQUIPO>`. Los valores reales se cargan en archivos que **git ignora** y que `setup.sh` instala igual:
+Las rules y skills versionadas usan placeholders del estilo `<EMPRESA>`, `<ORG>.atlassian.net`, `<BOARD_ID>` o `<CHANNEL_ID_EQUIPO>`. Los valores reales se cargan en archivos locales que este repo no versiona; `setup.sh` instala igual los `*.local.mdc`:
 
 | Archivo / carpeta local | Para qué |
 |---|---|
 | `rules/teams/<equipo>/project-context.local.mdc` | Valores reales del contexto del equipo: sitio y proyecto de Jira, board, contactos, URLs, canales de Slack, capacidad por persona, roadmap. |
 | `rules/teams/<equipo>/jira-standards.local.mdc` | Ids propios del sitio de Jira, como el custom field de story points. |
 | `rules/teams/<equipo>/krs-roadmap.local.mdc` | KRs y capacidad vigentes del equipo, si no querés publicarlos. |
-| `skills/set-collaborator-objectives/skill-matrix/{jr,ssr,sr,tl,em}.md` | Marco de carrera de tu organización (se crean desde `_template.md`). |
-| `skills/calculo-fte/resources/mapperUsuarios.txt` | Mapeo Jira → correo para FTE (se crea desde `mapperUsuarios.template.txt`). |
-| `docs/` | Documentos personales que leen las skills (objetivos de Vertical, objetivos del EM, registro de pendientes). |
-| `reports/` | Salidas de las skills (planning del quarter, objetivos y seguimiento por colaborador). |
+| `~/.agent-skills-data/set-collaborator-objectives/skill-matrix/{jr,ssr,sr,tl,em}.md` | Marco de carrera de tu organización (se crean desde `_template.md`). Quedan fuera de la carpeta de la skill. |
+| `~/.agent-skills-data/calculo-fte/mapperUsuarios.txt` | Mapeo Jira → correo para FTE (se crea desde `mapperUsuarios.template.txt`). Queda fuera de la carpeta de la skill. |
+| `docs/` | Documentos personales que leen las skills (objetivos de Vertical, objetivos del EM, registro de pendientes). Este repo los ignora; en otro proyecto depende de su `.gitignore`. |
+| `reports/` | Salidas de las skills (planning del quarter, objetivos y seguimiento por colaborador). Este repo los ignora; en otro proyecto depende de su `.gitignore`. |
 | `skills/local/`, `skills/teams/<equipo>/local/` | Skills internas que no querés publicar; `setup.sh` las instala igual. |
 
 Cómo lo usa el agente: ante un placeholder, toma el valor del `*.local.mdc` si existe; si no, lo pregunta. Las skills que actualizan datos (por ejemplo, promedios de capacidad o el roadmap en sprint planning) escriben en el `.local.mdc`, nunca en el archivo versionado.

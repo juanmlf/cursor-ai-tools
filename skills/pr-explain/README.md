@@ -66,7 +66,7 @@ Ejemplo público: ver [`resources/sample-excerpt-orders-api-health.md`](resource
 3. **Junta metadata + diff** (`gh pr view` / `gh pr diff` o `git diff`).
 4. **Clusteriza** archivos por app/package/concern.
 5. **Redacta** según el outline del nivel (ver `resources/outline-*.md`): cabecera con criticidad coloreada, stats `+`/`−` coloreados, **Nivel** completo (`Básica (L1)`…); clusters **Agrega** / **Genera/Produce** / **Archivos clave** (lista vertical). Sin timezone ni “Cómo se generó”.
-6. **Guarda** el `.md` (p. ej. `docs/pr-explain/…`) sin secretos; PDF si se pidió.
+6. **Guarda** el `.md` (p. ej. `docs/pr-explain/…`) sin secretos; PDF si se pidió. El documento incluye el autor del PR. Que git lo ignore depende del `.gitignore` de tu proyecto; la skill lo chequea antes de escribir.
 
 ## Qué genera
 

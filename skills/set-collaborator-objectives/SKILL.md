@@ -21,9 +21,15 @@ Skill cross-team basada en el rol Engineering Manager (`rules/roles/engineering-
 Antes de empezar, tener en cuenta:
 
 - **KRs del squad activo**: `rules/teams/<equipo>/krs-roadmap.mdc` si existe (ej. `mobile-core`). Si el equipo no tiene ese archivo, pedirlos al usuario.
-- **Objetivos de Vertical vigentes** (objetivos del área/organización por encima del squad): leerlos de `docs/objetivos-vertical-<año>.md` (local, no versionado). Si no existe, pedirlos al usuario y ofrecer guardarlos ahí. Ver [reference.md](reference.md) sección 1.
-- **Objetivos personales del EM**: si el usuario ya los documentó localmente (convención: `docs/objetivos-personales-em-<año>.md`, no versionado — ver `.gitignore`), leerlos de ahí antes de preguntar. Ver [reference.md](reference.md) sección 6 para cómo detectar candidatos de cascada.
-- **Skill Matrix por seniority**: `skill-matrix/{jr,ssr,sr,tl,em}.md`. Es el marco de carrera de la organización, en archivos que git ignora (no van al repo público; ver `skill-matrix/_template.md`). Leer **solo** el archivo del seniority del colaborador, no todos. Si no existe, pedir el documento de carrera y ofrecer guardarlo con la estructura del template.
+- **Objetivos de Vertical vigentes** (objetivos del área/organización por encima del squad): leerlos de `docs/objetivos-vertical-<año>.md`. Si no existe, pedirlos al usuario y ofrecer guardarlos ahí. Antes de escribir, aplicar [Antes de escribir en `docs/` o `reports/`](#antes-de-escribir-en-docs-o-reports). Ver [reference.md](reference.md) sección 1.
+- **Objetivos personales del EM**: si el usuario ya los documentó localmente (convención: `docs/objetivos-personales-em-<año>.md`), leerlos de ahí antes de preguntar. Antes de escribir, aplicar [Antes de escribir en `docs/` o `reports/`](#antes-de-escribir-en-docs-o-reports). Ver [reference.md](reference.md) sección 6 para cómo detectar candidatos de cascada.
+- **Skill Matrix por seniority**: `~/.agent-skills-data/set-collaborator-objectives/skill-matrix/{jr,ssr,sr,tl,em}.md`. `~` es el home del usuario: expandirlo a ruta absoluta antes de usar herramientas de archivos. Crear la carpeta si falta. Si la herramienta no tiene permiso para escribir ahí, pedirlo; nunca guardar en la carpeta de la skill como alternativa. Es el marco de carrera de la organización (estructura en `skill-matrix/_template.md`). Leer **solo** el archivo del seniority del colaborador, no todos.
+  - Buscar cada archivo así:
+    1. Buscar primero en `~/.agent-skills-data/set-collaborator-objectives/skill-matrix/`.
+    2. Si no está, mirar `skill-matrix/` (archivo local) dentro de la carpeta desde donde se cargó la skill. Si está: leerlo y usarlo, avisar que `skills add` o `skills update` lo borran, y ofrecer moverlo a la carpeta nueva.
+    3. Si está en las dos: usar el de la carpeta nueva, avisar que quedó uno viejo, y nunca pisar el nuevo.
+    4. Nunca mover ni borrar sin confirmación explícita. Si el usuario dice que no, seguir con el archivo donde está.
+    5. Si no está en ninguna, pedir el documento de carrera y ofrecer guardarlo en la carpeta nueva con la estructura del template.
 - **Template obligatorio de salida**: [reference.md](reference.md) sección 2 — no negociable, respetar los 5 campos y sus valores permitidos exactamente.
 
 ## Workflow
@@ -45,9 +51,9 @@ Confirmar con el usuario cuáles de estos KRs son relevantes para el squad/colab
 
 ### Paso 2 — Objetivos de Vertical
 
-Presentar los objetivos de Vertical vigentes (de `docs/objetivos-vertical-<año>.md`, ver [reference.md](reference.md) sección 1). Si el archivo no existe, pedirlos al usuario (pegados o por link).
+Presentar los objetivos de Vertical vigentes (de `docs/objetivos-vertical-<año>.md`, ver [reference.md](reference.md) sección 1). Si el archivo no existe, pedirlos al usuario (pegados o por link) y ofrecer guardarlos ahí. Antes de escribir, aplicar [Antes de escribir en `docs/` o `reports/`](#antes-de-escribir-en-docs-o-reports).
 
-Preguntar: "¿Estos objetivos de Vertical siguen vigentes o hay una actualización?". Si el usuario aporta una versión distinta, usarla para esta sesión y ofrecer actualizar `docs/objetivos-vertical-<año>.md` al cierre.
+Preguntar: "¿Estos objetivos de Vertical siguen vigentes o hay una actualización?". Si el usuario aporta una versión distinta, usarla para esta sesión y ofrecer actualizar `docs/objetivos-vertical-<año>.md` al cierre. Antes de escribir, aplicar [Antes de escribir en `docs/` o `reports/`](#antes-de-escribir-en-docs-o-reports).
 
 ---
 
@@ -56,7 +62,7 @@ Preguntar: "¿Estos objetivos de Vertical siguen vigentes o hay una actualizaci�
 Preguntar: "¿Tenés objetivos personales asignados a vos como EM para este ciclo que puedan condicionar o cascadear en objetivos de tu equipo?" (ej. si al EM le piden medir sus productos por un objetivo de observabilidad, es probable que algunos colaboradores necesiten objetivos de métricas, logs o dashboards).
 
 - Si existe un documento local con estos objetivos (convención: `docs/objetivos-personales-em-<año>.md`), leerlo directamente en vez de repreguntar.
-- Si no existe, pedir que los comparta (pegados o por archivo) y ofrecer guardarlos en esa ruta para reutilizarlos en próximos ciclos y con otros colaboradores.
+- Si no existe, pedir que los comparta (pegados o por archivo) y ofrecer guardarlos en esa ruta para reutilizarlos en próximos ciclos y con otros colaboradores. Antes de escribir, aplicar [Antes de escribir en `docs/` o `reports/`](#antes-de-escribir-en-docs-o-reports).
 - Si el usuario indica que no tiene objetivos personales relevantes, o que ninguno cascadea, continuar sin este insumo — no es bloqueante.
 
 Para cada objetivo personal del EM, identificar si tiene un componente delegable o reflejable en el colaborador en curso (ver [reference.md](reference.md) sección 6 para señales típicas de cascada). No forzar una relación si no la hay.
@@ -79,15 +85,15 @@ Extraer de esta historia (si existe): fortalezas ya reconocidas, áreas de mejor
 
 Preguntar el seniority del colaborador (`Jr`, `Ssr`, `Sr`, `Technical Lead`, `Engineering Manager`) si no surge de la documentación del Paso 4.
 
-Leer únicamente el archivo correspondiente en `skill-matrix/` (si falta, ver sección Contexto):
+Leer únicamente el archivo correspondiente. Buscarlo según la sección Contexto (si falta, pedir el documento de carrera):
 
 | Seniority | Archivo |
 |---|---|
-| Jr Engineer | `skill-matrix/jr.md` |
-| Ssr Engineer | `skill-matrix/ssr.md` |
-| Sr Engineer | `skill-matrix/sr.md` |
-| Technical Lead | `skill-matrix/tl.md` |
-| Engineering Manager | `skill-matrix/em.md` |
+| Jr Engineer | `jr.md` |
+| Ssr Engineer | `ssr.md` |
+| Sr Engineer | `sr.md` |
+| Technical Lead | `tl.md` |
+| Engineering Manager | `em.md` |
 
 Si el seniority no está cubierto por esta lista, preguntar al usuario qué matriz usar como referencia más cercana (ver [reference.md](reference.md) sección 5).
 
@@ -131,7 +137,7 @@ Mostrar las 2-3 propuestas completas y esperar la revisión del usuario. Iterar 
 Una vez que el usuario aprueba los objetivos finales (los que va a cargar en el formulario "Agregar objetivo" del sistema correspondiente):
 
 1. Mostrar, por cada objetivo, **un único bloque combinado** que empieza con "Métricas impulsadas" (trazabilidad: `Key Metrics <equipo>`, `Feedback <año>` opcional, `Skill Matrix <Seniority>` con cita textual —una línea por cita, nunca combinadas con "/"—, `Contexto` opcional) seguido, en el mismo bloque, del template obligatorio de 5 campos listo para copiar/pegar en el formulario. Formato exacto en [reference.md](reference.md) sección 7. No presentar la trazabilidad como una tabla ancha, como un párrafo que mezcle fuentes en una sola línea, ni como una sección separada del bloque final.
-2. Preguntar si se guarda un registro del ciclo en el repo. Si sí, guardar en `reports/objetivos-colaboradores/{colaborador-slug}-{periodo}.md` con: colaborador, seniority, squad, KRs y objetivos de Vertical usados como base, objetivos personales del EM usados como cascada (si aplica), fuente de historia consultada, y los bloques combinados (trazabilidad + template) del punto 1.
+2. Preguntar si se guarda un registro del ciclo en el repo. Si sí, aplicar [Antes de escribir en `docs/` o `reports/`](#antes-de-escribir-en-docs-o-reports) y guardar en `reports/objetivos-colaboradores/{colaborador-slug}-{periodo}.md` con: colaborador, seniority, squad, KRs y objetivos de Vertical usados como base, objetivos personales del EM usados como cascada (si aplica), fuente de historia consultada, y los bloques combinados (trazabilidad + template) del punto 1.
 3. Cerrar el proceso — no ejecutar ninguna carga automática en el sistema externo (no hay integración): el envío final al formulario lo hace el usuario manualmente.
 
 ## Reglas
@@ -144,12 +150,22 @@ Una vez que el usuario aprueba los objetivos finales (los que va a cargar en el 
 - **El cierre (Paso 7) siempre combina "Métricas impulsadas" (trazabilidad) y el template obligatorio en un único bloque por objetivo** (formato de [reference.md](reference.md) sección 7) — nunca como presentaciones separadas.
 - Si el usuario va a repetir el proceso para varios colaboradores en la misma sesión, correr el workflow completo por cada uno (los Pasos 1, 2 y 3 pueden reutilizarse sin repreguntar si no cambiaron).
 
+## Antes de escribir en `docs/` o `reports/`
+
+Antes de crear o actualizar un archivo bajo `docs/` o `reports/`:
+
+1. Correr `git rev-parse --is-inside-work-tree`. Si no es un repo git, o no hay git, seguir sin avisar nada.
+2. Correr `git ls-files --error-unmatch <ruta>`. Si ya está versionado, avisar que git lo sigue registrando y que una línea en `.gitignore` no alcanza sin `git rm --cached <ruta>`; no correrlo sin confirmación.
+3. Correr `git check-ignore -q <ruta>`. Salida 0: está ignorado, seguir. Salida 1: no está ignorado; avisar que el archivo puede terminar en un commit y ofrecer agregar una línea al `.gitignore` de la raíz del repo (relativa a esa raíz). Mostrar la línea exacta y esperar confirmación; no editar `.gitignore` sin ella. Después de agregarla, volver a chequear. Otra salida: no se pudo comprobar; avisarlo como si no estuviera ignorado.
+4. La línea debe ser la más acotada que alcance, no `docs/` ni `reports/` enteros. Ejemplos: `reports/objetivos-colaboradores/`, `docs/objetivos-vertical-*.md`, `docs/objetivos-personales-em-*.md`, `docs/prd-calibracion.md`, `docs/mobile-core/pendientes-slack.md`, `reports/q*-planning/`, `docs/pr-explain/`.
+5. Si el usuario no quiere tocar `.gitignore`, preguntar si igual guarda el archivo y respetar la respuesta.
+
 ## Ver también
 
 - Template de formulario, ejemplo completo, señales de cascada y anti-patrones: [reference.md](reference.md)
-- Skill Matrix por seniority: un archivo por nivel (`skill-matrix/jr.md`, `ssr.md`, `sr.md`, `tl.md`, `em.md`) con el marco de carrera de tu organización. Git los ignora: no están en el repo público. Se arman copiando `skill-matrix/_template.md`.
+- Skill Matrix por seniority: un archivo por nivel en `~/.agent-skills-data/set-collaborator-objectives/skill-matrix/` (`jr.md`, `ssr.md`, `sr.md`, `tl.md`, `em.md`). Se arman copiando `skill-matrix/_template.md`.
 - Rol EM: `rules/roles/engineering-manager.mdc`
 - KRs de squad (ejemplo): `rules/teams/mobile-core/krs-roadmap.mdc`
-- Objetivos de Vertical, en un archivo que git ignora: `docs/objetivos-vertical-<año>.md`
-- Objetivos personales del EM, en un archivo que git ignora: `docs/objetivos-personales-em-<año>.md`
+- Objetivos de Vertical: `docs/objetivos-vertical-<año>.md` (git puede no ignorarlo: chequear antes de escribir; ver [Antes de escribir en `docs/` o `reports/`](#antes-de-escribir-en-docs-o-reports))
+- Objetivos personales del EM: `docs/objetivos-personales-em-<año>.md` (git puede no ignorarlo: chequear antes de escribir; ver [Antes de escribir en `docs/` o `reports/`](#antes-de-escribir-en-docs-o-reports))
 - Estructura del Skill Matrix: `skill-matrix/_template.md`

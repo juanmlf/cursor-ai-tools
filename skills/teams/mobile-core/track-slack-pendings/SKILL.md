@@ -48,7 +48,7 @@ Resolver estos valores desde `rules/teams/mobile-core/project-context.mdc` (o su
 
 ## Reglas duras
 
-1. **Desacople:** los pendientes viven solo en `docs/mobile-core/pendientes-slack.md`. No editar `project-context.mdc` para guardar pendientes.
+1. **Desacople:** los pendientes viven solo en `docs/mobile-core/pendientes-slack.md`. No editar `project-context.mdc` para guardar pendientes. Antes de crear o actualizar ese archivo, aplicar [Antes de escribir en `docs/` o `reports/`](#antes-de-escribir-en-docs-o-reports).
 2. **Must-track primero:** todo chequeo debe incluir los ítems Abiertos del doc, aunque el barrido Slack no los re-encuentre.
 3. **No inventar:** si un hilo no tiene respuesta o el estado es ambiguo, marcarlo abierto / watch; no asumir cierre.
 4. **Sin Jira automático:** chequeo ≠ crear tickets. Ofrecer crear Jira solo al final si el usuario quiere.
@@ -111,6 +111,8 @@ Clasificar aparte: **En curso / casi cerrado** y **Cerrados en la ventana**.
 
 ### A6. Actualizar el registro (si hubo novedades)
 
+Antes de crear o actualizar `docs/mobile-core/pendientes-slack.md`, aplicar [Antes de escribir en `docs/` o `reports/`](#antes-de-escribir-en-docs-o-reports).
+
 Tras el chequeo, si hay ítems nuevos claros o cambios de estado:
 
 - Agregar filas a Must-track o mover a Cerrados
@@ -123,6 +125,8 @@ Tras el chequeo, si hay ítems nuevos claros o cambios de estado:
 
 Cuando el usuario pasa un link Slack o describe un pendiente a guardar:
 
+Antes de crear o actualizar `docs/mobile-core/pendientes-slack.md`, aplicar [Antes de escribir en `docs/` o `reports/`](#antes-de-escribir-en-docs-o-reports).
+
 1. Si hay link: parsear `archives/C…/p…` → `channel_id` + `message_ts` (insertar `.` en el ts: `p1792605583572159` → `1792605583.572159`).
 2. Leer el hilo completo (`slack_read_thread`) y contexto del canal si hace falta.
 3. Agregar fila en la tabla Must-track + sección `### Detalle — …` con accionables concretos.
@@ -133,6 +137,8 @@ Si el pendiente es **interno** (sin hilo Slack), igual registrarlo en el md con 
 ---
 
 ## Modo C — Cerrar un pendiente
+
+Antes de actualizar `docs/mobile-core/pendientes-slack.md`, aplicar [Antes de escribir en `docs/` o `reports/`](#antes-de-escribir-en-docs-o-reports).
 
 1. Ubicar el ítem en el md.
 2. Confirmar en Slack si hace falta que realmente cerró.
@@ -180,3 +186,13 @@ Mantener esta estructura:
 - Crear Jira / responder en Slack sin que lo pidan
 - Usar un canvas como única entrega sin resumen en chat
 - Marcar cerrado porque "hubo meet" sin evidencia de resolución en el hilo o confirmación del usuario
+
+## Antes de escribir en `docs/` o `reports/`
+
+Antes de crear o actualizar un archivo bajo `docs/` o `reports/`:
+
+1. Correr `git rev-parse --is-inside-work-tree`. Si no es un repo git, o no hay git, seguir sin avisar nada.
+2. Correr `git ls-files --error-unmatch <ruta>`. Si ya está versionado, avisar que git lo sigue registrando y que una línea en `.gitignore` no alcanza sin `git rm --cached <ruta>`; no correrlo sin confirmación.
+3. Correr `git check-ignore -q <ruta>`. Salida 0: está ignorado, seguir. Salida 1: no está ignorado; avisar que el archivo puede terminar en un commit y ofrecer agregar una línea al `.gitignore` de la raíz del repo (relativa a esa raíz). Mostrar la línea exacta y esperar confirmación; no editar `.gitignore` sin ella. Después de agregarla, volver a chequear. Otra salida: no se pudo comprobar; avisarlo como si no estuviera ignorado.
+4. La línea debe ser la más acotada que alcance, no `docs/` ni `reports/` enteros. Ejemplos: `reports/objetivos-colaboradores/`, `docs/objetivos-vertical-*.md`, `docs/objetivos-personales-em-*.md`, `docs/prd-calibracion.md`, `docs/mobile-core/pendientes-slack.md`, `reports/q*-planning/`, `docs/pr-explain/`.
+5. Si el usuario no quiere tocar `.gitignore`, preguntar si igual guarda el archivo y respetar la respuesta.

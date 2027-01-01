@@ -10,6 +10,19 @@ Solo esta skill, en Cursor y para todos tus proyectos:
 npx skills@latest add juanmlf/cursor-ai-tools --skill set-collaborator-objectives -g -a cursor
 ```
 
+Antes de correr `skills add` o `skills update` sobre una instalación existente, copiá los archivos de Skill Matrix a `~/.agent-skills-data/set-collaborator-objectives/skill-matrix/`. El CLI borra lo que haya dentro de la carpeta de la skill, y esta versión no puede proteger las copias que ya están ahí. Los comandos no pisan un archivo que ya exista en el destino.
+
+```bash
+mkdir -p ~/.agent-skills-data/set-collaborator-objectives/skill-matrix
+for f in jr ssr sr tl em; do
+  src=~/.agents/skills/set-collaborator-objectives/skill-matrix/$f.md
+  dest=~/.agent-skills-data/set-collaborator-objectives/skill-matrix/$f.md
+  [ -e "$dest" ] || [ ! -e "$src" ] || cp "$src" "$dest"
+done
+```
+
+En una instalación de proyecto, cambiá `~/.agents/skills` por `.agents/skills` o la carpeta de tu herramienta (por ejemplo `.claude/skills`).
+
 Esa instalación copia la carpeta de la skill. Esta skill lee `rules/`; esas rules siguen necesitando `./setup.sh` o esos archivos instalados de otra forma. La instalación completa del repo (agentes, rules y contexto de equipo) es `./setup.sh`; ver el [README principal](../../README.md).
 
 ## Para qué sirve
@@ -22,14 +35,14 @@ Cuando pedís setear objetivos de un colaborador, armar su performance plan, cas
 
 ## Requisitos
 
-Toda esta información es de tu organización. La skill la lee de archivos que git ignora (no viajan al repo público) o te la pide:
+Toda esta información es de tu organización. La skill la lee de archivos locales o te la pide. Que git ignore `docs/` y `reports/` depende del `.gitignore` de tu proyecto; la skill lo chequea antes de escribir:
 
 | Insumo | Dónde vive |
 |---|---|
 | KRs del squad | `rules/teams/<equipo>/krs-roadmap.mdc` (o su `.local.mdc`) |
 | Objetivos de Vertical | `docs/objetivos-vertical-<año>.md` |
 | Objetivos personales del EM | `docs/objetivos-personales-em-<año>.md` |
-| Skill Matrix por seniority | Marco de carrera de tu organización, un archivo por nivel. Git lo ignora. Se copia de `skill-matrix/_template.md` a `skill-matrix/{jr,ssr,sr,tl,em}.md` |
+| Skill Matrix por seniority | Marco de carrera de tu organización, un archivo por nivel. Se copia de `skill-matrix/_template.md` a `~/.agent-skills-data/set-collaborator-objectives/skill-matrix/{jr,ssr,sr,tl,em}.md` |
 
 ## Paso a paso
 
@@ -43,7 +56,7 @@ Toda esta información es de tu organización. La skill la lee de archivos que g
 
 ## Qué genera
 
-Bloques de objetivos listos para pegar en el formulario y, si querés, un registro en `reports/objetivos-colaboradores/<colaborador>-<periodo>.md` (local, no versionado), que después usa `track-collaborator-objectives`.
+Bloques de objetivos listos para pegar en el formulario y, si querés, un registro en `reports/objetivos-colaboradores/<colaborador>-<periodo>.md` (que git lo ignore depende del `.gitignore` de tu proyecto; la skill lo chequea antes de escribir), que después usa `track-collaborator-objectives`.
 
 ## Límites
 
